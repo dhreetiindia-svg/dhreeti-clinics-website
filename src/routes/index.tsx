@@ -117,8 +117,8 @@ function Page() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl sm:text-4xl font-bold text-center text-foreground mb-12">Meet Our Doctors</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <DoctorCard name="Dr. Ganesh Pandey" specialty="General Physician" desc={t.services.gm.desc} />
-            <DoctorCard name="Dr. Pragya Rajesh" specialty="Obstetrician & Gynecologist" desc={t.services.ob.desc} />
+            <DoctorCard name="Dr. Ganesh Pandey" specialty="General Physician · MBBS · NMC Reg. No. 106994" desc={t.services.gm.desc} />
+            <DoctorCard name="Dr. Pragya Rajesh" specialty="Obstetrician & Gynecologist · MBBS · NMC Reg. No. 106992" desc={t.services.ob.desc} />
           </div>
         </div>
       </section>
