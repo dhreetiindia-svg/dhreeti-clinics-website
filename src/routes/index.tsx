@@ -41,7 +41,7 @@ function Page() {
       {/* HERO */}
       <section id="home" className="relative overflow-hidden bg-gradient-soft">
         <div className="container mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
-          <div className="space-y-6">
+          <div className="space-y-6 anim-fade-up">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold">
               <ShieldCheck className="h-4 w-4" /> Est. 2022 · Ara, Bhojpur
             </div>
@@ -65,7 +65,7 @@ function Page() {
               <div><div className="text-2xl font-bold text-primary">2</div><div className="text-xs text-muted-foreground">Specialists</div></div>
             </div>
           </div>
-          <div className="relative">
+          <div className="relative anim-float">
             <div className="absolute -inset-4 bg-gradient-hero rounded-3xl blur-2xl opacity-20" />
             <img src={doctors} alt="Dr. Ganesh Pandey and Dr. Pragya Rajesh" className="relative rounded-3xl shadow-soft w-full object-cover" />
             <div className="absolute -bottom-4 start-4 bg-card rounded-2xl shadow-card p-3 flex items-center gap-2">
