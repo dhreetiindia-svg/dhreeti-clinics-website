@@ -27,6 +27,88 @@
       content="Reliable & affordable healthcare. Book appointments, lab tests, and order medicines online."
     />
     <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalClinic",
+          "@id": "https://www.dhreeticlinics.com/#clinic",
+          "name": "Dhreeti Clinic",
+          "alternateName": "Dhriti Clinic",
+          "url": "https://www.dhreeticlinics.com/",
+          "telephone": "+919901515300",
+          "description": "Family medicine, obstetrics and gynecology, ultrasound, 24/7 pharmacy and emergency referrals in Ara, Bhojpur, Bihar.",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Near D.E.O. Office, Maulabag",
+            "addressLocality": "Ara",
+            "addressRegion": "Bihar",
+            "postalCode": "802301",
+            "addressCountry": "IN"
+          },
+          "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 25.5632589,
+            "longitude": 84.6597406
+          },
+          "hasMap": "https://maps.app.goo.gl/PWMyi82X5niphyHEA",
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+              "opens": "09:00",
+              "closes": "21:00"
+            }
+          ],
+          "contactPoint": [
+            { "@type": "ContactPoint", "telephone": "+919901515300", "contactType": "appointments" },
+            { "@type": "ContactPoint", "telephone": "+919279797955", "contactType": "customer service" }
+          ],
+          "sameAs": [
+            "https://www.instagram.com/dhreeti_clinic",
+            "https://youtube.com/@dhreeticlinic",
+            "https://www.facebook.com/share/19TuNETpAt/"
+          ]
+        },
+        {
+          "@type": "Physician",
+          "@id": "https://www.dhreeticlinics.com/#dr-ganesh-pandey",
+          "name": "Dr. Ganesh Pandey",
+          "description": "General Physician, MBBS",
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "NMC Registration Number",
+            "value": "106994"
+          },
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "degree",
+            "name": "MBBS"
+          },
+          "worksFor": { "@id": "https://www.dhreeticlinics.com/#clinic" }
+        },
+        {
+          "@type": "Physician",
+          "@id": "https://www.dhreeticlinics.com/#dr-pragya-rajesh",
+          "name": "Dr. Pragya Rajesh",
+          "description": "Obstetrician & Gynecologist, MBBS",
+          "medicalSpecialty": ["Obstetric", "Gynecologic"],
+          "identifier": {
+            "@type": "PropertyValue",
+            "name": "NMC Registration Number",
+            "value": "106992"
+          },
+          "hasCredential": {
+            "@type": "EducationalOccupationalCredential",
+            "credentialCategory": "degree",
+            "name": "MBBS"
+          },
+          "worksFor": { "@id": "https://www.dhreeticlinics.com/#clinic" }
+        }
+      ]
+    }
+    </script>
   </head>
   <body>
     <div id="root">
@@ -40,8 +122,8 @@
           ultrasound, 24/7 pharmacy and emergency referrals.
         </p>
         <p>
-          Our doctors: Dr. Ganesh Pandey (General Physician) and Dr. Pragya Rajesh (Obstetrician
-          &amp; Gynecologist).
+          Our doctors: Dr. Ganesh Pandey, MBBS (General Physician, NMC Reg. No. 106994) and
+          Dr. Pragya Rajesh, MBBS (Obstetrician &amp; Gynecologist, NMC Reg. No. 106992).
         </p>
         <p>
           Address: Near D.E.O. Office, Maulabag, Ara, Bhojpur, Bihar — 802301.<br />
