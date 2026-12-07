@@ -246,7 +246,7 @@ function ActionCard({ icon, title, desc, onClick, href }: { icon: React.ReactNod
 
 function ServiceCard({ icon, image, title, doctor, desc, highlight }: { icon: React.ReactNode; image?: string; title: string; doctor?: string; desc: string; highlight?: boolean }) {
   return (
-    <div className={`rounded-2xl overflow-hidden bg-card border ${highlight ? "border-primary shadow-soft" : "border-border"} hover:shadow-card transition-shadow flex flex-col`}>
+        <div className={`rounded-2xl overflow-hidden bg-card border ${highlight ? "border-primary shadow-soft" : "border-border"} hover:shadow-card transition-shadow flex flex-col card-3d`}>
       {image && <img src={image} alt="" className="h-44 w-full object-cover" />}
       <div className="p-6 flex-1 flex flex-col">
         <div className="h-12 w-12 rounded-xl bg-secondary text-primary inline-flex items-center justify-center mb-4">{icon}</div>
@@ -260,7 +260,7 @@ function ServiceCard({ icon, image, title, doctor, desc, highlight }: { icon: Re
 
 function DoctorCard({ name, specialty, desc }: { name: string; specialty: string; desc: string }) {
   return (
-    <div className="rounded-2xl bg-card border border-border p-6 shadow-card flex gap-4">
+        <div className="rounded-2xl bg-card border border-border p-6 shadow-card flex gap-4 card-3d">
       <div className="h-20 w-20 rounded-2xl bg-gradient-hero text-white inline-flex items-center justify-center text-2xl font-bold shrink-0">
         {name.split(" ")[1]?.[0]}{name.split(" ")[2]?.[0]}
       </div>
