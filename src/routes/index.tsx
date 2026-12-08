@@ -174,7 +174,8 @@ function Page() {
                 </div>
                 <div>
                   <div className="font-semibold">Hours</div>
-                  <p className="text-muted-foreground">Mon – Sun · Pharmacy 24/7 · Clinic 9 AM – 9 PM</p>
+                   <p className="text-muted-foreground">OPD: Mon – Fri 8 AM – 5 PM · Sat &amp; Sun 8 AM – 12 PM</p>
+                  <p className="text-muted-foreground">Pharmacy 24/7 · Other times: by appointment or emergency call</p>
                 </div>
               </div>
             </div>
