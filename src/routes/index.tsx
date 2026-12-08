@@ -210,7 +210,7 @@ function Page() {
               <SocialLink href="https://www.instagram.com/dhreeti_clinic?igsh=MXRlYjM2dzhhaHBzYw==" label="Instagram"><Instagram className="h-5 w-5" /></SocialLink>
               <SocialLink href="https://youtube.com/@dhreeticlinic?si=0kteaFbMV-U1YtQW" label="YouTube"><Youtube className="h-5 w-5" /></SocialLink>
               <SocialLink href="https://maps.app.goo.gl/PWMyi82X5niphyHEA?g_st=ac" label="Maps"><MapPin className="h-5 w-5" /></SocialLink>
-              <SocialLink href="mailto:contact@dhreeticlinic.in" label="Email"><Mail className="h-5 w-5" /></SocialLink>
+              <SocialLink href="mailto:dhreeti.india@gmail.com" label="Email"><Mail className="h-5 w-5" /></SocialLink>
             </div>
           </div>
           <div className="text-sm opacity-80">
