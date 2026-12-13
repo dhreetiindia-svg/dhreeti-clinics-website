@@ -3,6 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-3BKN5MCJS5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-3BKN5MCJS5');
+  </script>
   <title>Book Appointment — Dhreeti Clinic</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -124,7 +131,7 @@
       if (!name) { alert('Please enter your name'); return; }
       if (!phone) { alert('Please enter your phone number'); return; }
       if (!date) { alert('Please select a date'); return; }
-
+      try { gtag('event', 'ads_conversion_Book_appointment_1', {}); } catch (e) {}
       var text = '*New Appointment Request*%0A%0A'
         + 'Name: ' + encodeURIComponent(name) + '%0A'
         + 'Phone: ' + encodeURIComponent(phone) + '%0A'
