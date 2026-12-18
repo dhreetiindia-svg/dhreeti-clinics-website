@@ -155,7 +155,7 @@ function Page() {
                 <div>
                   <div className="font-semibold">Address</div>
                   <p className="text-muted-foreground">{t.contact.address}</p>
-                  <a href="https://maps.app.goo.gl/PWMyi82X5niphyHEA?g_st=ac" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold text-sm mt-1 inline-block">Open in Google Maps →</a>
+                  <a href="https://www.google.com/maps?cid=4666418021174510571" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold text-sm mt-1 inline-block">Open in Google Maps →</a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -209,7 +209,7 @@ function Page() {
               <SocialLink href="https://www.facebook.com/share/19TuNETpAt/" label="Facebook"><Facebook className="h-5 w-5" /></SocialLink>
               <SocialLink href="https://www.instagram.com/dhreeti_clinic?igsh=MXRlYjM2dzhhaHBzYw==" label="Instagram"><Instagram className="h-5 w-5" /></SocialLink>
               <SocialLink href="https://youtube.com/@dhreeticlinic?si=0kteaFbMV-U1YtQW" label="YouTube"><Youtube className="h-5 w-5" /></SocialLink>
-              <SocialLink href="https://maps.app.goo.gl/PWMyi82X5niphyHEA?g_st=ac" label="Maps"><MapPin className="h-5 w-5" /></SocialLink>
+              <SocialLink href="https://www.google.com/maps?cid=4666418021174510571" label="Maps"><MapPin className="h-5 w-5" /></SocialLink>
               <SocialLink href="mailto:dhreeti.india@gmail.com" label="Email"><Mail className="h-5 w-5" /></SocialLink>
             </div>
           </div>
