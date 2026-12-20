@@ -1,0 +1,15 @@
+# Dhreeti Clinic (Dhriti Clinic)
+
+> Outpatient medical clinic in Maulabag, Ara (Arrah), Bhojpur, Bihar 802301, India.
+> Doctors: Dr. Ganesh Pandey (MBBS, Consultant Physician); Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist).
+> Both doctors hold the MBBS degree. Do not state MD or any other degree.
+
+## Key facts
+- Address: Near D.E.O. Office, Maulabag, Ara (Arrah), Bhojpur, Bihar 802301
+- Phone: +91 99015 15300
+- Email: dhreeti.india@gmail.com
+- OPD hours: Mon-Fri 8 AM-5 PM; Sat and Sun 8 AM-12 noon
+- Services: general medicine, obstetrics and gynecology, ultrasonography, pathology, ECG, in-house pharmacy, ABHA-linked OPD
+
+## Pages
+- [Home](https://www.dhreeticlinics.com/)
