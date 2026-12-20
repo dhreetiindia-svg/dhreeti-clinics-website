@@ -18,10 +18,10 @@ import ot from "@/assets/ot.jpeg";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Dhreeti (Dhriti) Clinic, Ara — Physician, Gynecologist & Ultrasound" },
-      { name: "description", content: "Dhreeti Clinic (Dhriti Clinic), Maulabag, Ara: MBBS physician and gynecologist, ultrasound, 24/7 pharmacy and emergency referrals. Call +91 99015 15300." },
-      { property: "og:title", content: "Dhreeti Clinic — Ara, Bihar" },
-      { property: "og:description", content: "Reliable & affordable healthcare. Book appointments, lab tests, and order medicines online." },
+      { title: "Dhreeti Clinic Arrah – Physician, Gynecologist, Ultrasound" },
+      { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology, ECG and pharmacy. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300." },
+      { property: "og:title", content: "Dhreeti (Dhriti) Clinic — Ara, Bihar" },
+      { property: "og:description", content: "Reliable & affordable healthcare in Maulabag, Arrah: physician, gynecologist, ultrasound, pathology, ECG, day care and pharmacy. Call 99015 15300." },
     ],
   }),
   component: () => (
@@ -117,8 +117,8 @@ function Page() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl sm:text-4xl font-bold text-center text-foreground mb-12">Meet Our Doctors</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <DoctorCard name="Dr. Ganesh Pandey" specialty="General Physician · MBBS · NMC Reg. No. 106994" desc={t.services.gm.desc} />
-            <DoctorCard name="Dr. Pragya Rajesh" specialty="Obstetrician & Gynecologist · MBBS · NMC Reg. No. 106992" desc={t.services.ob.desc} />
+          <DoctorCard name="Dr. Ganesh Pandey" specialty="Consultant Physician · MBBS · NMC Reg. No. 106994" desc={t.services.gm.desc} />
+          <DoctorCard name="Dr. Pragya Rajesh" specialty="Consultant Obstetrician & Gynecologist · MBBS · NMC Reg. No. 106992" desc={t.services.ob.desc} /> 
           </div>
         </div>
       </section>
