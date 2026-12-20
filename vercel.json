@@ -12,6 +12,7 @@
   ],
   "rewrites": [
     { "source": "/book", "destination": "/book.html" },
-    { "source": "/feedback", "destination": "/index.html" }
+    { "source": "/feedback", "destination": "/index.html" },
+    { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
