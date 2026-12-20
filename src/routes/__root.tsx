@@ -72,18 +72,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Dhreeti Clinic - Trusted & Affordable Healthcare in Ara, Bhojpur" },
+      { title: "Dhreeti Clinic Arrah – Physician, Gynecologist, Ultrasound" },
       {
         name: "description",
         content:
-          "Dhreeti Clinic, Ara, Bhojpur, Bihar: consulting doctors, pathology, day care and 24/7 pharmacy. Trusted & affordable healthcare for you.",
+          "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology, ECG and pharmacy. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300.",
       },
       { name: "author", content: "Dhreeti Clinic" },
-      { property: "og:title", content: "Dhreeti Clinic - Trusted & Affordable Healthcare" },
+      { property: "og:title", content: "Dhreeti (Dhriti) Clinic — Ara, Bihar" },
       {
         property: "og:description",
         content:
-          "Consulting doctors, pathology, day care and 24/7 pharmacy in Ara, Bhojpur, Bihar.",
+          "Reliable & affordable healthcare in Maulabag, Arrah. Consult a physician or gynecologist; ultrasound, pathology and ECG available. Call 99015 15300.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
