@@ -83,7 +83,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         property: "og:description",
         content:
-          "Reliable & affordable healthcare in Maulabag, Arrah. Consult a physician or gynecologist; ultrasound, pathology and ECG available. Call 99015 15300.",
+          "Reliable & affordable healthcare in Maulabag, Arrah: physician, gynecologist, ultrasound, pathology, ECG, day care and pharmacy. Call 99015 15300.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
