@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -116,6 +117,12 @@ function RootShell({ children }: { children: React.ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+
+  // index.html carries a fallback title/description for link previews and no-JS visitors.
+  // Once the app runs, each page sets its own, so remove the fallbacks to avoid duplicates.
+  useEffect(() => {
+    document.querySelectorAll("[data-static]").forEach((el) => el.remove());
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
