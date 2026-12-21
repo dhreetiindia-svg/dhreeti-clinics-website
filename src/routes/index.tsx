@@ -5,6 +5,7 @@ import {
 } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { OpdStatus } from "@/components/site/OpdStatus";
 import logo from "@/assets/logo.png";
 import doctors from "@/assets/doctors.jpeg";
 import baby from "@/assets/baby.jpeg";
@@ -41,8 +42,11 @@ function Page() {
       <section id="home" className="relative overflow-hidden bg-gradient-soft">
         <div className="container mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div className="space-y-6 anim-fade-up">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold">
-              <ShieldCheck className="h-4 w-4" /> Est. 2022 · Ara, Bhojpur
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold">
+                <ShieldCheck className="h-4 w-4" /> Est. 2022 · Ara, Bhojpur
+              </div>
+              <OpdStatus />
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
               {t.hero.title}
