@@ -1,11 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Phone, MapPin, Stethoscope, Baby, Activity, Pill, Ambulance,
-  Calendar, FlaskConical, ShoppingBag, Clock, ShieldCheck, Heart,
+  Calendar, FlaskConical, ShoppingBag, Clock, ShieldCheck, Heart, Star,
 } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { OpdStatus } from "@/components/site/OpdStatus";
+import { pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
 import doctors from "@/assets/doctors.jpeg";
 import baby from "@/assets/baby.jpeg";
@@ -34,7 +35,8 @@ export const Route = createFileRoute("/")({
 });
 
 function Page() {
-  const { t } = useLang();
+  const { lang, t } = useLang();
+  const hf = pageText[lang].homeFeedback;
 
   return (
     <>
@@ -190,6 +192,27 @@ function Page() {
               className="w-full h-full min-h-[320px] border-0"
               loading="lazy"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* FEEDBACK */}
+      <section id="feedback" className="bg-gradient-soft py-14 sm:py-16">
+        <div className="container mx-auto px-4">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 rounded-2xl border border-border bg-card p-8 text-center shadow-card">
+            <div className="flex gap-1" aria-hidden="true">
+              {[0, 1, 2, 3, 4].map((i) => (
+                <Star key={i} className="h-7 w-7 fill-amber-400 text-amber-400" />
+              ))}
+            </div>
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{hf.title}</h2>
+            <p className="max-w-xl text-muted-foreground">{hf.text}</p>
+            <Link
+              to="/patient-feedback"
+              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-gradient-hero px-6 py-3 font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+            >
+              {hf.button}
+            </Link>
           </div>
         </div>
       </section>
