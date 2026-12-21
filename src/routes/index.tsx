@@ -16,7 +16,9 @@ import ot from "@/assets/ot.jpeg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.dhreeticlinics.com/" }],
     meta: [
+      { property: "og:url", content: "https://www.dhreeticlinics.com/" },
       { title: "Dhreeti Clinic Arrah – Physician, Gynecologist, Ultrasound" },
       { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology, ECG and pharmacy. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300." },
       { property: "og:title", content: "Dhreeti (Dhriti) Clinic — Ara, Bihar" },
