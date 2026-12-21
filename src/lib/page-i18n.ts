@@ -34,6 +34,11 @@ const en = {
     call: "Call now",
     appointmentMsg: "Hello, I would like to book an appointment at Dhreeti Clinic.",
   },
+  homeFeedback: {
+    title: "How was your visit?",
+    text: "Tell us about your experience at Dhreeti Clinic. It takes less than a minute and helps us serve you better.",
+    button: "Share your feedback",
+  },
   guide: {
     title: "Patient & Visitor Guide",
     subtitle:
@@ -153,6 +158,11 @@ const hi: PageText = {
     call: "अभी कॉल करें",
     appointmentMsg: "नमस्ते, मैं धृति क्लीनिक में अपॉइंटमेंट बुक करना चाहता/चाहती हूँ।",
   },
+  homeFeedback: {
+    title: "आपकी विज़िट कैसी रही?",
+    text: "धृति क्लीनिक में अपने अनुभव के बारे में बताइए। इसमें एक मिनट से भी कम लगता है और इससे हम बेहतर सेवा दे पाते हैं।",
+    button: "अपना फ़ीडबैक दें",
+  },
   guide: {
     title: "मरीज़ और आगंतुक गाइड",
     subtitle:
@@ -269,6 +279,11 @@ const ur: PageText = {
     whatsapp: "WhatsApp پر پیغام بھیجیں",
     call: "ابھی کال کریں",
     appointmentMsg: "السلام علیکم، میں دھریتی کلینک میں اپوائنٹمنٹ بک کرنا چاہتا/چاہتی ہوں۔",
+  },
+  homeFeedback: {
+    title: "آپ کی وزٹ کیسی رہی؟",
+    text: "دھریتی کلینک میں اپنے تجربے کے بارے میں بتائیں۔ اس میں ایک منٹ سے بھی کم لگتا ہے اور اس سے ہم بہتر خدمت کر پاتے ہیں۔",
+    button: "اپنا فیڈبیک دیں",
   },
   guide: {
     title: "مریض اور ملاقاتی گائیڈ",
