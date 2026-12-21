@@ -1,63 +1,79 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Menu, X, Globe, Phone } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { LANG_NAMES } from "@/lib/i18n";
 import type { Lang } from "@/lib/i18n";
+import { CLINIC, pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
+
+type NavItem =
+  | { to: "/"; hash: string; label: string }
+  | { to: "/patient-visitor-guide" | "/faq"; hash?: undefined; label: string };
 
 export function Header() {
   const { lang, setLang, t } = useLang();
+  const p = pageText[lang];
   const [open, setOpen] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
 
-  const links = [
-    { href: "#home", label: t.nav.home },
-    { href: "#about", label: t.nav.about },
-    { href: "#services", label: t.nav.services },
-    { href: "#doctors", label: t.nav.doctors },
-    { href: "#contact", label: t.nav.contact },
+  // Home-page sections use "/" + hash, so these links also work from other pages.
+  const links: NavItem[] = [
+    { to: "/", hash: "home", label: t.nav.home },
+    { to: "/", hash: "about", label: t.nav.about },
+    { to: "/", hash: "services", label: t.nav.services },
+    { to: "/", hash: "doctors", label: t.nav.doctors },
+    { to: "/patient-visitor-guide", label: p.nav.guide },
+    { to: "/faq", label: p.nav.faq },
+    { to: "/", hash: "contact", label: t.nav.contact },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-background border-b border-border">
-      <div className="container mx-auto px-4 py-3 flex items-center justify-between gap-3">
-        <a href="#home" className="flex items-center gap-2 min-w-0">
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <div className="container mx-auto flex items-center justify-between gap-3 px-4 py-3">
+        <Link to="/" hash="home" className="flex min-w-0 items-center gap-2">
           <img src={logo} alt="Dhreeti Clinic" className="h-11 w-11 object-contain" />
           <div className="min-w-0">
-            <div className="font-bold text-base sm:text-lg leading-tight text-primary truncate">Dhreeti Clinic</div>
-            <div className="text-[10px] sm:text-xs text-muted-foreground truncate">{t.tagline}</div>
+            <div className="truncate text-base font-bold leading-tight text-primary sm:text-lg">Dhreeti Clinic</div>
+            <div className="truncate text-[10px] text-muted-foreground sm:text-xs">{t.tagline}</div>
           </div>
-        </a>
+        </Link>
 
-        <nav className="hidden lg:flex items-center gap-6">
+        <nav className="hidden items-center gap-5 lg:flex">
           {links.map((l) => (
-            <a key={l.href} href={l.href} className="text-sm font-medium hover:text-primary transition-colors">
+            <Link
+              key={l.label}
+              to={l.to}
+              hash={l.hash}
+              className="text-sm font-medium transition-colors hover:text-primary"
+              activeProps={{ className: l.hash ? undefined : "text-sm font-medium text-primary" }}
+            >
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="tel:+919901515300" className="hidden sm:inline-flex items-center gap-2 text-sm font-semibold text-primary">
-            <Phone className="h-4 w-4" /> +91 99015 15300
+          <a href={`tel:${CLINIC.phone1Tel}`} className="hidden items-center gap-2 text-sm font-semibold text-primary xl:inline-flex">
+            <Phone className="h-4 w-4" /> {CLINIC.phone1}
           </a>
 
           <div className="relative">
             <button
               onClick={() => setLangOpen((v) => !v)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-border hover:bg-muted text-sm font-medium min-h-11"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-border px-3 py-2 text-sm font-medium hover:bg-muted"
               aria-label="Language"
             >
               <Globe className="h-4 w-4" />
               <span>{LANG_NAMES[lang]}</span>
             </button>
             {langOpen && (
-              <div className="absolute end-0 mt-2 w-40 bg-card rounded-lg border border-border shadow-card overflow-hidden">
+              <div className="absolute end-0 mt-2 w-40 overflow-hidden rounded-lg border border-border bg-card shadow-card">
                 {(Object.keys(LANG_NAMES) as Lang[]).map((l) => (
                   <button
                     key={l}
                     onClick={() => { setLang(l); setLangOpen(false); }}
-                    className={`w-full text-start px-4 py-3 text-sm hover:bg-muted ${lang === l ? "bg-secondary text-primary font-semibold" : ""}`}
+                    className={`w-full px-4 py-3 text-start text-sm hover:bg-muted ${lang === l ? "bg-secondary font-semibold text-primary" : ""}`}
                   >
                     {LANG_NAMES[l]}
                   </button>
@@ -68,7 +84,7 @@ export function Header() {
 
           <button
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-lg border border-border min-h-11 min-w-11"
+            className="min-h-11 min-w-11 rounded-lg border border-border p-2 lg:hidden"
             aria-label="Menu"
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -77,20 +93,28 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="lg:hidden border-t border-border bg-card">
-          <nav className="container mx-auto px-4 py-3 flex flex-col">
+        <div className="border-t border-border bg-card lg:hidden">
+          <nav className="container mx-auto flex flex-col px-4 py-3">
             {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
+              <Link
+                key={l.label}
+                to={l.to}
+                hash={l.hash}
                 onClick={() => setOpen(false)}
-                className="py-3 text-base font-medium border-b border-border last:border-0"
+                className="border-b border-border py-3 text-base font-medium last:border-0"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
-            <a href="tel:+919901515300" className="mt-2 inline-flex items-center gap-2 text-primary font-semibold py-3">
-              <Phone className="h-4 w-4" /> +91 99015 15300
+            <Link
+              to="/patient-feedback"
+              onClick={() => setOpen(false)}
+              className="border-b border-border py-3 text-base font-medium"
+            >
+              {p.nav.feedback}
+            </Link>
+            <a href={`tel:${CLINIC.phone1Tel}`} className="mt-2 inline-flex items-center gap-2 py-3 font-semibold text-primary">
+              <Phone className="h-4 w-4" /> {CLINIC.phone1}
             </a>
           </nav>
         </div>
