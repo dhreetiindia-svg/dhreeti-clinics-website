@@ -9,12 +9,30 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as PatientVisitorGuideRouteImport } from './routes/patient-visitor-guide'
+import { Route as PatientFeedbackRouteImport } from './routes/patient-feedback'
 import { Route as FeedbackRouteImport } from './routes/feedback'
+import { Route as FaqRouteImport } from './routes/faq'
 import { Route as IndexRouteImport } from './routes/index'
 
+const PatientVisitorGuideRoute = PatientVisitorGuideRouteImport.update({
+  id: '/patient-visitor-guide',
+  path: '/patient-visitor-guide',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PatientFeedbackRoute = PatientFeedbackRouteImport.update({
+  id: '/patient-feedback',
+  path: '/patient-feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const FeedbackRoute = FeedbackRouteImport.update({
   id: '/feedback',
   path: '/feedback',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -25,37 +43,86 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/faq': typeof FaqRoute
   '/feedback': typeof FeedbackRoute
+  '/patient-feedback': typeof PatientFeedbackRoute
+  '/patient-visitor-guide': typeof PatientVisitorGuideRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/faq': typeof FaqRoute
   '/feedback': typeof FeedbackRoute
+  '/patient-feedback': typeof PatientFeedbackRoute
+  '/patient-visitor-guide': typeof PatientVisitorGuideRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/faq': typeof FaqRoute
   '/feedback': typeof FeedbackRoute
+  '/patient-feedback': typeof PatientFeedbackRoute
+  '/patient-visitor-guide': typeof PatientVisitorGuideRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/feedback'
+  fullPaths:
+    | '/'
+    | '/faq'
+    | '/feedback'
+    | '/patient-feedback'
+    | '/patient-visitor-guide'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/feedback'
-  id: '__root__' | '/' | '/feedback'
+  to:
+    | '/'
+    | '/faq'
+    | '/feedback'
+    | '/patient-feedback'
+    | '/patient-visitor-guide'
+  id:
+    | '__root__'
+    | '/'
+    | '/faq'
+    | '/feedback'
+    | '/patient-feedback'
+    | '/patient-visitor-guide'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FaqRoute: typeof FaqRoute
   FeedbackRoute: typeof FeedbackRoute
+  PatientFeedbackRoute: typeof PatientFeedbackRoute
+  PatientVisitorGuideRoute: typeof PatientVisitorGuideRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/patient-visitor-guide': {
+      id: '/patient-visitor-guide'
+      path: '/patient-visitor-guide'
+      fullPath: '/patient-visitor-guide'
+      preLoaderRoute: typeof PatientVisitorGuideRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/patient-feedback': {
+      id: '/patient-feedback'
+      path: '/patient-feedback'
+      fullPath: '/patient-feedback'
+      preLoaderRoute: typeof PatientFeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/feedback': {
       id: '/feedback'
       path: '/feedback'
       fullPath: '/feedback'
       preLoaderRoute: typeof FeedbackRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -70,7 +137,10 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FaqRoute: FaqRoute,
   FeedbackRoute: FeedbackRoute,
+  PatientFeedbackRoute: PatientFeedbackRoute,
+  PatientVisitorGuideRoute: PatientVisitorGuideRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
