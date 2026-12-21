@@ -51,6 +51,13 @@ export function Header() {
               {l.label}
             </Link>
           ))}
+          <Link
+            to="/patient-feedback"
+            className="hidden text-sm font-medium transition-colors hover:text-primary xl:inline"
+            activeProps={{ className: "hidden text-sm font-medium text-primary xl:inline" }}
+          >
+            {p.nav.feedback}
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2">
