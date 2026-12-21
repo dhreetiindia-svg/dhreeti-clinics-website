@@ -11,7 +11,9 @@ import { CLINIC, pageText } from "@/lib/page-i18n";
 
 export const Route = createFileRoute("/patient-visitor-guide")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.dhreeticlinics.com/patient-visitor-guide" }],
     meta: [
+      { property: "og:url", content: "https://www.dhreeticlinics.com/patient-visitor-guide" },
       { title: "Patient & Visitor Guide – Timings, What to Bring | Dhreeti Clinic Arrah" },
       {
         name: "description",
