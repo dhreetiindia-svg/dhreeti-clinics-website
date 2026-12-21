@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FormEvent } from "react";
+import { useLang } from "@/lib/lang-context";
 
 /**
  * Dhreeti Clinic – Staff & Doctor Feedback Form (English / हिन्दी / اردو)
@@ -363,7 +364,6 @@ const COPY: Record<Locale, Copy> = {
 
 type RatingValue = number | "NA";
 
-const STORAGE_KEY = "feedback-lang";
 
 function toLocale(value: string | null | undefined): Locale | null {
   const v = (value ?? "").toLowerCase();
@@ -423,7 +423,8 @@ export function buildWhatsAppMessage(data: {
 /* ---------- Component ---------- */
 
 export default function StaffFeedbackForm() {
-  const [locale, setLocale] = useState<Locale>("en");
+  const { lang, setLang } = useLang();
+  const locale = lang as Locale;
   const [patientName, setPatientName] = useState("");
   const [mobile, setMobile] = useState("");
   const [department, setDepartment] = useState("");
@@ -435,24 +436,15 @@ export default function StaffFeedbackForm() {
   const t = COPY[locale];
   const isRtl = locale === "ur";
 
-  // Pick the starting language: ?lang= in the link, else last choice, else English.
+  // A link like /feedback?lang=hi opens the form in that language.
   useEffect(() => {
-    try {
-      const fromUrl = toLocale(new URLSearchParams(window.location.search).get("lang"));
-      const fromStore = toLocale(window.localStorage.getItem(STORAGE_KEY));
-      setLocale(fromUrl ?? fromStore ?? "en");
-    } catch {
-      /* storage can be blocked; stay on English */
-    }
+    const fromUrl = toLocale(new URLSearchParams(window.location.search).get("lang"));
+    if (fromUrl) setLang(fromUrl);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   function changeLocale(next: Locale) {
-    setLocale(next);
-    try {
-      window.localStorage.setItem(STORAGE_KEY, next);
-    } catch {
-      /* ignore */
-    }
+    setLang(next);
   }
 
   const staffOptions = useMemo(() => (department ? DEPARTMENTS[department] : []), [department]);
@@ -492,30 +484,13 @@ export default function StaffFeedbackForm() {
       noValidate
       dir={isRtl ? "rtl" : "ltr"}
       lang={locale}
-      className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8 text-foreground"
+      className="mx-auto w-full max-w-3xl space-y-8 p-6 text-foreground sm:p-8"
     >
       {/* Top bar: back link + language switcher */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <a href="/" className="text-sm font-medium text-primary hover:underline">
           {t.back}
         </a>
-        <div className="inline-flex overflow-hidden rounded-md border border-border" role="group" aria-label="Language">
-          {(Object.keys(LOCALE_NAMES) as Locale[]).map((l) => (
-            <button
-              key={l}
-              type="button"
-              onClick={() => changeLocale(l)}
-              aria-pressed={locale === l}
-              className={`min-h-10 px-3 text-sm font-medium transition-colors ${
-                locale === l
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-background hover:bg-accent hover:text-accent-foreground"
-              }`}
-            >
-              {LOCALE_NAMES[l]}
-            </button>
-          ))}
-        </div>
       </div>
 
       <header className="space-y-2">
