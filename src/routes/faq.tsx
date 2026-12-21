@@ -19,7 +19,9 @@ const faqJsonLd = {
 
 export const Route = createFileRoute("/faq")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.dhreeticlinics.com/faq" }],
     meta: [
+      { property: "og:url", content: "https://www.dhreeticlinics.com/faq" },
       { title: "FAQ – OPD Timings, Appointments, Services | Dhreeti Clinic Arrah" },
       {
         name: "description",
