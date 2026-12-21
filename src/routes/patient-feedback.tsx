@@ -9,7 +9,9 @@ import { CLINIC, pageText } from "@/lib/page-i18n";
 
 export const Route = createFileRoute("/patient-feedback")({
   head: () => ({
+    links: [{ rel: "canonical", href: "https://www.dhreeticlinics.com/patient-feedback" }],
     meta: [
+      { property: "og:url", content: "https://www.dhreeticlinics.com/patient-feedback" },
       { title: "Share Your Feedback | Dhreeti Clinic Arrah" },
       {
         name: "description",
