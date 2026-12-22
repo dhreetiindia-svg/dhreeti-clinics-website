@@ -9,7 +9,7 @@ import logo from "@/assets/logo.png";
 
 type NavItem =
   | { to: "/"; hash: string; label: string }
-  | { to: "/patient-visitor-guide" | "/faq"; hash?: undefined; label: string };
+  | { to: "/about" | "/services" | "/doctors" | "/patient-visitor-guide" | "/faq"; hash?: undefined; label: string };
 
 export function Header() {
   const { lang, setLang, t } = useLang();
@@ -37,9 +37,9 @@ export function Header() {
   // Home-page sections use "/" + hash, so these links also work from other pages.
   const links: NavItem[] = [
     { to: "/", hash: "home", label: t.nav.home },
-    { to: "/", hash: "about", label: t.nav.about },
-    { to: "/", hash: "services", label: t.nav.services },
-    { to: "/", hash: "doctors", label: t.nav.doctors },
+    { to: "/about", label: t.nav.about },
+    { to: "/services", label: t.nav.services },
+    { to: "/doctors", label: t.nav.doctors },
     { to: "/patient-visitor-guide", label: p.nav.guide },
     { to: "/faq", label: p.nav.faq },
     { to: "/", hash: "contact", label: t.nav.contact },
