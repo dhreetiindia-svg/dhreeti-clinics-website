@@ -13,6 +13,9 @@
 
 ## Pages
 - [Home](https://www.dhreeticlinics.com/)
+- [About](https://www.dhreeticlinics.com/about): the clinic, its mission and vision
+- [Services](https://www.dhreeticlinics.com/services): general medicine, obstetrics and gynecology, ultrasound, pharmacy, emergency referral support
+- [Doctors](https://www.dhreeticlinics.com/doctors): Dr. Ganesh Pandey (MBBS, Consultant Physician) and Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist)
 - [Patient & Visitor Guide](https://www.dhreeticlinics.com/patient-visitor-guide): OPD timings, what to bring, how a visit works, facilities, visitor guidance, how to reach the clinic
 - [FAQ](https://www.dhreeticlinics.com/faq): answers about timings, appointments, doctors, services, pharmacy, TB programme, ABHA
 - [Patient feedback](https://www.dhreeticlinics.com/patient-feedback): patients and visitors can share feedback, sent to the clinic on WhatsApp
