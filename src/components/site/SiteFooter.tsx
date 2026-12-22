@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube, Mail, MapPin } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail, MapPin, BookOpen, CircleHelp, MessageSquareHeart, UserCheck } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { CLINIC, pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
@@ -37,10 +37,22 @@ export function SiteFooter() {
 
         <div>
           <div className="mb-3 font-semibold">{p.nav.links}</div>
-          <ul className="space-y-2 text-sm opacity-80">
-            <li><Link to="/patient-visitor-guide" className="hover:underline">{p.nav.guide}</Link></li>
-            <li><Link to="/faq" className="hover:underline">{p.nav.faq}</Link></li>
-            <li><Link to="/patient-feedback" className="hover:underline">{p.nav.feedback}</Link></li>
+          <ul className="space-y-2.5 text-sm">
+            {[
+              { to: "/patient-visitor-guide", label: p.nav.guide, Icon: BookOpen },
+              { to: "/faq", label: p.nav.faq, Icon: CircleHelp },
+              { to: "/patient-feedback", label: p.nav.patientFeedback, Icon: MessageSquareHeart },
+              { to: "/feedback", label: p.nav.staffFeedback, Icon: UserCheck },
+            ].map(({ to, label, Icon }) => (
+              <li key={to}>
+                <Link to={to} className="group inline-flex items-center gap-3 opacity-90 transition-opacity hover:opacity-100">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-white/10 transition-colors group-hover:bg-white/20">
+                    <Icon className="h-4 w-4" />
+                  </span>
+                  {label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
