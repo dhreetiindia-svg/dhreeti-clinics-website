@@ -1,18 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Phone, MapPin, Stethoscope, Baby, Activity, Pill, Ambulance,
+  Phone, MapPin, Stethoscope, Baby, Activity,
   Calendar, FlaskConical, ShoppingBag, Clock, ShieldCheck, Heart, Star,
 } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { SiteLayout } from "@/components/site/SiteLayout";
+import { ServiceCard, DoctorCard } from "@/components/site/cards";
 import { OpdStatus } from "@/components/site/OpdStatus";
 import { pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
 import doctors from "@/assets/doctors.jpeg";
 import baby from "@/assets/baby.jpeg";
-import elderly from "@/assets/elderly.jpeg";
-import care from "@/assets/care.jpeg";
-import vaccine from "@/assets/vaccine.jpeg";
 import stethoscope from "@/assets/stethoscope.jpeg";
 import ot from "@/assets/ot.jpeg";
 
@@ -37,6 +35,7 @@ export const Route = createFileRoute("/")({
 function Page() {
   const { lang, t } = useLang();
   const hf = pageText[lang].homeFeedback;
+  const st = pageText[lang].site;
 
   return (
     <>
@@ -110,9 +109,11 @@ function Page() {
             <ServiceCard icon={<Stethoscope />} image={stethoscope} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
             <ServiceCard icon={<Baby />} image={baby} title={t.services.ob.title} doctor={t.services.ob.doctor} desc={t.services.ob.desc} />
             <ServiceCard icon={<Activity />} image={ot} title={t.services.us.title} desc={t.services.us.desc} />
-            <ServiceCard icon={<Pill />} image={vaccine} title={t.services.pharm.title} desc={t.services.pharm.desc} />
-            <ServiceCard icon={<Ambulance />} image={elderly} title={t.services.ref.title} desc={t.services.ref.desc} highlight />
-            <ServiceCard icon={<Heart />} image={care} title="Compassionate Family Care" desc="From newborns to seniors — every patient treated with dignity, listened to, and supported on their healing journey." />
+          </div>
+          <div className="mt-8 text-center">
+            <Link to="/services" className="inline-flex min-h-12 items-center rounded-xl border-2 border-primary bg-card px-6 py-3 font-semibold text-primary transition-colors hover:bg-secondary">
+              {st.viewServices}
+            </Link>
           </div>
         </div>
       </section>
@@ -120,10 +121,15 @@ function Page() {
       {/* DOCTORS */}
       <section id="doctors" className="py-16 sm:py-20">
         <div className="container mx-auto px-4">
-          <h2 className="text-3xl sm:text-4xl font-bold text-center text-foreground mb-12">Meet Our Doctors</h2>
+          <h2 className="text-3xl sm:text-4xl font-bold text-center text-foreground mb-12">{st.doctorsTitle}</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <DoctorCard name="Dr. Ganesh Pandey" specialty="Consultant Physician · MBBS · NMC Reg. No. 106994" desc={t.services.gm.desc} />
-          <DoctorCard name="Dr. Pragya Rajesh" specialty="Consultant Obstetrician & Gynecologist · MBBS · NMC Reg. No. 106992" desc={t.services.ob.desc} /> 
+            <DoctorCard name={t.services.gm.doctor} specialty={st.gmSpec} desc={t.services.gm.desc} />
+            <DoctorCard name={t.services.ob.doctor} specialty={st.obSpec} desc={t.services.ob.desc} />
+          </div>
+          <div className="mt-8 text-center">
+            <Link to="/doctors" className="inline-flex min-h-12 items-center rounded-xl border-2 border-primary bg-card px-6 py-3 font-semibold text-primary transition-colors hover:bg-secondary">
+              {st.viewDoctors}
+            </Link>
           </div>
         </div>
       </section>
@@ -143,6 +149,11 @@ function Page() {
               <h3 className="text-2xl font-bold mb-3">{t.mission.vTitle}</h3>
               <p className="text-white/90 leading-relaxed">{t.mission.vText}</p>
             </div>
+          </div>
+          <div className="mt-8 text-center">
+            <Link to="/about" className="inline-flex min-h-12 items-center rounded-xl border-2 border-white px-6 py-3 font-semibold text-white transition-colors hover:bg-white/10">
+              {st.aboutLink}
+            </Link>
           </div>
         </div>
       </section>
@@ -241,33 +252,4 @@ function ActionCard({ icon, title, desc, onClick, href }: { icon: React.ReactNod
   );
   if (href) return <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>{inner}</a>;
   return <button onClick={onClick} className={cls}>{inner}</button>;
-}
-
-function ServiceCard({ icon, image, title, doctor, desc, highlight }: { icon: React.ReactNode; image?: string; title: string; doctor?: string; desc: string; highlight?: boolean }) {
-  return (
-        <div className={`rounded-2xl overflow-hidden bg-card border ${highlight ? "border-primary shadow-soft" : "border-border"} hover:shadow-card transition-shadow flex flex-col card-3d`}>
-      {image && <img src={image} alt="" className="h-44 w-full object-cover" />}
-      <div className="p-6 flex-1 flex flex-col">
-        <div className="h-12 w-12 rounded-xl bg-secondary text-primary inline-flex items-center justify-center mb-4">{icon}</div>
-        <h3 className="text-lg font-bold text-foreground">{title}</h3>
-        {doctor && <div className="text-sm text-primary font-semibold mt-1">{doctor}</div>}
-        <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{desc}</p>
-      </div>
-    </div>
-  );
-}
-
-function DoctorCard({ name, specialty, desc }: { name: string; specialty: string; desc: string }) {
-  return (
-        <div className="rounded-2xl bg-card border border-border p-6 shadow-card flex gap-4 card-3d">
-      <div className="h-20 w-20 rounded-2xl bg-gradient-hero text-white inline-flex items-center justify-center text-2xl font-bold shrink-0">
-        {name.split(" ")[1]?.[0]}{name.split(" ")[2]?.[0]}
-      </div>
-      <div>
-        <h3 className="text-xl font-bold">{name}</h3>
-        <div className="text-sm text-primary font-semibold">{specialty}</div>
-        <p className="text-sm text-muted-foreground mt-2">{desc}</p>
-      </div>
-    </div>
-  );
 }
