@@ -9,7 +9,7 @@ import logo from "@/assets/logo.png";
 
 type NavItem =
   | { to: "/"; hash: string; label: string }
-  | { to: "/about" | "/services" | "/doctors" | "/patient-visitor-guide" | "/faq"; hash?: undefined; label: string };
+  | { to: "/about" | "/services" | "/doctors" | "/patient-visitor-guide" | "/faq" | "/contact"; hash?: undefined; label: string };
 
 export function Header() {
   const { lang, setLang, t } = useLang();
@@ -42,7 +42,7 @@ export function Header() {
     { to: "/doctors", label: t.nav.doctors },
     { to: "/patient-visitor-guide", label: p.nav.guide },
     { to: "/faq", label: p.nav.faq },
-    { to: "/", hash: "contact", label: t.nav.contact },
+    { to: "/contact", label: t.nav.contact },
   ];
 
   return (
