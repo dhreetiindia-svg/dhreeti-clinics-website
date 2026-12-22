@@ -207,12 +207,20 @@ function Page() {
             </div>
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{hf.title}</h2>
             <p className="max-w-xl text-muted-foreground">{hf.text}</p>
-            <Link
-              to="/patient-feedback"
-              className="inline-flex min-h-12 items-center justify-center rounded-xl bg-gradient-hero px-6 py-3 font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
-            >
-              {hf.button}
-            </Link>
+            <div className="flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row">
+              <Link
+                to="/patient-feedback"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl bg-gradient-hero px-6 py-3 font-semibold text-white shadow-soft transition-transform hover:-translate-y-0.5"
+              >
+                {hf.button}
+              </Link>
+              <Link
+                to="/feedback"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl border-2 border-primary bg-card px-6 py-3 font-semibold text-primary transition-colors hover:bg-secondary"
+              >
+                {hf.staffButton}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
