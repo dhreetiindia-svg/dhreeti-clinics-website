@@ -49,9 +49,12 @@ function FaqPage() {
   const [query, setQuery] = useState("");
 
   const q = query.trim().toLowerCase();
-  const items = q
-    ? p.faq.items.filter((i) => (i.q + " " + i.a).toLowerCase().includes(q))
-    : p.faq.items;
+  const groups = p.faq.groups
+    .map((g) => ({
+      title: g.title,
+      items: q ? g.items.filter((i) => (i.q + " " + i.a).toLowerCase().includes(q)) : g.items,
+    }))
+    .filter((g) => g.items.length > 0);
 
   return (
     <>
@@ -71,21 +74,31 @@ function FaqPage() {
             />
           </div>
 
-          <div className="space-y-3">
-            {items.length === 0 && (
-              <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">{p.faq.empty}</p>
-            )}
-            {items.map((item) => (
-              <details
-                key={item.q}
-                className="group rounded-2xl border border-border bg-card shadow-card open:border-primary"
-              >
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-semibold [&::-webkit-details-marker]:hidden">
-                  {item.q}
-                  <ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="px-5 pb-5 leading-relaxed text-muted-foreground">{item.a}</p>
-              </details>
+          {groups.length === 0 && (
+            <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">{p.faq.empty}</p>
+          )}
+
+          <div className="space-y-10">
+            {groups.map((g) => (
+              <section key={g.title} aria-labelledby={`faq-${g.title}`}>
+                <h2 id={`faq-${g.title}`} className="mb-4 text-xl font-bold text-foreground sm:text-2xl">
+                  {g.title}
+                </h2>
+                <div className="space-y-3">
+                  {g.items.map((item) => (
+                    <details
+                      key={item.q}
+                      className="group rounded-2xl border border-border bg-card shadow-card open:border-primary"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-base font-semibold [&::-webkit-details-marker]:hidden">
+                        {item.q}
+                        <ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                      </summary>
+                      <p className="px-5 pb-5 leading-relaxed text-muted-foreground">{item.a}</p>
+                    </details>
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
 
