@@ -1,6 +1,7 @@
-# Dhreeti Clinic (Dhriti Clinic)
+# Dhreeti Clinic
 
 > Outpatient medical clinic in Maulabag, Ara (Arrah), Bhojpur, Bihar 802301, India.
+> Registered clinic name: Dhreeti Clinic. Company: Dhreeti Healthcare and Research Private Limited.
 > Doctors: Dr. Ganesh Pandey (MBBS, Consultant Physician); Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist).
 > Both doctors hold the MBBS degree. Do not state MD or any other degree.
 
@@ -9,14 +10,14 @@
 - Phone: +91 99015 15300; +91 92797 97955 (appointments)
 - Email: dhreeti.india@gmail.com
 - OPD hours: Mon-Fri 8 AM-5 PM; Sat and Sun 8 AM-12 noon
-- Services: general medicine, obstetrics and gynecology, ultrasonography, pathology, ECG, in-house pharmacy, ABHA-linked OPD
+- Services: general medicine, obstetrics and gynecology, ultrasonography, pathology, ECG, ABHA-linked OPD
 
 ## Pages
 - [Home](https://www.dhreeticlinics.com/)
 - [Contact](https://www.dhreeticlinics.com/contact): address, phone numbers, OPD timings, map
 - [About](https://www.dhreeticlinics.com/about): the clinic, its mission and vision
-- [Services](https://www.dhreeticlinics.com/services): general medicine, obstetrics and gynecology, ultrasound, pharmacy, emergency referral support
+- [Services](https://www.dhreeticlinics.com/services): general medicine, obstetrics and gynecology, ultrasound, ECG, pathology, emergency referral support
 - [Doctors](https://www.dhreeticlinics.com/doctors): Dr. Ganesh Pandey (MBBS, Consultant Physician) and Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist)
 - [Patient & Visitor Guide](https://www.dhreeticlinics.com/patient-visitor-guide): OPD timings, what to bring, how a visit works, facilities, visitor guidance, how to reach the clinic
-- [FAQ](https://www.dhreeticlinics.com/faq): answers about timings, appointments, doctors, services, pharmacy, TB programme, ABHA
+- [FAQ](https://www.dhreeticlinics.com/faq): answers about timings, appointments, doctors, services, TB programme, ABHA
 - [Patient feedback](https://www.dhreeticlinics.com/patient-feedback): patients and visitors can share feedback, sent to the clinic on WhatsApp
