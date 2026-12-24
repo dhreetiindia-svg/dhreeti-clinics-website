@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import {
   Activity, Baby, Check, Clock, FlaskConical, HeartPulse, MapPin, MessageCircle, Mail, Phone,
-  Pill, Siren, Stethoscope, BedDouble,
+  Siren, Stethoscope, BedDouble,
 } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
@@ -34,7 +34,7 @@ export const Route = createFileRoute("/patient-visitor-guide")({
   ),
 });
 
-const FACILITY_ICONS = [Stethoscope, Baby, Activity, FlaskConical, HeartPulse, Pill, BedDouble];
+const FACILITY_ICONS = [Stethoscope, Baby, Activity, FlaskConical, HeartPulse, BedDouble];
 
 function GuidePage() {
   const { lang, t } = useLang();
