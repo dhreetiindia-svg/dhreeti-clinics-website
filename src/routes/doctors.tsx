@@ -5,7 +5,6 @@ import { CtaBand } from "@/components/site/CtaBand";
 import { DoctorCard } from "@/components/site/cards";
 import { useLang } from "@/lib/lang-context";
 import { pageText } from "@/lib/page-i18n";
-import doctorsPhoto from "@/assets/doctors.jpeg";
 
 const URL = "https://www.dhreeticlinics.com/doctors";
 
@@ -42,11 +41,6 @@ function DoctorsPage() {
       <PageHero title={s.doctorsTitle} subtitle={s.doctorsSubtitle} />
       <section className="py-12 sm:py-16">
         <div className="container mx-auto max-w-5xl px-4">
-          <img
-            src={doctorsPhoto}
-            alt="Dr. Ganesh Pandey and Dr. Pragya Rajesh"
-            className="mb-8 w-full rounded-3xl object-cover shadow-soft"
-          />
           <div className="grid gap-6 md:grid-cols-2">
             <DoctorCard name={t.services.gm.doctor} specialty={s.gmSpec} desc={t.services.gm.desc} />
             <DoctorCard name={t.services.ob.doctor} specialty={s.obSpec} desc={t.services.ob.desc} />
