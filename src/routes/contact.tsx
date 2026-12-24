@@ -17,7 +17,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          "Contact Dhreeti Clinic, near D.E.O. Office, Maulabag, Arrah, Bihar 802301. Call 99015 15300 or 92797 97955. OPD Mon–Fri 8–5, Sat–Sun 8–12. Pharmacy 24/7.",
+          "Contact Dhreeti Clinic, near D.E.O. Office, Maulabag, Arrah, Bihar 802301. Call 99015 15300 or 92797 97955. OPD Mon–Fri 8–5, Sat–Sun 8–12.",
       },
       { property: "og:title", content: "Contact Dhreeti Clinic — Ara, Bihar" },
       {
