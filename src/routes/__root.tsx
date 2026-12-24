@@ -77,14 +77,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology, ECG and pharmacy. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300.",
+          "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology and ECG. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300.",
       },
       { name: "author", content: "Dhreeti Clinic" },
-      { property: "og:title", content: "Dhreeti (Dhriti) Clinic — Ara, Bihar" },
+      { property: "og:title", content: "Dhreeti Clinic — Ara, Bihar" },
       {
         property: "og:description",
         content:
-          "Reliable & affordable healthcare in Maulabag, Arrah: physician, gynecologist, ultrasound, pathology, ECG, day care and pharmacy. Call 99015 15300.",
+          "Healthcare in Maulabag, Arrah: physician, gynecologist, ultrasound, pathology, ECG and day care. Call 99015 15300.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
