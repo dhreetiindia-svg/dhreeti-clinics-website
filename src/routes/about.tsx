@@ -61,7 +61,7 @@ function AboutPage() {
       </section>
 
       <section className="bg-gradient-soft py-10">
-        <div className="container mx-auto grid grid-cols-2 gap-4 px-4 md:grid-cols-4">
+        <div className="container mx-auto grid grid-cols-1 gap-4 px-4 sm:grid-cols-3">
           {s.stats.map(([value, label]) => (
             <div key={label} className="rounded-2xl border border-border bg-card p-5 text-center shadow-card">
               <div className="text-3xl font-bold text-primary" dir="ltr">{value}</div>
