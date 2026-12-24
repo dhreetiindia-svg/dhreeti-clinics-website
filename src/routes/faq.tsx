@@ -26,12 +26,12 @@ export const Route = createFileRoute("/faq")({
       {
         name: "description",
         content:
-          "Answers about Dhreeti Clinic, Maulabag, Arrah: OPD timings, booking an appointment, doctors, ultrasound, pathology, ECG, pharmacy and the TB programme.",
+          "Answers about Dhreeti Clinic, Maulabag, Arrah: OPD timings, booking an appointment, doctors, ultrasound, pathology, ECG and the TB programme.",
       },
       { property: "og:title", content: "FAQ — Dhreeti Clinic, Ara, Bihar" },
       {
         property: "og:description",
-        content: "OPD timings, appointments, doctors, tests and pharmacy: quick answers from Dhreeti Clinic.",
+        content: "OPD timings, appointments, doctors and tests: quick answers from Dhreeti Clinic.",
       },
     ],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(faqJsonLd) }],
