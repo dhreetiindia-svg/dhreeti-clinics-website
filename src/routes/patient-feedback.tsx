@@ -33,7 +33,7 @@ const ASPECTS_EN: Record<(typeof ASPECT_IDS)[number], string> = {
   doctor: "Doctor's explanation and care",
   waiting: "Waiting time",
   clean: "Cleanliness",
-  services: "Pharmacy and lab services",
+  services: "Lab and diagnostic services",
 };
 const OVERALL_EN = ["Poor", "Fair", "Good", "Very good", "Excellent"];
 
