@@ -75,7 +75,7 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="container mx-auto mt-8 border-t border-white/10 px-4 pt-6 text-center text-sm opacity-70">
-        © {new Date().getFullYear()} Dhreeti Clinic. {t.footer.rights}.
+        © {new Date().getFullYear()} {CLINIC.company} · Dhreeti Clinic. {t.footer.rights}.
       </div>
     </footer>
   );
