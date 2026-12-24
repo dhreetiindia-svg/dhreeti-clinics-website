@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Phone, MapPin, Stethoscope, Baby, Activity,
-  Calendar, FlaskConical, ShoppingBag, Clock, ShieldCheck, Heart, Star,
+  Calendar, FlaskConical, Clock, ShieldCheck, Heart, Star,
 } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { SiteLayout } from "@/components/site/SiteLayout";
@@ -9,7 +9,6 @@ import { ServiceCard, DoctorCard } from "@/components/site/cards";
 import { OpdStatus } from "@/components/site/OpdStatus";
 import { pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
-import doctors from "@/assets/doctors.jpeg";
 import baby from "@/assets/baby.jpeg";
 import stethoscope from "@/assets/stethoscope.jpeg";
 import ot from "@/assets/ot.jpeg";
@@ -20,9 +19,9 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:url", content: "https://www.dhreeticlinics.com/" },
       { title: "Dhreeti Clinic Arrah – Physician, Gynecologist, Ultrasound" },
-      { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology, ECG and pharmacy. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300." },
-      { property: "og:title", content: "Dhreeti (Dhriti) Clinic — Ara, Bihar" },
-      { property: "og:description", content: "Reliable & affordable healthcare in Maulabag, Arrah: physician, gynecologist, ultrasound, pathology, ECG, day care and pharmacy. Call 99015 15300." },
+      { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology and ECG. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300." },
+      { property: "og:title", content: "Dhreeti Clinic — Ara, Bihar" },
+      { property: "og:description", content: "Healthcare in Maulabag, Arrah: physician, gynecologist, ultrasound, pathology, ECG and day care. Call 99015 15300." },
     ],
   }),
   component: () => (
@@ -62,21 +61,25 @@ function Page() {
               </a>
             </div>
             <div className="flex items-center gap-6 pt-4">
-              <div><div className="text-2xl font-bold text-primary">10k+</div><div className="text-xs text-muted-foreground">Patients cared</div></div>
-              <div className="h-10 w-px bg-border" />
-              <div><div className="text-2xl font-bold text-primary">24/7</div><div className="text-xs text-muted-foreground">Pharmacy</div></div>
-              <div className="h-10 w-px bg-border" />
-              <div><div className="text-2xl font-bold text-primary">2</div><div className="text-xs text-muted-foreground">Specialists</div></div>
+              {st.stats.map(([value, label], i) => (
+                <div key={label} className="flex items-center gap-6">
+                  {i > 0 && <div className="h-10 w-px bg-border" />}
+                  <div>
+                    <div className="text-2xl font-bold text-primary" dir="ltr">{value}</div>
+                    <div className="text-xs text-muted-foreground">{label}</div>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
           <div className="relative anim-float">
             <div className="absolute -inset-4 bg-gradient-hero rounded-3xl blur-2xl opacity-20" />
-            <img src={doctors} alt="Dr. Ganesh Pandey and Dr. Pragya Rajesh" className="relative rounded-3xl shadow-soft w-full object-cover" />
+            <img src={stethoscope} alt="" className="relative rounded-3xl shadow-soft w-full object-cover" />
             <div className="absolute -bottom-4 start-4 bg-card rounded-2xl shadow-card p-3 flex items-center gap-2">
               <img src={logo} alt="" className="h-10 w-10" />
               <div>
-                <div className="text-xs text-muted-foreground">Trusted by</div>
-                <div className="text-sm font-bold text-primary">Ara families</div>
+                <div className="text-xs text-muted-foreground">Dhreeti Clinic</div>
+                <div className="text-sm font-bold text-primary">Maulabag, Ara</div>
               </div>
             </div>
           </div>
@@ -90,10 +93,9 @@ function Page() {
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{t.actionCenter.title}</h2>
             <p className="text-muted-foreground mt-2">{t.actionCenter.subtitle}</p>
           </div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid sm:grid-cols-2 gap-4 max-w-3xl mx-auto">
             <ActionCard icon={<Calendar className="h-7 w-7" />} title={t.actions.appointment} desc={t.actions.appointmentDesc} href="/book" />
             <ActionCard icon={<FlaskConical className="h-7 w-7" />} title={t.actions.lab} desc={t.actions.labDesc} href="https://wa.me/919901515300?text=I%20want%20to%20book%20a%20Blood%2FUrine%20test" />
-            <ActionCard icon={<ShoppingBag className="h-7 w-7" />} title={t.actions.meds} desc={t.actions.medsDesc} href="https://wa.me/919901515300?text=I%20want%20to%20order%20medicines" />
           </div>
         </div>
       </section>
@@ -191,7 +193,7 @@ function Page() {
                 <div>
                   <div className="font-semibold">Hours</div>
                    <p className="text-muted-foreground">OPD: Mon – Fri 8 AM – 5 PM · Sat &amp; Sun 8 AM – 12 PM</p>
-                  <p className="text-muted-foreground">Pharmacy 24/7 · Other times: by appointment or emergency call</p>
+                  <p className="text-muted-foreground">Other times: by appointment or emergency call</p>
                 </div>
               </div>
             </div>
