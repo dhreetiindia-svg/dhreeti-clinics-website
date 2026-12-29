@@ -18,6 +18,10 @@
 - [Contact](https://www.dhreeticlinics.com/contact): address, phone numbers, OPD timings, map
 - [About](https://www.dhreeticlinics.com/about): the clinic, its mission and vision
 - [Services](https://www.dhreeticlinics.com/services): general medicine, obstetrics and gynecology, normal delivery, ultrasound, ECG, pathology, day care, emergency referral support
+- [Ultrasound (USG) in Arrah](https://www.dhreeticlinics.com/ultrasound-ara): ultrasound scans strictly conducted by Dr. Pragya Rajesh (MBBS, NMC 106992)
+- [OB-GYN & Normal Delivery in Arrah](https://www.dhreeticlinics.com/gynecologist-normal-delivery-ara): women's health, ANC, PNC, normal delivery, and referral coordination
+- [General Physician, ECG & Day Care in Arrah](https://www.dhreeticlinics.com/general-physician-ecg-ara): family medicine, BP, diabetes, ECG, TB programme, ABHA OPD, and day-care observation
+- [Pathology & Lab Tests in Arrah](https://www.dhreeticlinics.com/pathology-lab-tests-ara): blood, urine, screening panels, report review, and area-based home sample collection
 - [Doctors](https://www.dhreeticlinics.com/doctors): Dr. Ganesh Pandey (MBBS, Consultant Physician, NMC 106994) and Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist, NMC 106992)
 - [Patient & Visitor Guide](https://www.dhreeticlinics.com/patient-visitor-guide): OPD timings, what to bring, how a visit works, facilities, visitor guidance, how to reach the clinic
 - [Disease and Conditions](https://www.dhreeticlinics.com/disease-and-conditions): medically reviewed patient guide to cold, cough, fever, antenatal and postnatal care, normal delivery, TB, diabetes, hypertension and CKD
