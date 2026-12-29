@@ -45,6 +45,9 @@ const uiEn = {
   faqTitle: "Frequently asked questions",
   clinicBoxTitle: "Dhreeti Clinic, Maulabag, Ara",
   clinicBoxAddress: "Near D.E.O. Office, Maulabag, Ara, Bhojpur, Bihar 802301",
+  reviewedBy:
+    "Medically reviewed by: Dr. Ganesh Pandey, MBBS (NMC Reg. No. 106994) & Dr. Pragya Rajesh, MBBS (NMC Reg. No. 106992) · Last updated: December 2026",
+  disclaimerLinkLabel: "Read full Medical Disclaimer",
 };
 
 export type ConditionsUiText = typeof uiEn;
@@ -87,6 +90,9 @@ const uiHi: ConditionsUiText = {
   faqTitle: "अक्सर पूछे जाने वाले प्रश्न",
   clinicBoxTitle: "धृति क्लीनिक, मौलाबाग, आरा",
   clinicBoxAddress: "डी.ई.ओ. कार्यालय के पास, मौलाबाग, आरा, भोजपुर, बिहार 802301",
+  reviewedBy:
+    "चिकित्सीय समीक्षा: डॉ. गणेश पांडेय, MBBS (NMC पंजीकरण संख्या 106994) एवं डॉ. प्रज्ञा राजेश, MBBS (NMC पंजीकरण संख्या 106992) · अंतिम अपडेट: दिसंबर 2026",
+  disclaimerLinkLabel: "पूरा चिकित्सीय अस्वीकरण पढ़ें",
 };
 
 const uiUr: ConditionsUiText = {
@@ -127,6 +133,9 @@ const uiUr: ConditionsUiText = {
   faqTitle: "اکثر پوچھے جانے والے سوالات",
   clinicBoxTitle: "دھریتی کلینک، مولا باغ، آرا",
   clinicBoxAddress: "ڈی.ای.او. آفس کے قریب، مولا باغ، آرا، بھوجپور، بہار 802301",
+  reviewedBy:
+    "طبی نظرثانی: ڈاکٹر گنیش پانڈے، MBBS (NMC رجسٹریشن نمبر 106994) اور ڈاکٹر پرگیہ راجیش، MBBS (NMC رجسٹریشن نمبر 106992) · آخری اپ ڈیٹ: دسمبر 2026",
+  disclaimerLinkLabel: "مکمل طبی انتباہ پڑھیں",
 };
 
 export const conditionsUiText: Record<Lang, ConditionsUiText> = {

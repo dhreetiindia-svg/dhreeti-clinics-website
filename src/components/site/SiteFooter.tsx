@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Facebook, Instagram, Youtube, Mail, MapPin, BookOpen, CircleHelp, Briefcase, HeartPulse } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { CLINIC, pageText } from "@/lib/page-i18n";
+import { legalLabels } from "@/lib/legal-i18n";
 import logo from "@/assets/logo.png";
 
 function SocialLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
@@ -21,6 +22,7 @@ function SocialLink({ href, label, children }: { href: string; label: string; ch
 export function SiteFooter() {
   const { lang, t } = useLang();
   const p = pageText[lang];
+  const legal = legalLabels[lang];
 
   return (
     <footer className="bg-foreground py-12 text-background">
@@ -74,8 +76,16 @@ export function SiteFooter() {
           <a href={`tel:${CLINIC.phone2Tel}`} className="block">{CLINIC.phone2}</a>
         </div>
       </div>
-      <div className="container mx-auto mt-8 border-t border-white/10 px-4 pt-6 text-center text-sm opacity-70">
-        © {new Date().getFullYear()} {CLINIC.company} · Dhreeti Clinic. {t.footer.rights}.
+      <div className="container mx-auto mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 px-4 pt-6 text-center text-sm opacity-80 sm:flex-row sm:text-start">
+        <p>© {new Date().getFullYear()} {CLINIC.company} · Dhreeti Clinic. {t.footer.rights}.</p>
+        <div className="flex flex-wrap items-center justify-center gap-4 text-xs">
+          <Link to="/privacy-policy" className="underline-offset-4 hover:underline">
+            {legal.privacyLink}
+          </Link>
+          <Link to="/medical-disclaimer" className="underline-offset-4 hover:underline">
+            {legal.disclaimerLink}
+          </Link>
+        </div>
       </div>
     </footer>
   );

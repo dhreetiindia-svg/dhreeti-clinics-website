@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Baby, Bug, CalendarCheck, ChevronDown, Droplets, HeartPulse, Info, MessageCircle, Phone, Search, Siren, Thermometer,
 } from "lucide-react";
@@ -25,6 +25,11 @@ const jsonLd = {
       url: URL,
       description: DESCRIPTION,
       inLanguage: "en-IN",
+      dateModified: "2026-12-29",
+      reviewedBy: [
+        { "@type": "Physician", "@id": "https://www.dhreeticlinics.com/#dr-ganesh-pandey", name: "Dr. Ganesh Pandey" },
+        { "@type": "Physician", "@id": "https://www.dhreeticlinics.com/#dr-pragya-rajesh", name: "Dr. Pragya Rajesh" },
+      ],
       audience: { "@type": "MedicalAudience", audienceType: "Patient" },
       about: CATEGORIES.flatMap((c) => c.conditions).map((c) => ({ "@type": "MedicalCondition", name: c.name })),
       publisher: { "@type": "MedicalClinic", name: "Dhreeti Clinic", url: "https://www.dhreeticlinics.com/" },
@@ -209,12 +214,20 @@ function ConditionsPage() {
             </div>
           </div>
 
-          <p className="mt-4 flex gap-3 rounded-xl bg-muted p-4 text-sm leading-relaxed text-muted-foreground">
-            <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            <span>
-              <strong className="text-foreground">{ui.disclaimerTitle}</strong> {ui.disclaimerText}
-            </span>
-          </p>
+          <div className="mt-4 space-y-2 rounded-xl bg-muted p-4 text-sm leading-relaxed text-muted-foreground">
+            <p className="flex gap-3">
+              <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <span>
+                <strong className="text-foreground">{ui.disclaimerTitle}</strong> {ui.disclaimerText}{" "}
+                <Link to="/medical-disclaimer" className="font-semibold text-primary underline underline-offset-4">
+                  {ui.disclaimerLinkLabel}
+                </Link>
+              </span>
+            </p>
+            <p className="border-t border-border pt-2 ps-8 text-xs font-medium text-foreground">
+              {ui.reviewedBy}
+            </p>
+          </div>
         </div>
       </section>
 
