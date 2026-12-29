@@ -8,8 +8,8 @@ import { useLang } from "@/lib/lang-context";
 import { pageText } from "@/lib/page-i18n";
 import { ALL_SERVICE_SLUGS, servicePagesByLang } from "@/lib/service-pages-i18n";
 import baby from "@/assets/baby.jpeg";
-import elderly from "@/assets/elderly.jpeg";
-import care from "@/assets/care.jpeg";
+import ot from "@/assets/ot.jpeg";
+import doctorsPhoto from "@/assets/doctors.jpeg";
 import stethoscope from "@/assets/stethoscope.jpeg";
 import ultrasound from "@/assets/ultrasound.jpeg";
 
@@ -58,13 +58,13 @@ function ServicesPage() {
             <ServiceCard icon={<Stethoscope />} image={stethoscope} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
             <ServiceCard icon={<Baby />} image={baby} title={t.services.ob.title} doctor={t.services.ob.doctor} desc={t.services.ob.desc} />
             <ServiceCard icon={<Activity />} image={ultrasound} title={t.services.us.title} desc={t.services.us.desc} />
-            <ServiceCard icon={<Ambulance />} image={elderly} title={t.services.ref.title} desc={t.services.ref.desc} highlight />
-            <ServiceCard icon={<Heart />} image={care} title={s.careTitle} desc={s.careDesc} />
+            <ServiceCard icon={<Ambulance />} image={ot} title={t.services.ref.title} desc={t.services.ref.desc} highlight />
+            <ServiceCard icon={<Heart />} image={doctorsPhoto} title={s.careTitle} desc={s.careDesc} />
           </div>
         </div>
       </section>
 
-      <section className="bg-gradient-soft py-12">
+      <section className="reveal bg-gradient-soft py-12">
         <div className="container mx-auto max-w-5xl px-4">
           <h2 className="mb-6 text-center text-2xl font-bold text-foreground sm:text-3xl">
             {DETAIL_HEADING[lang]}
@@ -76,7 +76,7 @@ function ServicesPage() {
                 <Link
                   key={slug}
                   to={`/${slug}`}
-                  className="group flex items-start justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-card transition-colors hover:border-primary"
+                  className="card-3d group flex items-start justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-card"
                 >
                   <div>
                     <div className="font-bold text-foreground group-hover:text-primary">{info.cardLabel}</div>

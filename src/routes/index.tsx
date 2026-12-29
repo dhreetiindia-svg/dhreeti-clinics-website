@@ -41,23 +41,25 @@ function Page() {
     <>
       {/* HERO */}
       <section id="home" className="relative overflow-hidden bg-gradient-soft">
-        <div className="container mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
+        <div aria-hidden className="anim-orb pointer-events-none absolute -top-28 -end-24 h-96 w-96 rounded-full bg-gradient-hero opacity-20 blur-3xl" />
+        <div aria-hidden className="anim-orb-slow pointer-events-none absolute -bottom-24 -start-24 h-80 w-80 rounded-full bg-primary-glow opacity-15 blur-3xl" />
+        <div className="container relative mx-auto px-4 py-12 sm:py-20 grid lg:grid-cols-2 gap-10 items-center">
           <div className="space-y-6 anim-fade-up">
             <div className="flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-secondary text-secondary-foreground text-xs font-semibold">
-                <ShieldCheck className="h-4 w-4" /> Est. 2022 · Ara, Bhojpur
+              <div className="glass-card inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-secondary-foreground text-xs font-semibold">
+                <ShieldCheck className="h-4 w-4 text-primary" /> Est. 2022 · Ara, Bhojpur
               </div>
               <OpdStatus />
             </div>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
+            <h1 className="anim-fade-delay-1 text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight">
               {t.hero.title}
             </h1>
-            <p className="text-base sm:text-lg text-muted-foreground max-w-xl">{t.hero.subtitle}</p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <a href="/book" className="bg-gradient-hero text-white font-semibold px-6 py-4 rounded-xl shadow-soft min-h-12 inline-flex items-center justify-center gap-2">
+            <p className="anim-fade-delay-2 text-base sm:text-lg text-muted-foreground max-w-xl">{t.hero.subtitle}</p>
+            <div className="anim-fade-delay-2 flex flex-col sm:flex-row gap-3">
+              <a href="/book" className="btn-3d bg-gradient-hero text-white font-semibold px-6 py-4 rounded-xl shadow-soft min-h-12 inline-flex items-center justify-center gap-2">
                 <Calendar className="h-5 w-5" /> {t.hero.cta1}
               </a>
-              <a href="tel:+919901515300" className="bg-card border-2 border-primary text-primary font-semibold px-6 py-4 rounded-xl min-h-12 inline-flex items-center justify-center gap-2">
+              <a href="tel:+919901515300" className="btn-3d bg-card border-2 border-primary text-primary font-semibold px-6 py-4 rounded-xl min-h-12 inline-flex items-center justify-center gap-2">
                 <Phone className="h-5 w-5" /> {t.hero.cta2}
               </a>
             </div>
@@ -73,14 +75,16 @@ function Page() {
               ))}
             </div>
           </div>
-          <div className="relative anim-float">
-            <div className="absolute -inset-4 bg-gradient-hero rounded-3xl blur-2xl opacity-20" />
-            <img src={stethoscope} alt="General medicine consultation equipment at Dhreeti Clinic, Maulabag, Arrah" className="relative rounded-3xl shadow-soft w-full object-cover" />
-            <div className="absolute -bottom-4 start-4 bg-card rounded-2xl shadow-card p-3 flex items-center gap-2">
-              <img src={logo} alt="Dhreeti Clinic logo" width={40} height={40} className="h-10 w-10" />
-              <div>
-                <div className="text-xs text-muted-foreground">Dhreeti Clinic</div>
-                <div className="text-sm font-bold text-primary">Maulabag, Ara</div>
+          <div className="stage-3d relative">
+            <div className="hero-3d-frame">
+              <div className="absolute -inset-4 bg-gradient-hero rounded-3xl blur-2xl opacity-25" />
+              <img src={stethoscope} alt="General medicine consultation equipment at Dhreeti Clinic, Maulabag, Arrah" className="relative rounded-3xl shadow-3d w-full aspect-[4/3] object-cover border border-white/60" />
+              <div className="hero-3d-badge absolute -bottom-5 start-5 rounded-2xl p-3 flex items-center gap-2.5">
+                <img src={logo} alt="Dhreeti Clinic logo" width={40} height={40} className="h-10 w-10" />
+                <div>
+                  <div className="text-xs text-muted-foreground">Dhreeti Clinic</div>
+                  <div className="text-sm font-bold text-primary">Maulabag, Ara</div>
+                </div>
               </div>
             </div>
           </div>
@@ -88,7 +92,7 @@ function Page() {
       </section>
 
       {/* ACTION CENTER */}
-      <section className="py-12 sm:py-16">
+      <section className="reveal py-12 sm:py-16">
         <div className="container mx-auto px-4">
           <div className="text-center mb-8">
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{t.actionCenter.title}</h2>
@@ -102,7 +106,7 @@ function Page() {
       </section>
 
       {/* SERVICES */}
-      <section id="services" className="py-16 sm:py-20 bg-gradient-soft">
+      <section id="services" className="reveal py-16 sm:py-20 bg-gradient-soft">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12 max-w-2xl mx-auto">
             <h2 className="text-3xl sm:text-4xl font-bold text-foreground">{t.services.title}</h2>
@@ -122,7 +126,7 @@ function Page() {
       </section>
 
       {/* DOCTORS */}
-      <section id="doctors" className="py-16 sm:py-20">
+      <section id="doctors" className="reveal py-16 sm:py-20">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl sm:text-4xl font-bold text-center text-foreground mb-12">{st.doctorsTitle}</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
@@ -138,7 +142,7 @@ function Page() {
       </section>
 
       {/* MISSION */}
-      <section id="about" className="py-16 sm:py-20 bg-gradient-hero text-white">
+      <section id="about" className="reveal py-16 sm:py-20 bg-gradient-hero text-white">
         <div className="container mx-auto px-4">
           <h2 className="text-3xl sm:text-4xl font-bold text-center mb-12">{t.mission.title}</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto">
@@ -162,7 +166,7 @@ function Page() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="py-16 sm:py-20">
+      <section id="contact" className="reveal py-16 sm:py-20">
         <div className="container mx-auto px-4 grid lg:grid-cols-2 gap-10">
           <div>
             <h2 className="text-3xl sm:text-4xl font-bold mb-6">{t.contact.title}</h2>
@@ -211,7 +215,7 @@ function Page() {
       </section>
 
       {/* FEEDBACK */}
-      <section id="feedback" className="bg-gradient-soft py-14 sm:py-16">
+      <section id="feedback" className="reveal bg-gradient-soft py-14 sm:py-16">
         <div className="container mx-auto px-4">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 rounded-2xl border border-border bg-card p-8 text-center shadow-card">
             <div className="flex gap-1" aria-hidden="true">
@@ -235,10 +239,10 @@ function Page() {
 }
 
 function ActionCard({ icon, title, desc, onClick, href }: { icon: React.ReactNode; title: string; desc: string; onClick?: () => void; href?: string }) {
-  const cls = "group flex items-start gap-4 p-5 rounded-2xl bg-card border border-border hover:border-primary hover:shadow-soft transition-all text-start min-h-20 w-full";
+  const cls = "card-3d group flex items-start gap-4 p-5 rounded-2xl bg-card border border-border shadow-card text-start min-h-20 w-full";
   const inner = (
     <>
-      <div className="h-14 w-14 rounded-xl bg-gradient-hero text-white inline-flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">{icon}</div>
+      <div className="icon-3d h-14 w-14 rounded-xl bg-gradient-hero text-white inline-flex items-center justify-center shrink-0 shadow-soft">{icon}</div>
       <div>
         <div className="font-bold text-base sm:text-lg text-foreground">{title}</div>
         <div className="text-sm text-muted-foreground mt-0.5">{desc}</div>

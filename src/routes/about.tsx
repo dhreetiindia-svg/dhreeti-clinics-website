@@ -5,7 +5,7 @@ import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { useLang } from "@/lib/lang-context";
 import { pageText } from "@/lib/page-i18n";
-import care from "@/assets/care.jpeg";
+import doctorsPhoto from "@/assets/doctors.jpeg";
 
 const URL = "https://www.dhreeticlinics.com/about";
 
@@ -41,22 +41,24 @@ function AboutPage() {
     <>
       <PageHero title={s.aboutTitle} subtitle={s.aboutSubtitle} />
 
-      <section className="py-12 sm:py-16">
+      <section className="reveal py-12 sm:py-16">
         <div className="container mx-auto grid items-center gap-10 px-4 lg:grid-cols-2">
           <div className="space-y-4">
             <h2 className="text-3xl font-bold sm:text-4xl">{s.careTitle}</h2>
             <p className="text-lg leading-relaxed text-muted-foreground">{t.hero.subtitle}</p>
             <p className="leading-relaxed text-muted-foreground">{s.careDesc}</p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <Link to="/services" className="inline-flex min-h-12 items-center rounded-xl bg-gradient-hero px-5 py-3 font-semibold text-white shadow-soft">
+              <Link to="/services" className="btn-3d inline-flex min-h-12 items-center rounded-xl bg-gradient-hero px-5 py-3 font-semibold text-white shadow-soft">
                 {s.viewServices}
               </Link>
-              <Link to="/doctors" className="inline-flex min-h-12 items-center rounded-xl border-2 border-primary px-5 py-3 font-semibold text-primary hover:bg-secondary">
+              <Link to="/doctors" className="btn-3d inline-flex min-h-12 items-center rounded-xl border-2 border-primary px-5 py-3 font-semibold text-primary hover:bg-secondary">
                 {s.viewDoctors}
               </Link>
             </div>
           </div>
-          <img src={care} alt="Family medical care at Dhreeti Clinic, Maulabag, Arrah" loading="lazy" className="w-full rounded-3xl object-cover shadow-soft" />
+          <div className="stage-3d">
+            <img src={doctorsPhoto} alt="Dr. Ganesh Pandey and Dr. Pragya Rajesh, MBBS — Dhreeti Clinic, Maulabag, Arrah" loading="lazy" className="hero-3d-frame w-full rounded-3xl aspect-[3/2] object-cover object-top shadow-3d border border-white/60" />
+          </div>
         </div>
       </section>
 
