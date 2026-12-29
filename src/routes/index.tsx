@@ -19,7 +19,7 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:url", content: "https://www.dhreeticlinics.com/" },
       { title: "Dhreeti Clinic Arrah – Physician, Gynecologist, Ultrasound" },
-      { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, normal delivery, day care, ultrasound, pathology & ECG. OPD Mon–Fri 9–2 & 4–6 PM, Sat–Sun 9–12 PM. Call 99015 15300." },
+      { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, normal delivery, day care, ultrasound, pathology & ECG. OPD Mon–Fri 8–2 & 4–6 PM, Sat–Sun 8–12 PM. Call 99015 15300." },
       { property: "og:title", content: "Dhreeti Clinic — Ara, Bihar" },
       { property: "og:description", content: "Healthcare in Maulabag, Arrah: physician, gynecologist, normal delivery, day care, ultrasound, pathology & ECG. Call 99015 15300." },
       { property: "og:image", content: "https://www.dhreeticlinics.com/og-image.png" },
@@ -193,8 +193,8 @@ function Page() {
                 </div>
                 <div>
                   <div className="font-semibold">Hours</div>
-                  <p className="text-muted-foreground">OPD: Mon – Fri 9 AM – 2 PM &amp; 4 PM – 6 PM</p>
-                  <p className="text-muted-foreground">Sat &amp; Sun: 9 AM – 12 PM</p>
+                  <p className="text-muted-foreground">OPD: Mon – Fri 8 AM – 2 PM &amp; 4 PM – 6 PM</p>
+                  <p className="text-muted-foreground">Sat &amp; Sun: 8 AM – 12 PM</p>
                 </div>
               </div>
             </div>

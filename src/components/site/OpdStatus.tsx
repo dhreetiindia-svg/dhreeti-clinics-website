@@ -7,7 +7,7 @@ const DAY: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fr
 type StatusKey = "until2" | "until6" | "until12" | "opens4" | "opensToday" | "opensTomorrow";
 type Status = { open: boolean; detailKey: StatusKey };
 
-/** OPD: Mon–Fri 9 AM–2 PM & 4 PM–6 PM, Sat & Sun 9 AM–12 noon (India time). */
+/** OPD: Mon–Fri 8 AM–2 PM & 4 PM–6 PM, Sat & Sun 8 AM–12 noon (India time). */
 function getStatus(): Status {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Kolkata",
@@ -24,7 +24,7 @@ function getStatus(): Status {
 
   const weekend = day === 0 || day === 6;
 
-  if (minutes < 9 * 60) {
+  if (minutes < 8 * 60) {
     return { open: false, detailKey: "opensToday" };
   }
 

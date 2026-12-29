@@ -32,8 +32,8 @@ const en = {
     until6: "until 6 PM",
     until12: "until 12 noon",
     opens4: "opens today at 4 PM",
-    opensToday: "opens today at 9 AM",
-    opensTomorrow: "opens tomorrow at 9 AM",
+    opensToday: "opens today at 8 AM",
+    opensTomorrow: "opens tomorrow at 8 AM",
   },
   cta: {
     whatsapp: "Message us on WhatsApp",
@@ -70,8 +70,8 @@ const en = {
       "Everything to know before you come to Dhreeti Clinic: timings, what to bring, how a visit works and how to reach us.",
     hoursTitle: "OPD timings",
     hours: [
-      ["Monday – Friday", "9 AM – 2 PM & 4 PM – 6 PM"],
-      ["Saturday & Sunday", "9 AM – 12 noon"],
+      ["Monday – Friday", "8 AM – 2 PM & 4 PM – 6 PM"],
+      ["Saturday & Sunday", "8 AM – 12 noon"],
     ],
     hoursNote: "Emergencies and appointments are handled as they arise.",
     emergencyTitle: "In an emergency",
@@ -130,7 +130,7 @@ const en = {
       {
         title: "Clinic, doctors & timings",
         items: [
-          { q: "What are the OPD timings?", a: "OPD is open Monday to Friday from 9 AM to 2 PM and 4 PM to 6 PM, and on Saturday and Sunday from 9 AM to 12 noon. Emergencies and appointments are handled as they arise." },
+          { q: "What are the OPD timings?", a: "OPD is open Monday to Friday from 8 AM to 2 PM and 4 PM to 6 PM, and on Saturday and Sunday from 8 AM to 12 noon. Emergencies and appointments are handled as they arise." },
           { q: "Where is the clinic?", a: "Near D.E.O. Office, Maulabag, Ara, Bhojpur, Bihar 802301. You can open the location in Google Maps from the Patient Guide page." },
           { q: "Which doctors are available at the clinic?", a: "Dr. Ganesh Pandey is the Consultant Physician (general medicine) and Dr. Pragya Rajesh is the Consultant Obstetrician and Gynecologist. Both are MBBS doctors. OPD consultation and the initial investigations you may need are available for both general medicine and obstetrics and gynecology." },
         ],
@@ -228,8 +228,8 @@ const hi: PageText = {
     until6: "शाम 6 बजे तक",
     until12: "दोपहर 12 बजे तक",
     opens4: "आज शाम 4 बजे खुलेगा",
-    opensToday: "आज सुबह 9 बजे खुलेगा",
-    opensTomorrow: "कल सुबह 9 बजे खुलेगा",
+    opensToday: "आज सुबह 8 बजे खुलेगा",
+    opensTomorrow: "कल सुबह 8 बजे खुलेगा",
   },
   cta: {
     whatsapp: "WhatsApp पर संदेश भेजें",
@@ -266,8 +266,8 @@ const hi: PageText = {
       "धृति क्लीनिक आने से पहले जानने योग्य सब कुछ: समय, क्या साथ लाएँ, विज़िट कैसे होती है और हम तक कैसे पहुँचें।",
     hoursTitle: "OPD का समय",
     hours: [
-      ["सोमवार – शुक्रवार", "सुबह 9 – दोपहर 2 और शाम 4 – 6 बजे"],
-      ["शनिवार और रविवार", "सुबह 9 – दोपहर 12 बजे"],
+      ["सोमवार – शुक्रवार", "सुबह 8 – दोपहर 2 और शाम 4 – 6 बजे"],
+      ["शनिवार और रविवार", "सुबह 8 – दोपहर 12 बजे"],
     ],
     hoursNote: "आपातकाल और अपॉइंटमेंट ज़रूरत के अनुसार देखे जाते हैं।",
     emergencyTitle: "आपातकाल में",
@@ -326,7 +326,7 @@ const hi: PageText = {
       {
         title: "क्लीनिक, डॉक्टर और समय",
         items: [
-          { q: "OPD का समय क्या है?", a: "OPD सोमवार से शुक्रवार सुबह 9 से दोपहर 2 बजे और शाम 4 से 6 बजे तक, और शनिवार-रविवार सुबह 9 से दोपहर 12 बजे तक खुला रहता है। आपातकाल और अपॉइंटमेंट ज़रूरत के अनुसार देखे जाते हैं।" },
+          { q: "OPD का समय क्या है?", a: "OPD सोमवार से शुक्रवार सुबह 8 से दोपहर 2 बजे और शाम 4 से 6 बजे तक, और शनिवार-रविवार सुबह 8 से दोपहर 12 बजे तक खुला रहता है। आपातकाल और अपॉइंटमेंट ज़रूरत के अनुसार देखे जाते हैं।" },
           { q: "क्लीनिक कहाँ है?", a: "डी.ई.ओ. कार्यालय के पास, मौलाबाग, आरा, भोजपुर, बिहार 802301। मरीज़ गाइड पेज से लोकेशन Google Maps में खोल सकते हैं।" },
           { q: "क्लीनिक में कौन से डॉक्टर उपलब्ध हैं?", a: "डॉ. गणेश पांडेय कंसल्टेंट फ़िज़िशियन (जनरल मेडिसिन) हैं और डॉ. प्रज्ञा राजेश कंसल्टेंट प्रसूति एवं स्त्री रोग विशेषज्ञ हैं। दोनों MBBS डॉक्टर हैं। जनरल मेडिसिन और स्त्री एवं प्रसूति रोग, दोनों में OPD परामर्श और ज़रूरी शुरुआती जाँच उपलब्ध हैं।" },
         ],
@@ -422,8 +422,8 @@ const ur: PageText = {
     until6: "شام 6 بجے تک",
     until12: "دوپہر 12 بجے تک",
     opens4: "آج شام 4 بجے کھلے گی",
-    opensToday: "آج صبح 9 بجے کھلے گی",
-    opensTomorrow: "کل صبح 9 بجے کھلے گی",
+    opensToday: "آج صبح 8 بجے کھلے گی",
+    opensTomorrow: "کل صبح 8 بجے کھلے گی",
   },
   cta: {
     whatsapp: "WhatsApp پر پیغام بھیجیں",
@@ -460,8 +460,8 @@ const ur: PageText = {
       "دھریتی کلینک آنے سے پہلے جاننے کی ہر بات: اوقات، ساتھ کیا لائیں، وزٹ کیسے ہوتی ہے اور ہم تک کیسے پہنچیں۔",
     hoursTitle: "او پی ڈی کے اوقات",
     hours: [
-      ["پیر – جمعہ", "صبح 9 – دوپہر 2 اور شام 4 – 6 بجے"],
-      ["ہفتہ اور اتوار", "صبح 9 – دوپہر 12 بجے"],
+      ["پیر – جمعہ", "صبح 8 – دوپہر 2 اور شام 4 – 6 بجے"],
+      ["ہفتہ اور اتوار", "صبح 8 – دوپہر 12 بجے"],
     ],
     hoursNote: "ایمرجنسی اور اپوائنٹمنٹ ضرورت کے مطابق دیکھے جاتے ہیں۔",
     emergencyTitle: "ایمرجنسی میں",
@@ -520,7 +520,7 @@ const ur: PageText = {
       {
         title: "کلینک، ڈاکٹر اور اوقات",
         items: [
-          { q: "او پی ڈی کے اوقات کیا ہیں؟", a: "او پی ڈی پیر سے جمعہ صبح 9 سے دوپہر 2 بجے اور شام 4 سے 6 بجے تک، اور ہفتہ و اتوار صبح 9 سے دوپہر 12 بجے تک کھلی رہتی ہے۔ ایمرجنسی اور اپوائنٹمنٹ ضرورت کے مطابق دیکھے جاتے ہیں۔" },
+          { q: "او پی ڈی کے اوقات کیا ہیں؟", a: "او پی ڈی پیر سے جمعہ صبح 8 سے دوپہر 2 بجے اور شام 4 سے 6 بجے تک، اور ہفتہ و اتوار صبح 8 سے دوپہر 12 بجے تک کھلی رہتی ہے۔ ایمرجنسی اور اپوائنٹمنٹ ضرورت کے مطابق دیکھے جاتے ہیں۔" },
           { q: "کلینک کہاں ہے؟", a: "ڈی.ای.او. آفس کے قریب، مولا باغ، آرا، بھوجپور، بہار 802301۔ مریض گائیڈ کے صفحے سے لوکیشن Google Maps میں کھول سکتے ہیں۔" },
           { q: "کلینک میں کون سے ڈاکٹر دستیاب ہیں؟", a: "ڈاکٹر گنیش پانڈے کنسلٹنٹ فزیشن (جنرل میڈیسن) ہیں اور ڈاکٹر پرگیہ راجیش کنسلٹنٹ ماہرِ زچگی و امراضِ نسواں ہیں۔ دونوں MBBS ڈاکٹر ہیں۔ جنرل میڈیسن اور زچہ و بچہ و امراضِ نسواں، دونوں میں او پی ڈی مشورہ اور ضروری ابتدائی جانچ دستیاب ہیں۔" },
         ],
