@@ -1,0 +1,289 @@
+// Generates route-specific static HTML files in dist/<route>/index.html after `vite build`.
+// Gives Google, AI crawlers (GPTBot, ClaudeBot, PerplexityBot), and social link scrapers
+// the real title, meta description, canonical URL, Open Graph tags, JSON-LD schema, and
+// semantic fallback content for every route — with zero extra dependencies.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const distDir = join(root, "dist");
+const templatePath = join(distDir, "index.html");
+
+if (!existsSync(templatePath)) {
+  console.error("[prerender] ERROR: dist/index.html not found. Run `vite build` first.");
+  process.exit(1);
+}
+
+const template = readFileSync(templatePath, "utf8");
+const SITE = "https://www.dhreeticlinics.com";
+const NAV = `<nav><a href="/">Home</a> · <a href="/about">About</a> · <a href="/services">Services</a> · <a href="/doctors">Doctors</a> · <a href="/disease-and-conditions">Conditions</a> · <a href="/patient-visitor-guide">Patient Guide</a> · <a href="/faq">FAQ</a> · <a href="/careers">Careers</a> · <a href="/contact">Contact</a></nav>`;
+const FOOTER_INFO = `<p>Address: Near D.E.O. Office, Maulabag, Ara (Arrah), Bhojpur, Bihar — 802301.<br />Phone: +91 99015 15300, +91 92797 97955.<br />Email: dhreeti.india@gmail.com<br />OPD Hours: Mon – Fri 8 AM – 2 PM &amp; 4 PM – 6 PM, Sat &amp; Sun 8 AM – 12 PM.</p><p><a href="/privacy-policy">Privacy Policy</a> · <a href="/medical-disclaimer">Medical Disclaimer</a></p>`;
+
+const FAQ_ITEMS = [
+  {
+    q: "What are the OPD timings?",
+    a: "OPD is open Monday to Friday from 8 AM to 2 PM and 4 PM to 6 PM, and on Saturday and Sunday from 8 AM to 12 noon. Emergencies and appointments are handled as they arise.",
+  },
+  {
+    q: "Where is the clinic?",
+    a: "Near D.E.O. Office, Maulabag, Ara, Bhojpur, Bihar 802301.",
+  },
+  {
+    q: "Which doctors are available at the clinic?",
+    a: "Dr. Ganesh Pandey (MBBS, Consultant Physician, NMC Reg. No. 106994) and Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist, NMC Reg. No. 106992).",
+  },
+  {
+    q: "What services and tests are available?",
+    a: "General medicine, obstetrics and gynecology, normal delivery, ultrasound (conducted by Dr. Pragya Rajesh), pathology, ECG, day care (observation with discharge when satisfactory, or referral to a higher centre if needed), and an in-house pharmacy strictly for clinic and OPD patients.",
+  },
+  {
+    q: "Can I get the medicines prescribed at the clinic from the clinic itself?",
+    a: "Yes. Our in-house pharmacy dispenses medicines strictly for our clinic and OPD patients on a valid prescription from a registered doctor. We do not offer online pharmacy sales or online medicine transactions.",
+  },
+  {
+    q: "Does the clinic run the government TB programme?",
+    a: "Yes. The clinic takes part in the government TB programme, including direct benefit transfer support for patients. Please ask at the reception for details.",
+  },
+  {
+    q: "Is OPD registration linked with ABHA?",
+    a: "Yes. Please bring your ABHA ID if you have one and tell the reception.",
+  },
+];
+
+const CONDITIONS_LIST = [
+  "Common Cold",
+  "Cough",
+  "Fever",
+  "Antenatal Care (ANC)",
+  "Postnatal Care (PNC)",
+  "Normal Delivery: Guidance & Referral Coordination",
+  "Diabetes (Sugar)",
+  "Hypertension (High Blood Pressure)",
+  "Tuberculosis (TB)",
+  "Chronic Kidney Disease (CKD)",
+];
+
+const CONDITIONS_FAQ = [
+  {
+    q: "When should I book a routine check-up, and when should I come urgently?",
+    a: "Book a routine visit for check-ups, screening, antenatal/postnatal visits, and follow-up of long-term conditions. Come urgently if symptoms worsen or fever lasts more than 2 to 3 days. For red-flag emergencies, call 112 or go to the nearest emergency centre first.",
+  },
+  {
+    q: "Do I need antibiotics for a cold, cough or fever?",
+    a: "Not usually. Most colds, coughs and fevers are viral, and antibiotics do not work against viruses. A doctor will prescribe an antibiotic only when clinically required.",
+  },
+  {
+    q: "Is TB curable?",
+    a: "Yes. TB is curable when the full course of medicines is taken regularly as advised, usually at least 6 months.",
+  },
+  {
+    q: "My BP or sugar is normal now. Can I stop my medicines?",
+    a: "Please do not stop on your own. Normal readings usually mean that the medicines are working. Always consult your doctor before changing treatment.",
+  },
+];
+
+const ROUTES = [
+  {
+    slug: "about",
+    title: "About Dhreeti Clinic – Family Clinic in Maulabag, Arrah",
+    description:
+      "About Dhreeti Clinic, Maulabag, Arrah: our mission and vision to provide reliable, affordable healthcare since 2022.",
+    body: `<h1>About Dhreeti Clinic</h1><p>Dhreeti Clinic is a family medical clinic in Maulabag, Ara (Arrah), Bhojpur, Bihar, operated by Dhreeti Healthcare and Research Private Limited since 2022.</p><h2>Mission &amp; Vision</h2><p>Our mission is to provide reliable and affordable healthcare services accessible to all sections of society, strengthening basic healthcare and timely care during the medical Golden Hour.</p>`,
+  },
+  {
+    slug: "services",
+    title: "Medical Services – General Medicine, Gynecology, Ultrasound | Dhreeti Clinic Arrah",
+    description:
+      "Services at Dhreeti Clinic, Maulabag, Arrah: general medicine, obstetrics and gynecology, normal delivery, ultrasound, ECG, pathology, day care and emergency referral support.",
+    body: `<h1>Our Medical Services</h1><ul><li><strong>General Medicine:</strong> Dr. Ganesh Pandey (MBBS, NMC Reg. No. 106994)</li><li><strong>Obstetrics &amp; Gynecology &amp; Normal Delivery:</strong> Dr. Pragya Rajesh (MBBS, NMC Reg. No. 106992)</li><li><strong>Ultrasound (USG):</strong> Conducted by Dr. Pragya Rajesh</li><li><strong>Pathology &amp; Lab Tests:</strong> Blood, urine and diagnostic investigations</li><li><strong>ECG:</strong> Cardiac tracing performed at the clinic</li><li><strong>Day Care Facility:</strong> Observation during the day; discharged if satisfactory, or referred to a higher centre when needed</li><li><strong>In-House Pharmacy:</strong> Prescription medicines strictly for clinic and OPD patients only (no online pharmacy sales)</li></ul>`,
+  },
+  {
+    slug: "doctors",
+    title: "Our Doctors – Dr. Ganesh Pandey & Dr. Pragya Rajesh | Dhreeti Clinic Arrah",
+    description:
+      "Meet the doctors of Dhreeti Clinic, Arrah: Dr. Ganesh Pandey, Consultant Physician (MBBS, NMC 106994), and Dr. Pragya Rajesh, Consultant Obstetrician and Gynecologist (MBBS, NMC 106992).",
+    body: `<h1>Our Doctors</h1><ul><li><strong>Dr. Ganesh Pandey, MBBS</strong> — Consultant Physician, NMC Reg. No. 106994. General medicine and family primary care.</li><li><strong>Dr. Pragya Rajesh, MBBS</strong> — Consultant Obstetrician and Gynecologist, NMC Reg. No. 106992. Women's health, maternity care, normal delivery and ultrasonography.</li></ul>`,
+  },
+  {
+    slug: "contact",
+    title: "Contact Dhreeti Clinic – Address, Phone, OPD Timings | Maulabag, Arrah",
+    description:
+      "Contact Dhreeti Clinic, near D.E.O. Office, Maulabag, Arrah, Bihar 802301. Call 99015 15300 or 92797 97955. OPD Mon–Fri 8 AM–2 PM & 4–6 PM, Sat–Sun 8 AM–12 PM.",
+    body: `<h1>Contact Dhreeti Clinic</h1><p>Visit, call or message Dhreeti Clinic in Maulabag, Ara (Arrah), Bhojpur, Bihar 802301.</p><p><strong>Map:</strong> <a href="https://www.google.com/maps?cid=4666418021174510571">Open in Google Maps</a></p>`,
+  },
+  {
+    slug: "patient-visitor-guide",
+    title: "Patient & Visitor Guide – Timings, What to Bring | Dhreeti Clinic Arrah",
+    description:
+      "Plan your visit to Dhreeti Clinic, Maulabag, Arrah: OPD timings (Mon–Fri 8–2 & 4–6 PM, Sat–Sun 8–12 PM), what to bring, normal delivery, day care and in-house pharmacy.",
+    body: `<h1>Patient &amp; Visitor Guide</h1><h2>OPD Timings</h2><ul><li>Monday – Friday: 8 AM – 2 PM &amp; 4 PM – 6 PM</li><li>Saturday &amp; Sunday: 8 AM – 12 noon</li></ul><h2>What to Bring</h2><ul><li>Aadhaar card and linked mobile number</li><li>ABHA ID, if available</li><li>Previous prescriptions, reports and scans</li></ul><h2>Facilities</h2><p>General Medicine, Obstetrics &amp; Gynecology, Normal Delivery, Ultrasound, Pathology, ECG, Day Care (observation with discharge when satisfactory, or referral to a higher centre when needed), and In-house Pharmacy strictly for clinic and OPD patients (no online pharmacy sales).</p>`,
+  },
+  {
+    slug: "faq",
+    title: "FAQ – OPD Timings, Appointments, Services | Dhreeti Clinic Arrah",
+    description:
+      "Answers about Dhreeti Clinic, Maulabag, Arrah: OPD timings, booking, doctors, normal delivery, day care, ultrasound, pathology, ECG, in-house pharmacy and TB programme.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: FAQ_ITEMS.map((i) => ({
+        "@type": "Question",
+        name: i.q,
+        acceptedAnswer: { "@type": "Answer", text: i.a },
+      })),
+    },
+    body: `<h1>Frequently Asked Questions</h1>${FAQ_ITEMS.map((i) => `<h2>${escHtml(i.q)}</h2><p>${escHtml(i.a)}</p>`).join("")}`,
+  },
+  {
+    slug: "disease-and-conditions",
+    title: "Disease and Conditions | Dhreeti Clinic",
+    description:
+      "Medical education guide from Dhreeti Clinic, Arrah: cold, cough, fever, ANC, PNC, normal delivery, TB, diabetes, hypertension and CKD. Symptoms, care and warning signs.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Disease and Conditions | Dhreeti Clinic",
+          url: `${SITE}/disease-and-conditions`,
+          description:
+            "Medical education guide from Dhreeti Clinic, Arrah: cold, cough, fever, ANC, PNC, normal delivery, TB, diabetes, hypertension and CKD.",
+          inLanguage: "en-IN",
+          dateModified: "2026-12-29",
+          reviewedBy: [
+            { "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" },
+            { "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" },
+          ],
+          audience: { "@type": "MedicalAudience", audienceType: "Patient" },
+          about: CONDITIONS_LIST.map((name) => ({ "@type": "MedicalCondition", name })),
+          publisher: { "@type": "MedicalClinic", name: "Dhreeti Clinic", url: `${SITE}/` },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: CONDITIONS_FAQ.map((f) => ({
+            "@type": "Question",
+            name: f.q,
+            acceptedAnswer: { "@type": "Answer", text: f.a },
+          })),
+        },
+      ],
+    },
+    body: `<h1>Disease and Conditions</h1><p>Medically reviewed by Dr. Ganesh Pandey, MBBS (NMC 106994) and Dr. Pragya Rajesh, MBBS (NMC 106992). Last updated: December 2026. General education only — does not replace an in-person consultation. For emergencies call 112.</p><ul>${CONDITIONS_LIST.map((c) => `<li>${escHtml(c)}</li>`).join("")}</ul><h2>Frequently Asked Questions</h2>${CONDITIONS_FAQ.map((f) => `<h3>${escHtml(f.q)}</h3><p>${escHtml(f.a)}</p>`).join("")}`,
+  },
+  {
+    slug: "careers",
+    title: "Careers & Vacancies in Arrah | Dhreeti Clinic",
+    description:
+      "Local healthcare jobs and vacancies at Dhreeti Clinic, Maulabag, Arrah: General Duty Assistant (10th/12th pass), General Surgeon, Pediatrician, OB-GYN Surgeon and other trained medical professionals.",
+    body: `<h1>Careers &amp; Vacancies in Arrah — Dhreeti Clinic</h1><p>Our mission is to build local healthcare opportunities in Arrah and Bhojpur so more people can work close to home and care for their senior-citizen parents and families.</p><ul><li><strong>General Duty Assistant (GDA)</strong> — 10th or 12th pass</li><li><strong>General Surgeon</strong></li><li><strong>Pediatrician</strong></li><li><strong>Obstetric &amp; Gynecological Surgeon</strong></li><li><strong>Other Trained Medical Professionals</strong> (nurses, lab technicians, pharmacists, paramedics)</li></ul>`,
+  },
+  {
+    slug: "patient-feedback",
+    title: "Share Your Feedback | Dhreeti Clinic Arrah",
+    description:
+      "Tell Dhreeti Clinic, Maulabag, Arrah how your visit went. Your feedback is sent directly to the clinic team on WhatsApp.",
+    body: `<h1>Share Your Feedback</h1><p>Tell Dhreeti Clinic, Maulabag, Arrah how your visit went. Your feedback opens in WhatsApp and is not stored on this website.</p>`,
+  },
+  {
+    slug: "privacy-policy",
+    title: "Privacy Policy | Dhreeti Clinic, Arrah",
+    description:
+      "Privacy Policy for Dhreeti Clinic (Dhreeti Healthcare and Research Private Limited), Maulabag, Arrah: WhatsApp-based forms, GA4 measurement, and in-house pharmacy notice.",
+    body: `<h1>Privacy Policy</h1><p>Last updated: 29 December 2026. This website does not store patient records or form submissions on its servers; appointment, feedback, and careers forms open directly in WhatsApp. Google Analytics 4 (GA4) is used for general traffic measurement. Our in-house pharmacy serves clinic and OPD patients only — no online pharmacy sales.</p>`,
+  },
+  {
+    slug: "medical-disclaimer",
+    title: "Medical Disclaimer | Dhreeti Clinic, Arrah",
+    description:
+      "Medical disclaimer and NMC-compliant information notice for Dhreeti Clinic, Maulabag, Arrah: educational purpose only, emergencies (112), service scope and in-house pharmacy policy.",
+    body: `<h1>Medical Disclaimer</h1><p>Last updated: 29 December 2026. Content on this website is for general education only and does not replace an in-person consultation, diagnosis, or emergency care. In emergencies, call 112 or go to the nearest hospital immediately. Both consulting doctors — Dr. Ganesh Pandey (NMC 106994) and Dr. Pragya Rajesh (NMC 106992) — hold the MBBS degree.</p>`,
+  },
+];
+
+function escAttr(s) {
+  return s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+function escHtml(s) {
+  return s.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+}
+
+function replaceOnce(html, regex, replacement, label, slug) {
+  if (!regex.test(html)) {
+    throw new Error(`[prerender] Pattern not found for "${label}" while building /${slug}`);
+  }
+  return html.replace(regex, replacement);
+}
+
+for (const route of ROUTES) {
+  const url = `${SITE}/${route.slug}`;
+  let html = template;
+
+  html = replaceOnce(
+    html,
+    /<link\s+data-static\s+rel="canonical"\s+href="[^"]*"\s*\/?>/,
+    `<link data-static rel="canonical" href="${escAttr(url)}" />`,
+    "canonical",
+    route.slug,
+  );
+  html = replaceOnce(
+    html,
+    /<title\s+data-static>[\s\S]*?<\/title>/,
+    `<title data-static>${escHtml(route.title)}</title>`,
+    "title",
+    route.slug,
+  );
+  html = replaceOnce(
+    html,
+    /<meta\s+data-static\s+name="description"\s+content="[^"]*"\s*\/?>/,
+    `<meta data-static name="description" content="${escAttr(route.description)}" />`,
+    "description",
+    route.slug,
+  );
+  html = replaceOnce(
+    html,
+    /<meta\s+property="og:url"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:url" content="${escAttr(url)}" />`,
+    "og:url",
+    route.slug,
+  );
+  html = replaceOnce(
+    html,
+    /<meta\s+property="og:title"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:title" content="${escAttr(route.title)}" />`,
+    "og:title",
+    route.slug,
+  );
+  html = replaceOnce(
+    html,
+    /<meta\s+property="og:description"\s+content="[^"]*"\s*\/?>/,
+    `<meta property="og:description" content="${escAttr(route.description)}" />`,
+    "og:description",
+    route.slug,
+  );
+
+  if (route.jsonLd) {
+    html = replaceOnce(
+      html,
+      /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
+      `<script type="application/ld+json">${JSON.stringify(route.jsonLd)}</script>`,
+      "jsonLd",
+      route.slug,
+    );
+  }
+
+  html = replaceOnce(
+    html,
+    /<main\s+style="[^"]*">[\s\S]*?<\/main>/,
+    `<main style="font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px">${NAV}${route.body}${FOOTER_INFO}</main>`,
+    "main",
+    route.slug,
+  );
+
+  const outDir = join(distDir, route.slug);
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, "index.html"), html, "utf8");
+}
+
+console.log(`[prerender] Generated static HTML for ${ROUTES.length} routes.`);
