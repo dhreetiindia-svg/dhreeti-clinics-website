@@ -11,8 +11,20 @@
     }
   ],
   "rewrites": [
-    { "source": "/book", "destination": "/book.html" },
-    { "source": "/feedback", "destination": "/index.html" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/book",
+      "destination": "/book.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/feedback",
+      "destination": "/patient-feedback",
+      "permanent": false
+    }
   ]
 }
