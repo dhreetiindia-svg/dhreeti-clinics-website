@@ -1,20 +1,79 @@
 import type { Lang } from "./i18n";
 
 export type TrackId = "visiting" | "shift" | "support";
+export type VacancyId =
+  | "gda"
+  | "generalSurgeon"
+  | "pediatrician"
+  | "obgynSurgeon"
+  | "trainedProfessionals";
+export type RoleId = TrackId | VacancyId;
 export type ModelId = "case" | "hourly" | "both";
 
 const en = {
   hero: {
-    title: "Join Dhreeti Clinic – Flexible Medical & Support Roles",
+    title: "Join Dhreeti Clinic – Local Healthcare Careers & Vacancies",
     subtitle:
-      "We partner with visiting physicians, surgeons, specialists and dedicated support staff on case-based, on-call, shift and hourly engagements as our clinic grows in Arrah.",
-    badge: "Careers & Empanelment · Flexible, visiting & case-based roles",
+      "We are building local opportunities in Arrah for doctors, surgeons, trained medical professionals and support staff so more people can work close to home and care for their families.",
+    badge: "Careers & Empanelment · Local opportunities in Arrah",
   },
   intro: {
     title: "Build with us as we grow",
-    text: "Dhreeti Clinic is growing its outpatient, diagnostic and care pathways in Maulabag, Arrah. To keep care responsive and flexible, we welcome visiting specialists and surgeons on case-based or on-call empanelment, doctors for defined hourly or shift blocks, and reliable Group D support staff on flexible shifts, with clear pathways to larger roles as patient volume grows.",
+    text: "Dhreeti Clinic is growing its outpatient, diagnostic and care pathways in Maulabag, Arrah. To keep care responsive and flexible, we welcome visiting specialists and surgeons on case-based or on-call empanelment, doctors for defined hourly or shift blocks, and reliable support staff on flexible shifts, with clear pathways to larger roles as patient volume grows.",
   },
-  tracksHeading: "Open tracks",
+  localMission: {
+    title: "Work close to home, care for your parents",
+    text: "Our goal is to absorb as much local talent as possible right here in Arrah and Bhojpur. Too many capable people have to leave their hometowns for work — we want to create meaningful, stable job opportunities near home so you can build your career while staying close to your senior-citizen parents and family.",
+  },
+  vacanciesHeading: "Current Vacancies",
+  vacanciesSubtitle:
+    "Open positions and expressions of interest for local professionals and support staff in Arrah.",
+  vacanciesLabels: {
+    qualification: "Qualification",
+    engagement: "Engagement",
+    apply: "Apply",
+  },
+  vacancies: {
+    gda: {
+      title: "General Duty Assistant (GDA)",
+      qualification: "10th or 12th pass (either accepted)",
+      engagement: "Full-time or shift-based (local role)",
+      description:
+        "Assist patients, support basic clinic operations and help our nursing and medical team deliver caring, smooth day-to-day service.",
+    },
+    generalSurgeon: {
+      title: "General Surgeon",
+      qualification: "Recognised specialist qualification & valid NMC / State Medical Council registration",
+      engagement: "Visiting, case-based, on-call or scheduled slots",
+      description:
+        "Partner with us for surgical consultations, assessments and coordinated care pathways for patients in Arrah and nearby areas.",
+    },
+    pediatrician: {
+      title: "Pediatrician",
+      qualification: "Recognised specialist qualification & valid NMC / State Medical Council registration",
+      engagement: "Visiting, OPD slot or shift-based",
+      description:
+        "Provide infant, child and adolescent consultations, growth monitoring and preventive guidance for families in our community.",
+    },
+    obgynSurgeon: {
+      title: "Obstetric & Gynecological Surgeon",
+      qualification: "Recognised specialist qualification & valid NMC / State Medical Council registration",
+      engagement: "Visiting, case-based or on-call empanelment",
+      description:
+        "Support women's health, high-risk antenatal consultations and surgical care coordination in a respectful, confidential setting.",
+    },
+    trainedProfessionals: {
+      title: "Other Trained Medical Professionals",
+      qualification: "Relevant recognised degree, diploma or certification in healthcare",
+      engagement: "Flexible, shift-based, part-time or full-time",
+      description:
+        "We welcome nurses, lab technicians, pharmacists, paramedics and other trained professionals who want to build a career locally in Arrah.",
+    },
+  } as Record<
+    VacancyId,
+    { title: string; qualification: string; engagement: string; description: string }
+  >,
+  tracksHeading: "Engagement tracks",
   labels: {
     mode: "Mode",
     commitment: "Expected commitment",
@@ -42,11 +101,20 @@ const en = {
       fee: "A clear daily or hourly rate, stated in writing when you join",
     },
   } as Record<TrackId, { title: string; mode: string; commitment: string; fee: string }>,
+  roleGroups: {
+    vacancies: "Current vacancies",
+    tracks: "General engagement tracks",
+  },
   roleOptions: {
+    gda: "General Duty Assistant (GDA) — 10th / 12th pass",
+    generalSurgeon: "General Surgeon",
+    pediatrician: "Pediatrician",
+    obgynSurgeon: "Obstetric & Gynecological Surgeon",
+    trainedProfessionals: "Other trained medical professional",
     visiting: "Visiting specialist / surgeon (case-based or on-call)",
     shift: "Shift / hourly doctor",
     support: "Operations / Group D support staff",
-  } as Record<TrackId, string>,
+  } as Record<RoleId, string>,
   modelOptions: {
     case: "Case-based / on-call",
     hourly: "Hourly / shift",
@@ -89,11 +157,11 @@ const en = {
     nameLabel: "Full name",
     phoneLabel: "Phone / WhatsApp",
     phonePh: "10-digit mobile number",
-    roleLabel: "Role",
+    roleLabel: "Role / Vacancy",
     rolePh: "Select a role",
-    credLabel: "Registration number and experience",
+    credLabel: "Qualification, registration number and experience",
     credPh:
-      "Doctors: NMC / State Medical Council registration number, speciality, years of experience. Support staff: previous work and years of experience.",
+      "Doctors: NMC / State Medical Council registration number, speciality, years of experience. GDA / support staff: 10th or 12th pass details and previous work, if any.",
     availLabel: "Availability",
     availPh: "Days and hours you can give",
     modelLabel: "Preferred model",
@@ -111,16 +179,65 @@ export type CareersText = typeof en;
 
 const hi: CareersText = {
   hero: {
-    title: "धृति क्लीनिक से जुड़ें – फ्लेक्सिबल मेडिकल और सपोर्ट अवसर",
+    title: "धृति क्लीनिक से जुड़ें – आरा में स्थानीय रोजगार व रिक्तियाँ",
     subtitle:
-      "आरा में हमारे क्लीनिक के विस्तार के साथ हम विज़िटिंग फ़िज़िशियन, सर्जन, विशेषज्ञों और समर्पित सपोर्ट स्टाफ़ के साथ केस-आधारित, ऑन-कॉल, शिफ़्ट और घंटे-वार आधार पर साझेदारी करते हैं।",
-    badge: "करियर और पैनलमेंट · फ्लेक्सिबल, विज़िटिंग व केस-आधारित अवसर",
+      "हम आरा में डॉक्टरों, सर्जनों, प्रशिक्षित मेडिकल प्रोफेशनल्स और सपोर्ट स्टाफ़ के लिए स्थानीय अवसर बना रहे हैं, ताकि अधिक से अधिक लोग अपने घर के पास रहकर काम कर सकें और अपने परिवार की देखभाल कर सकें।",
+    badge: "करियर और पैनलमेंट · आरा में स्थानीय अवसर",
   },
   intro: {
     title: "हमारे साथ आगे बढ़ें",
-    text: "धृति क्लीनिक मौलाबाग, आरा में अपनी ओपीडी, जांच और देखभाल सेवाओं का विस्तार कर रहा है। सेवाओं को सहज और लचीला बनाए रखने के लिए हम केस-आधारित या ऑन-कॉल पैनलमेंट पर विज़िटिंग विशेषज्ञों और सर्जनों, तय घंटे या शिफ़्ट के लिए डॉक्टरों, और फ्लेक्सिबल शिफ़्ट पर भरोसेमंद ग्रुप-डी सपोर्ट स्टाफ़ का स्वागत करते हैं। मरीज़ों की संख्या बढ़ने के साथ बड़ी भूमिकाओं के स्पष्ट अवसर उपलब्ध हैं।",
+    text: "धृति क्लीनिक मौलाबाग, आरा में अपनी ओपीडी, जांच और देखभाल सेवाओं का विस्तार कर रहा है। सेवाओं को सहज और लचीला बनाए रखने के लिए हम केस-आधारित या ऑन-कॉल पैनलमेंट पर विज़िटिंग विशेषज्ञों और सर्जनों, तय घंटे या शिफ़्ट के लिए डॉक्टरों, और फ्लेक्सिबल शिफ़्ट पर भरोसेमंद सपोर्ट स्टाफ़ का स्वागत करते हैं। मरीज़ों की संख्या बढ़ने के साथ बड़ी भूमिकाओं के स्पष्ट अवसर उपलब्ध हैं।",
   },
-  tracksHeading: "उपलब्ध पद / श्रेणियाँ",
+  localMission: {
+    title: "घर के पास काम करें, अपने बुज़ुर्ग माता-पिता के साथ रहें",
+    text: "हमारा लक्ष्य है कि अधिक से अधिक लोगों को यहीं आरा और भोजपुर में स्थानीय रूप से जोड़ा जाए। रोज़गार के लिए अपने शहर और परिवार से दूर जाने की मजबूरी कम हो — इसीलिए हम घर के नज़दीक सम्मानजनक और उपयोगी नौकरियाँ बनाने का प्रयास कर रहे हैं, ताकि आप अपने करियर के साथ-साथ अपने सीनियर सिटीज़न माता-पिता की सेवा और देखभाल भी कर सकें।",
+  },
+  vacanciesHeading: "वर्तमान रिक्तियाँ (Current Vacancies)",
+  vacanciesSubtitle:
+    "आरा और आसपास के प्रशिक्षित मेडिकल प्रोफेशनल्स व सपोर्ट स्टाफ़ के लिए उपलब्ध अवसर और आवेदन।",
+  vacanciesLabels: {
+    qualification: "योग्यता",
+    engagement: "कार्य स्वरूप",
+    apply: "आवेदन करें",
+  },
+  vacancies: {
+    gda: {
+      title: "जनरल ड्यूटी असिस्टेंट (GDA)",
+      qualification: "10वीं या 12वीं पास (दोनों मान्य)",
+      engagement: "फुल-टाइम या शिफ़्ट-आधारित (स्थानीय पद)",
+      description:
+        "मरीज़ों की मदद करना, क्लीनिक के दैनिक कार्यों में सहयोग देना और नर्सिंग व मेडिकल टीम के साथ सहज और सम्मानजनक सेवा सुनिश्चित करना।",
+    },
+    generalSurgeon: {
+      title: "जनरल सर्जन",
+      qualification: "मान्यता प्राप्त विशेषज्ञ योग्यता एवं वैध NMC / राज्य मेडिकल काउंसिल पंजीकरण",
+      engagement: "विज़िटिंग, केस-आधारित, ऑन-कॉल या निर्धारित स्लॉट",
+      description:
+        "आरा और आसपास के मरीज़ों के लिए सर्जिकल परामर्श, मूल्यांकन और समन्वित देखभाल सेवाओं में हमारे साथ जुड़ें।",
+    },
+    pediatrician: {
+      title: "पीडियाट्रिशियन (शिशु एवं बाल रोग विशेषज्ञ)",
+      qualification: "मान्यता प्राप्त विशेषज्ञ योग्यता एवं वैध NMC / राज्य मेडिकल काउंसिल पंजीकरण",
+      engagement: "विज़िटिंग, ओपीडी स्लॉट या शिफ़्ट-आधारित",
+      description:
+        "हमारे समुदाय के परिवारों के लिए शिशुओं, बच्चों और किशोरों का परामर्श, विकास निगरानी और निवारक स्वास्थ्य मार्गदर्शन।",
+    },
+    obgynSurgeon: {
+      title: "ऑब्सटेट्रिक एवं गायनेकोलॉजिकल सर्जन (प्रसूति एवं स्त्री रोग सर्जन)",
+      qualification: "मान्यता प्राप्त विशेषज्ञ योग्यता एवं वैध NMC / राज्य मेडिकल काउंसिल पंजीकरण",
+      engagement: "विज़िटिंग, केस-आधारित या ऑन-कॉल पैनलमेंट",
+      description:
+        "सम्मानजनक और गोपनीय वातावरण में महिला स्वास्थ्य, उच्च-जोखिम गर्भावस्था परामर्श और सर्जिकल केयर समन्वय में सहयोग करें।",
+    },
+    trainedProfessionals: {
+      title: "अन्य इच्छुक प्रशिक्षित मेडिकल प्रोफेशनल्स",
+      qualification: "हेल्थकेयर में मान्यता प्राप्त डिग्री, डिप्लोमा या सर्टिफिकेशन",
+      engagement: "फ्लेक्सिबल, शिफ़्ट-आधारित, पार्ट-टाइम या फुल-टाइम",
+      description:
+        "नर्स, लैब टेक्निशियन, फार्मासिस्ट, पैरामेडिक्स और अन्य सभी प्रशिक्षित प्रोफेशनल्स का स्वागत है जो आरा में ही स्थानीय रूप से करियर बनाना चाहते हैं।",
+    },
+  },
+  tracksHeading: "कार्य प्रणाली / पैनलमेंट श्रेणियाँ",
   labels: {
     mode: "कार्य प्रणाली",
     commitment: "अपेक्षित समय",
@@ -148,7 +265,16 @@ const hi: CareersText = {
       fee: "जॉइनिंग के समय लिखित में तय दैनिक या प्रति घंटा दर",
     },
   },
+  roleGroups: {
+    vacancies: "वर्तमान रिक्तियाँ",
+    tracks: "सामान्य कार्य श्रेणियाँ",
+  },
   roleOptions: {
+    gda: "जनरल ड्यूटी असिस्टेंट (GDA) — 10वीं / 12वीं पास",
+    generalSurgeon: "जनरल सर्जन",
+    pediatrician: "पीडियाट्रिशियन (शिशु एवं बाल रोग विशेषज्ञ)",
+    obgynSurgeon: "ऑब्सटेट्रिक एवं गायनेकोलॉजिकल सर्जन",
+    trainedProfessionals: "अन्य प्रशिक्षित मेडिकल प्रोफेशनल",
     visiting: "विज़िटिंग विशेषज्ञ / सर्जन (केस-आधारित या ऑन-कॉल)",
     shift: "शिफ़्ट / घंटे-वार डॉक्टर",
     support: "ऑपरेशंस / ग्रुप-डी सपोर्ट स्टाफ़",
@@ -195,11 +321,11 @@ const hi: CareersText = {
     nameLabel: "पूरा नाम",
     phoneLabel: "फ़ोन / WhatsApp",
     phonePh: "10 अंकों का मोबाइल नंबर",
-    roleLabel: "भूमिका",
-    rolePh: "भूमिका चुनें",
-    credLabel: "पंजीकरण संख्या और अनुभव",
+    roleLabel: "पद / भूमिका",
+    rolePh: "पद चुनें",
+    credLabel: "योग्यता, पंजीकरण संख्या और अनुभव",
     credPh:
-      "डॉक्टर: NMC / राज्य मेडिकल काउंसिल पंजीकरण संख्या, विशेषज्ञता, अनुभव के वर्ष। सपोर्ट स्टाफ़: पिछला कार्य और अनुभव के वर्ष।",
+      "डॉक्टर: NMC / राज्य मेडिकल काउंसिल पंजीकरण संख्या, विशेषज्ञता, अनुभव के वर्ष। GDA / सपोर्ट स्टाफ़: 10वीं या 12वीं पास विवरण और पिछला कार्य (यदि हो)।",
     availLabel: "उपलब्धता",
     availPh: "आप कौन-से दिन और घंटे दे सकते हैं",
     modelLabel: "पसंदीदा कार्य मॉडल",
@@ -215,16 +341,65 @@ const hi: CareersText = {
 
 const ur: CareersText = {
   hero: {
-    title: "دھریتی کلینک سے جڑیں – لچکدار طبی اور سپورٹ مواقع",
+    title: "دھریتی کلینک سے جڑیں – آرا میں مقامی طبی روزگار اور آسامیاں",
     subtitle:
-      "آرا میں ہمارے کلینک کی ترقی کے ساتھ ہم وزیٹنگ فزیشنز، سرجنز، ماہرین اور معاون عملے کے ساتھ کیس کی بنیاد پر، آن کال، شفٹ اور گھنٹہ وار اشتراک کرتے ہیں۔",
-    badge: "کیریئر اور ایمپینلمنٹ · لچکدار، وزیٹنگ اور کیس کی بنیاد پر مواقع",
+      "ہم آرا میں ڈاکٹروں، سرجنز، تربیت یافتہ طبی عملے اور معاون عملے کے لیے مقامی مواقع بنا رہے ہیں تاکہ زیادہ سے زیادہ لوگ اپنے گھر کے قریب کام کر سکیں اور اپنے خاندان کی دیکھ بھال کر سکیں۔",
+    badge: "کیریئر اور ایمپینلمنٹ · آرا میں مقامی مواقع",
   },
   intro: {
     title: "ہمارے ساتھ آگے بڑھیں",
-    text: "دھریتی کلینک مولا باغ، آرا میں اپنی او پی ڈی، تشخیصی اور نگہداشت کی خدمات بڑھا رہا ہے۔ دیکھ بھال کو بروقت اور لچکدار رکھنے کے لیے ہم کیس کی بنیاد پر یا آن کال ایمپینلمنٹ پر وزیٹنگ ماہرین اور سرجنز، مقررہ گھنٹوں یا شفٹ کے لیے ڈاکٹروں، اور لچکدار شفٹ پر قابلِ اعتماد گروپ ڈی معاون عملے کا خیر مقدم کرتے ہیں۔ مریضوں کی تعداد بڑھنے کے ساتھ بڑی ذمہ داریوں کے واضح مواقع موجود ہیں۔",
+    text: "دھریتی کلینک مولا باغ، آرا میں اپنی او پی ڈی، تشخیصی اور نگہداشت کی خدمات بڑھا رہا ہے۔ دیکھ بھال کو بروقت اور لچکدار رکھنے کے لیے ہم کیس کی بنیاد پر یا آن کال ایمپینلمنٹ پر وزیٹنگ ماہرین اور سرجنز، مقررہ گھنٹوں یا شفٹ کے لیے ڈاکٹروں، اور لچکدار شفٹ پر قابلِ اعتماد معاون عملے کا خیر مقدم کرتے ہیں۔ مریضوں کی تعداد بڑھنے کے ساتھ بڑی ذمہ داریوں کے واضح مواقع موجود ہیں۔",
   },
-  tracksHeading: "دستیاب مواقع",
+  localMission: {
+    title: "گھر کے قریب کام کریں، اپنے بزرگ والدین کا ساتھ دیں",
+    text: "ہمارا ہدف ہے کہ زیادہ سے زیادہ لوگوں کو یہیں آرا اور بھوجپور میں مقامی طور پر شامل کیا جائے۔ ہم چاہتے ہیں کہ لوگوں کو روزگار کے لیے اپنے گھر سے دور نہ جانا پڑے — اسی لیے ہم گھر کے قریب روزگار کے مواقع پیدا کرنے کی کوشش کر رہے ہیں تاکہ آپ اپنے کیریئر کے ساتھ اپنے بزرگ والدین کی خدمت اور دیکھ بھال کر سکیں۔",
+  },
+  vacanciesHeading: "موجودہ آسامیاں (Current Vacancies)",
+  vacanciesSubtitle:
+    "آرا اور قریبی علاقوں کے تربیت یافتہ طبی ماہرین اور معاون عملے کے لیے دستیاب مواقع۔",
+  vacanciesLabels: {
+    qualification: "تعلیمی قابلیت",
+    engagement: "کام کی نوعیت",
+    apply: "درخواست دیں",
+  },
+  vacancies: {
+    gda: {
+      title: "جنرل ڈیوٹی اسسٹنٹ (GDA)",
+      qualification: "10ویں یا 12ویں پاس (دونوں قابلِ قبول)",
+      engagement: "فل ٹائم یا شفٹ پر مبنی (مقامی موقع)",
+      description:
+        "مریضوں کی مدد، کلینک کے روزمرہ کاموں میں تعاون، اور نرسنگ و طبی ٹیم کے ساتھ بہتر اور باوقار خدمت میں معاونت۔",
+    },
+    generalSurgeon: {
+      title: "جنرل سرجن",
+      qualification: "تسلیم شدہ ماہرانہ قابلیت اور درست NMC / ریاستی میڈیکل کونسل رجسٹریشن",
+      engagement: "وزیٹنگ، کیس کی بنیاد پر، آن کال یا مقررہ سلاٹس",
+      description:
+        "آرا اور آس پاس کے مریضوں کے لیے سرجیکل مشاورت، جائزے اور مربوط نگہداشت میں ہمارے ساتھ شراکت کریں۔",
+    },
+    pediatrician: {
+      title: "پیڈیاٹریشن (ماہرِ امراضِ اطفال)",
+      qualification: "تسلیم شدہ ماہرانہ قابلیت اور درست NMC / ریاستی میڈیکل کونسل رجسٹریشن",
+      engagement: "وزیٹنگ، او پی ڈی سلاٹ یا شفٹ پر مبنی",
+      description:
+        "کمیونٹی کے خاندانوں کے لیے نومولود، بچوں اور نوجوانوں کی مشاورت، نشوونما کی نگرانی اور حفاظتی صحت کی رہنمائی۔",
+    },
+    obgynSurgeon: {
+      title: "آب اسٹیٹرک اور گائناکولوجیکل سرجن",
+      qualification: "تسلیم شدہ ماہرانہ قابلیت اور درست NMC / ریاستی میڈیکل کونسل رجسٹریشن",
+      engagement: "وزیٹنگ، کیس کی بنیاد پر یا آن کال ایمپینلمنٹ",
+      description:
+        "باوقار اور رازدارانہ ماحول میں خواتین کی صحت، زیادہ خطرے والے حمل کے مشوروں اور سرجیکل دیکھ بھال کی ہم آہنگی میں تعاون کریں۔",
+    },
+    trainedProfessionals: {
+      title: "دیگر خواہشمند تربیت یافتہ طبی پروفیشنلز",
+      qualification: "ہیلتھ کیئر میں تسلیم شدہ ڈگری، ڈپلومہ یا سرٹیفکیشن",
+      engagement: "لچکدار، شفٹ پر مبنی، پارٹ ٹائم یا فل ٹائم",
+      description:
+        "نرسیں، لیب ٹیکنیشنز، فارماسسٹس، پیرا میڈیکس اور دیگر تربیت یافتہ افراد کا خیر مقدم ہے جو آرا میں ہی مقامی طور پر کام کرنا چاہتے ہیں۔",
+    },
+  },
+  tracksHeading: "شمولیت کے طریقے / زمرے",
   labels: {
     mode: "طریقہ کار",
     commitment: "متوقع وقت",
@@ -252,7 +427,16 @@ const ur: CareersText = {
       fee: "شمولیت کے وقت تحریری طور پر طے شدہ یومیہ یا فی گھنٹہ معاوضہ",
     },
   },
+  roleGroups: {
+    vacancies: "موجودہ آسامیاں",
+    tracks: "عام شمولیت کے زمرے",
+  },
   roleOptions: {
+    gda: "جنرل ڈیوٹی اسسٹنٹ (GDA) — 10ویں / 12ویں پاس",
+    generalSurgeon: "جنرل سرجن",
+    pediatrician: "پیڈیاٹریشن (ماہرِ امراضِ اطفال)",
+    obgynSurgeon: "آب اسٹیٹرک اور گائناکولوجیکل سرجن",
+    trainedProfessionals: "دیگر تربیت یافتہ طبی پروفیشنل",
     visiting: "وزیٹنگ ماہر / سرجن (کیس کی بنیاد پر یا آن کال)",
     shift: "شفٹ / گھنٹہ وار ڈاکٹر",
     support: "آپریشنز / گروپ ڈی معاون عملہ",
@@ -299,11 +483,11 @@ const ur: CareersText = {
     nameLabel: "پورا نام",
     phoneLabel: "فون / WhatsApp",
     phonePh: "10 ہندسوں کا موبائل نمبر",
-    roleLabel: "کردار",
+    roleLabel: "آسامی / کردار",
     rolePh: "کردار منتخب کریں",
-    credLabel: "رجسٹریشن نمبر اور تجربہ",
+    credLabel: "تعلیمی قابلیت، رجسٹریشن نمبر اور تجربہ",
     credPh:
-      "ڈاکٹرز: NMC / ریاستی میڈیکل کونسل رجسٹریشن نمبر، شعبہ، تجربے کے سال۔ معاون عملہ: پچھلا کام اور تجربے کے سال۔",
+      "ڈاکٹرز: NMC / ریاستی میڈیکل کونسل رجسٹریشن نمبر، شعبہ، تجربے کے سال۔ GDA / معاون عملہ: 10ویں یا 12ویں پاس تفصیلات اور پچھلا کام (اگر ہو)۔",
     availLabel: "دستیابی",
     availPh: "آپ کون سے دن اور گھنٹے دے سکتے ہیں",
     modelLabel: "ترجیحی ماڈل",
@@ -320,5 +504,5 @@ const ur: CareersText = {
 export const careersText: Record<Lang, CareersText> = { en, hi, ur };
 
 /** English labels kept for WhatsApp messages so the clinic team reads every enquiry consistently. */
-export const CAREERS_ROLE_EN: Record<TrackId, string> = en.roleOptions;
+export const CAREERS_ROLE_EN: Record<RoleId, string> = en.roleOptions;
 export const CAREERS_MODEL_EN: Record<ModelId, string> = en.modelOptions;
