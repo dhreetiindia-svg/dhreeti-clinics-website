@@ -45,13 +45,13 @@ function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; im
             <div className="flex flex-wrap gap-3 pt-2">
               <a
                 href="/book"
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl bg-gradient-hero px-5 py-3 font-semibold text-white shadow-soft"
+                className="btn-3d inline-flex min-h-12 items-center gap-2 rounded-xl bg-gradient-hero px-5 py-3 font-semibold text-white shadow-soft"
               >
                 <Calendar className="h-5 w-5" /> {ui.bookBtn}
               </a>
               <a
                 href={`tel:${CLINIC.phone1Tel}`}
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-primary bg-card px-5 py-3 font-semibold text-primary hover:bg-secondary"
+                className="btn-3d inline-flex min-h-12 items-center gap-2 rounded-xl border-2 border-primary bg-card px-5 py-3 font-semibold text-primary hover:bg-secondary"
               >
                 <Phone className="h-5 w-5" /> {ui.callBtn}
               </a>
@@ -59,19 +59,21 @@ function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; im
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-5 py-3 font-semibold text-foreground hover:bg-muted"
+                className="btn-3d inline-flex min-h-12 items-center gap-2 rounded-xl border border-border bg-card px-5 py-3 font-semibold text-foreground hover:bg-muted"
               >
                 <MessageCircle className="h-5 w-5 text-emerald-600" /> {ui.waBtn}
               </a>
             </div>
           </div>
 
-          <div className="space-y-4">
-            <img
-              src={image}
-              alt={imageAlt}
-              className="aspect-[4/3] w-full rounded-3xl object-cover shadow-soft"
-            />
+          <div className="stage-3d space-y-4">
+            <div className="hero-3d-frame">
+              <img
+                src={image}
+                alt={imageAlt}
+                className="aspect-[4/3] w-full rounded-3xl border border-white/60 object-cover shadow-3d"
+              />
+            </div>
             <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-card">
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <div className="text-sm">
@@ -102,9 +104,9 @@ function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; im
         </section>
       )}
 
-      <section className="py-10 sm:py-14">
+      <section className="reveal py-10 sm:py-14">
         <div className="container mx-auto grid max-w-5xl gap-8 px-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+          <div className="card-3d rounded-2xl border border-border bg-card p-6 shadow-card">
             <h2 className="mb-4 text-xl font-bold text-foreground">{data.includesHeading}</h2>
             <ul className="space-y-3">
               {data.includes.map((item) => (
@@ -118,7 +120,7 @@ function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; im
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-border bg-card p-6 shadow-card">
+          <div className="card-3d rounded-2xl border border-border bg-card p-6 shadow-card">
             <h2 className="mb-4 text-xl font-bold text-foreground">{data.bringHeading}</h2>
             <ul className="space-y-3">
               {data.bring.map((item) => (

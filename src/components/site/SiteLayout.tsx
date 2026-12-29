@@ -3,11 +3,10 @@ import { LangProvider } from "@/lib/lang-context";
 import { Header } from "@/components/site/Header";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppFab } from "@/components/site/WhatsAppFab";
+import { MotionEffects } from "@/components/site/MotionEffects";
 
 /**
- * Shared page frame: language provider + header + footer + WhatsApp button.
- * Every page except the home page wraps itself in this, so all pages look the same.
- * (Later step: move this into __root.tsx and remove it from each page.)
+ * Shared page frame: language provider + header + footer + WhatsApp button + 3D motion effects.
  */
 export function SiteLayout({ children }: { children: ReactNode }) {
   return (
@@ -17,6 +16,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <main>{children}</main>
         <SiteFooter />
         <WhatsAppFab />
+        <MotionEffects />
       </div>
     </LangProvider>
   );

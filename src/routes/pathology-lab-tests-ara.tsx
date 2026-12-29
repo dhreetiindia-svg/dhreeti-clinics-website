@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/site/ServiceDetailPage";
 import { SERVICE_SEO, servicePagesByLang } from "@/lib/service-pages-i18n";
-import care from "@/assets/care.jpeg";
+import vaccine from "@/assets/vaccine.jpeg";
 
 const SLUG = "pathology-lab-tests-ara" as const;
 const URL = `https://www.dhreeticlinics.com/${SLUG}`;
@@ -50,8 +50,8 @@ export const Route = createFileRoute("/pathology-lab-tests-ara")({
   component: () => (
     <ServiceDetailPage
       slug={SLUG}
-      image={care}
-      imageAlt="Pathology and diagnostic laboratory support at Dhreeti Clinic, Maulabag, Arrah"
+      image={vaccine}
+      imageAlt="Clinical diagnostic vial and sterile preparation at Dhreeti Clinic, Maulabag, Arrah"
     />
   ),
 });

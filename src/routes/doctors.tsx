@@ -42,11 +42,11 @@ function DoctorsPage() {
       <PageHero title={s.doctorsTitle} subtitle={s.doctorsSubtitle} />
       <section className="py-12 sm:py-16">
         <div className="container mx-auto max-w-5xl space-y-10 px-4">
-          <figure className="mx-auto max-w-3xl overflow-hidden rounded-3xl border border-border bg-card shadow-card">
+          <figure className="stage-3d mx-auto max-w-3xl overflow-hidden rounded-3xl border border-border bg-card shadow-3d">
             <img
               src={doctorsPhoto}
               alt="Dr. Ganesh Pandey (MBBS, NMC 106994) and Dr. Pragya Rajesh (MBBS, NMC 106992) at Dhreeti Clinic, Maulabag, Arrah"
-              className="aspect-[3/2] w-full object-cover object-top"
+              className="card-3d-img aspect-[3/2] w-full object-cover object-top"
             />
             <figcaption className="px-5 py-3 text-center text-sm text-muted-foreground">
               {t.services.gm.doctor} (MBBS, NMC 106994) &amp; {t.services.ob.doctor} (MBBS, NMC 106992)
