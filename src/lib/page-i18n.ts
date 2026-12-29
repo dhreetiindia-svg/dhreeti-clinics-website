@@ -24,7 +24,7 @@ export const CLINIC = {
 };
 
 const en = {
-  nav: { guide: "Patient Guide", faq: "FAQ", feedback: "Feedback", patientFeedback: "Patient Feedback", staffFeedback: "Staff & Doctor Feedback", links: "Quick links" },
+  nav: { guide: "Patient Guide", faq: "FAQ", feedback: "Feedback", patientFeedback: "Patient Feedback", conditions: "Conditions", careers: "Careers", links: "Quick links" },
   opd: {
     openNow: "OPD is open now",
     closedNow: "OPD is closed now",
@@ -61,7 +61,6 @@ const en = {
     title: "How was your visit?",
     text: "Tell us about your experience at Dhreeti Clinic. It takes less than a minute and helps us serve you better.",
     button: "Share your feedback",
-    staffButton: "Rate our staff & doctors",
   },
   guide: {
     title: "Patient & Visitor Guide",
@@ -217,7 +216,7 @@ const en = {
 type PageText = typeof en;
 
 const hi: PageText = {
-  nav: { guide: "मरीज़ गाइड", faq: "सामान्य प्रश्न", feedback: "फ़ीडबैक", patientFeedback: "मरीज़ फ़ीडबैक", staffFeedback: "स्टाफ़ और डॉक्टर फ़ीडबैक", links: "उपयोगी लिंक" },
+  nav: { guide: "मरीज़ गाइड", faq: "सामान्य प्रश्न", feedback: "फ़ीडबैक", patientFeedback: "मरीज़ फ़ीडबैक", conditions: "रोग और स्थितियाँ", careers: "करियर", links: "उपयोगी लिंक" },
   opd: {
     openNow: "OPD अभी खुला है",
     closedNow: "OPD अभी बंद है",
@@ -254,7 +253,6 @@ const hi: PageText = {
     title: "आपकी विज़िट कैसी रही?",
     text: "धृति क्लीनिक में अपने अनुभव के बारे में बताइए। इसमें एक मिनट से भी कम लगता है और इससे हम बेहतर सेवा दे पाते हैं।",
     button: "अपना फ़ीडबैक दें",
-    staffButton: "स्टाफ़ और डॉक्टर को रेट करें",
   },
   guide: {
     title: "मरीज़ और आगंतुक गाइड",
@@ -408,7 +406,7 @@ const hi: PageText = {
 };
 
 const ur: PageText = {
-  nav: { guide: "مریض گائیڈ", faq: "عام سوالات", feedback: "فیڈبیک", patientFeedback: "مریض فیڈبیک", staffFeedback: "اسٹاف اور ڈاکٹر فیڈبیک", links: "اہم لنکس" },
+  nav: { guide: "مریض گائیڈ", faq: "عام سوالات", feedback: "فیڈبیک", patientFeedback: "مریض فیڈبیک", conditions: "امراض اور حالات", careers: "کیریئر", links: "اہم لنکس" },
   opd: {
     openNow: "او پی ڈی ابھی کھلی ہے",
     closedNow: "او پی ڈی ابھی بند ہے",
@@ -445,7 +443,6 @@ const ur: PageText = {
     title: "آپ کی وزٹ کیسی رہی؟",
     text: "دھریتی کلینک میں اپنے تجربے کے بارے میں بتائیں۔ اس میں ایک منٹ سے بھی کم لگتا ہے اور اس سے ہم بہتر خدمت کر پاتے ہیں۔",
     button: "اپنا فیڈبیک دیں",
-    staffButton: "اسٹاف اور ڈاکٹر کو ریٹ کریں",
   },
   guide: {
     title: "مریض اور ملاقاتی گائیڈ",
