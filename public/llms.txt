@@ -30,3 +30,6 @@
 - [Patient feedback](https://www.dhreeticlinics.com/patient-feedback): patients and visitors can share feedback, sent to the clinic on WhatsApp
 - [Privacy Policy](https://www.dhreeticlinics.com/privacy-policy): WhatsApp-based forms, GA4 measurement, and in-house pharmacy notice
 - [Medical Disclaimer](https://www.dhreeticlinics.com/medical-disclaimer): educational purpose notice, emergency guidance (112), NMC-aligned communication, and service scope
+- [Seasonal & Preventive Health Guides](https://www.dhreeticlinics.com/health-guides): dengue/malaria prevention, ANC trimester timeline, diabetes/BP fasting precautions, and TB DBT support
+- [Hindi Home Page](https://www.dhreeticlinics.com/hi): Hindi landing page for Dhreeti Clinic, Maulabag, Arrah
+- [Urdu Home Page](https://www.dhreeticlinics.com/ur): Urdu (RTL) landing page for Dhreeti Clinic, Maulabag, Arrah
