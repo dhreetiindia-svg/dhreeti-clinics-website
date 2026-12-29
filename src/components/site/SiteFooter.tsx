@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube, Mail, MapPin, BookOpen, CircleHelp, MessageSquareHeart, UserCheck } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail, MapPin, BookOpen, CircleHelp, MessageSquareHeart, Briefcase, HeartPulse } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { CLINIC, pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
@@ -40,9 +40,10 @@ export function SiteFooter() {
           <ul className="space-y-2.5 text-sm">
             {[
               { to: "/patient-visitor-guide", label: p.nav.guide, Icon: BookOpen },
+              { to: "/disease-and-conditions", label: p.nav.conditions, Icon: HeartPulse },
               { to: "/faq", label: p.nav.faq, Icon: CircleHelp },
               { to: "/patient-feedback", label: p.nav.patientFeedback, Icon: MessageSquareHeart },
-              { to: "/feedback", label: p.nav.staffFeedback, Icon: UserCheck },
+              { to: "/careers", label: p.nav.careers, Icon: Briefcase },
             ].map(({ to, label, Icon }) => (
               <li key={to}>
                 <Link to={to} className="group inline-flex items-center gap-3 opacity-90 transition-opacity hover:opacity-100">
