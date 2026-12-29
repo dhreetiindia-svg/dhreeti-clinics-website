@@ -19,8 +19,8 @@ export const CLINIC = {
   mapsLink: "https://www.google.com/maps?cid=4666418021174510571",
   mapsEmbed: "https://www.google.com/maps?q=25.5632589,84.6597406&output=embed",
   facebook: "https://www.facebook.com/share/19TuNETpAt/",
-  instagram: "https://www.instagram.com/dhreeti_clinic?igsh=MXRlYjM2dzhhaHBzYw==",
-  youtube: "https://youtube.com/@dhreeticlinic?si=0kteaFbMV-U1YtQW",
+  instagram: "https://www.instagram.com/dhreeti_clinic",
+  youtube: "https://youtube.com/@dhreeticlinic",
 };
 
 const en = {
@@ -28,8 +28,10 @@ const en = {
   opd: {
     openNow: "OPD is open now",
     closedNow: "OPD is closed now",
-    until5: "until 5 PM",
+    until2: "until 2 PM",
+    until6: "until 6 PM",
     until12: "until 12 noon",
+    opens4: "opens today at 4 PM",
     opensToday: "opens today at 8 AM",
     opensTomorrow: "opens tomorrow at 8 AM",
   },
@@ -68,7 +70,7 @@ const en = {
       "Everything to know before you come to Dhreeti Clinic: timings, what to bring, how a visit works and how to reach us.",
     hoursTitle: "OPD timings",
     hours: [
-      ["Monday – Friday", "8 AM – 5 PM"],
+      ["Monday – Friday", "8 AM – 2 PM & 4 PM – 6 PM"],
       ["Saturday & Sunday", "8 AM – 12 noon"],
     ],
     hoursNote: "Emergencies and appointments are handled as they arise.",
@@ -99,7 +101,9 @@ const en = {
       { t: "Ultrasound", d: "Ultrasound scans conducted by Dr. Pragya Rajesh." },
       { t: "Pathology", d: "Blood, urine and other lab tests." },
       { t: "ECG", d: "Heart tracing done at the clinic." },
-      { t: "Day care", d: "Day care facility at the clinic." },
+      { t: "Day care", d: "Day-care observation: discharged if condition is satisfactory, or referred to a higher centre when needed." },
+      { t: "Normal Delivery", d: "Normal deliveries conducted at the clinic, with referral coordination if higher-level care is required." },
+      { t: "In-house Pharmacy", d: "Dispenses prescribed medicines strictly for clinic and OPD patients only. No online pharmacy sales." },
     ],
     visitorsTitle: "For visitors and attendants",
     visitors: [
@@ -126,7 +130,7 @@ const en = {
       {
         title: "Clinic, doctors & timings",
         items: [
-          { q: "What are the OPD timings?", a: "OPD is open Monday to Friday from 8 AM to 5 PM, and on Saturday and Sunday from 8 AM to 12 noon. Emergencies and appointments are handled as they arise." },
+          { q: "What are the OPD timings?", a: "OPD is open Monday to Friday from 8 AM to 2 PM and 4 PM to 6 PM, and on Saturday and Sunday from 8 AM to 12 noon. Emergencies and appointments are handled as they arise." },
           { q: "Where is the clinic?", a: "Near D.E.O. Office, Maulabag, Ara, Bhojpur, Bihar 802301. You can open the location in Google Maps from the Patient Guide page." },
           { q: "Which doctors are available at the clinic?", a: "Dr. Ganesh Pandey is the Consultant Physician (general medicine) and Dr. Pragya Rajesh is the Consultant Obstetrician and Gynecologist. Both are MBBS doctors. OPD consultation and the initial investigations you may need are available for both general medicine and obstetrics and gynecology." },
         ],
@@ -142,7 +146,7 @@ const en = {
       {
         title: "Tests, services & home collection",
         items: [
-          { q: "What services and tests are available?", a: "General medicine, obstetrics and gynecology, ultrasound (conducted by Dr. Pragya Rajesh), pathology, ECG and a day care facility." },
+          { q: "What services and tests are available?", a: "General medicine, obstetrics and gynecology, normal delivery, ultrasound (conducted by Dr. Pragya Rajesh), pathology, ECG, a day care facility (observation with discharge when satisfactory, or referral to a higher centre if needed), and an in-house pharmacy strictly for clinic and OPD patients." },
           { q: "Is home sample collection available?", a: "Yes, for patients who cannot come to the clinic, such as the elderly, home sample collection can be arranged depending on your area. Please confirm availability when you book." },
           { q: "Do I need to fast before a blood test?", a: "For tests such as fasting blood sugar and lipid profile, or any panel your doctor advises, you usually need to fast for 8 to 12 hours. Plain water may be allowed. Please confirm the exact instructions with the lab or your doctor before giving the sample." },
           { q: "Does the clinic run the government TB programme?", a: "Yes. The clinic takes part in the government TB programme, including direct benefit transfer support for patients. Please ask at the reception for details." },
@@ -152,7 +156,7 @@ const en = {
       {
         title: "Medicines",
         items: [
-          { q: "Can I get the medicines prescribed at the clinic from the clinic itself?", a: "For the convenience of our patients, medicines prescribed at the clinic can be dispensed here, so that patients do not have to go elsewhere. For patients who need help, such as the elderly, those who are bedridden or those living alone while their family is away, our team can bring the medicines to their home. Please call the clinic to arrange this." },
+          { q: "Can I get the medicines prescribed at the clinic from the clinic itself?", a: "Yes. Our in-house pharmacy dispenses medicines strictly for our clinic and OPD patients on a valid prescription from a registered doctor. We do not offer online pharmacy sales or online medicine transactions." },
           { q: "Are antibiotics or other special medicines given without a prescription?", a: "No. For safe treatment and to prevent antibiotic resistance, medicines are given only on the prescription of a registered doctor." },
         ],
       },
@@ -220,8 +224,10 @@ const hi: PageText = {
   opd: {
     openNow: "OPD अभी खुला है",
     closedNow: "OPD अभी बंद है",
-    until5: "शाम 5 बजे तक",
+    until2: "दोपहर 2 बजे तक",
+    until6: "शाम 6 बजे तक",
     until12: "दोपहर 12 बजे तक",
+    opens4: "आज शाम 4 बजे खुलेगा",
     opensToday: "आज सुबह 8 बजे खुलेगा",
     opensTomorrow: "कल सुबह 8 बजे खुलेगा",
   },
@@ -260,7 +266,7 @@ const hi: PageText = {
       "धृति क्लीनिक आने से पहले जानने योग्य सब कुछ: समय, क्या साथ लाएँ, विज़िट कैसे होती है और हम तक कैसे पहुँचें।",
     hoursTitle: "OPD का समय",
     hours: [
-      ["सोमवार – शुक्रवार", "सुबह 8 – शाम 5 बजे"],
+      ["सोमवार – शुक्रवार", "सुबह 8 – दोपहर 2 और शाम 4 – 6 बजे"],
       ["शनिवार और रविवार", "सुबह 8 – दोपहर 12 बजे"],
     ],
     hoursNote: "आपातकाल और अपॉइंटमेंट ज़रूरत के अनुसार देखे जाते हैं।",
@@ -291,7 +297,9 @@ const hi: PageText = {
       { t: "अल्ट्रासाउंड", d: "डॉ. प्रज्ञा राजेश द्वारा की जाने वाली अल्ट्रासाउंड जाँच।" },
       { t: "पैथोलॉजी", d: "खून, पेशाब और अन्य लैब जाँच।" },
       { t: "ECG", d: "दिल की जाँच क्लीनिक में ही।" },
-      { t: "डे केयर", d: "क्लीनिक में डे केयर सुविधा।" },
+      { t: "डे केयर", d: "दिन भर निगरानी की सुविधा: स्थिति संतोषजनक होने पर डिस्चार्ज, या ज़रूरत पड़ने पर हायर सेंटर रेफ़र।" },
+      { t: "सामान्य प्रसव (Normal Delivery)", d: "क्लीनिक में सामान्य प्रसव की सुविधा, और ज़रूरत पड़ने पर हायर सेंटर रेफ़रल समन्वय।" },
+      { t: "इन-हाउस फ़ार्मेसी", d: "केवल क्लीनिक और OPD मरीज़ों के लिए पर्ची पर दवाइयाँ उपलब्ध। कोई ऑनलाइन फ़ार्मेसी बिक्री नहीं।" },
     ],
     visitorsTitle: "आगंतुकों और साथ आए लोगों के लिए",
     visitors: [
@@ -318,7 +326,7 @@ const hi: PageText = {
       {
         title: "क्लीनिक, डॉक्टर और समय",
         items: [
-          { q: "OPD का समय क्या है?", a: "OPD सोमवार से शुक्रवार सुबह 8 से शाम 5 बजे तक, और शनिवार-रविवार सुबह 8 से दोपहर 12 बजे तक खुला रहता है। आपातकाल और अपॉइंटमेंट ज़रूरत के अनुसार देखे जाते हैं।" },
+          { q: "OPD का समय क्या है?", a: "OPD सोमवार से शुक्रवार सुबह 8 से दोपहर 2 बजे और शाम 4 से 6 बजे तक, और शनिवार-रविवार सुबह 8 से दोपहर 12 बजे तक खुला रहता है। आपातकाल और अपॉइंटमेंट ज़रूरत के अनुसार देखे जाते हैं।" },
           { q: "क्लीनिक कहाँ है?", a: "डी.ई.ओ. कार्यालय के पास, मौलाबाग, आरा, भोजपुर, बिहार 802301। मरीज़ गाइड पेज से लोकेशन Google Maps में खोल सकते हैं।" },
           { q: "क्लीनिक में कौन से डॉक्टर उपलब्ध हैं?", a: "डॉ. गणेश पांडेय कंसल्टेंट फ़िज़िशियन (जनरल मेडिसिन) हैं और डॉ. प्रज्ञा राजेश कंसल्टेंट प्रसूति एवं स्त्री रोग विशेषज्ञ हैं। दोनों MBBS डॉक्टर हैं। जनरल मेडिसिन और स्त्री एवं प्रसूति रोग, दोनों में OPD परामर्श और ज़रूरी शुरुआती जाँच उपलब्ध हैं।" },
         ],
@@ -334,7 +342,7 @@ const hi: PageText = {
       {
         title: "जाँच, सेवाएँ और घर से सैंपल",
         items: [
-          { q: "कौन सी सेवाएँ और जाँच उपलब्ध हैं?", a: "जनरल मेडिसिन, स्त्री एवं प्रसूति रोग, अल्ट्रासाउंड (डॉ. प्रज्ञा राजेश द्वारा), पैथोलॉजी, ECG और डे केयर सुविधा।" },
+          { q: "कौन सी सेवाएँ और जाँच उपलब्ध हैं?", a: "जनरल मेडिसिन, स्त्री एवं प्रसूति रोग, सामान्य प्रसव, अल्ट्रासाउंड (डॉ. प्रज्ञा राजेश द्वारा), पैथोलॉजी, ECG, डे केयर सुविधा (निगरानी के बाद संतोषजनक स्थिति में डिस्चार्ज या ज़रूरत पर हायर सेंटर रेफ़र), और केवल क्लीनिक व OPD मरीज़ों के लिए इन-हाउस फ़ार्मेसी।" },
           { q: "क्या घर से सैंपल कलेक्शन की सुविधा है?", a: "हाँ, जो मरीज़ क्लीनिक नहीं आ सकते, जैसे बुज़ुर्ग, उनके लिए इलाके के अनुसार घर से सैंपल लेने की व्यवस्था की जा सकती है। बुकिंग के समय उपलब्धता की पुष्टि कर लें।" },
           { q: "क्या ब्लड टेस्ट से पहले खाली पेट रहना ज़रूरी है?", a: "फ़ास्टिंग ब्लड शुगर, लिपिड प्रोफ़ाइल या डॉक्टर के बताए किसी भी पैनल के लिए आम तौर पर 8 से 12 घंटे खाली पेट रहना पड़ता है। सादा पानी पीने की अनुमति हो सकती है। सैंपल देने से पहले लैब या डॉक्टर से सही निर्देश पक्का कर लें।" },
           { q: "क्या क्लीनिक में सरकारी TB कार्यक्रम चलता है?", a: "हाँ। क्लीनिक सरकारी TB कार्यक्रम में भाग लेता है, जिसमें मरीज़ों को डायरेक्ट बेनिफ़िट ट्रांसफ़र की सहायता भी शामिल है। विवरण के लिए रिसेप्शन पर पूछें।" },
@@ -344,7 +352,7 @@ const hi: PageText = {
       {
         title: "दवाइयाँ",
         items: [
-          { q: "क्या क्लीनिक में लिखी गई दवाइयाँ क्लीनिक से ही मिल सकती हैं?", a: "मरीज़ों की सुविधा के लिए क्लीनिक में लिखी गई दवाइयाँ यहीं उपलब्ध कराई जाती हैं, ताकि उन्हें इधर-उधर न जाना पड़े। जो मरीज़ ज़रूरतमंद हैं, जैसे बुज़ुर्ग, बिस्तर पर रहने वाले या वे लोग जो अकेले रहते हैं और परिवार के सदस्य बाहर हैं, उनके लिए हमारी टीम घर पर दवाइयाँ पहुँचाती है। इसके लिए कृपया क्लीनिक को कॉल करें।" },
+          { q: "क्या क्लीनिक में लिखी गई दवाइयाँ क्लीनिक से ही मिल सकती हैं?", a: "हाँ। हमारी इन-हाउस फ़ार्मेसी केवल क्लीनिक और OPD मरीज़ों के लिए पंजीकृत डॉक्टर की पर्ची पर दवाइयाँ देती है। हम किसी भी तरह की ऑनलाइन फ़ार्मेसी बिक्री या ऑनलाइन लेनदेन से नहीं जुड़े हैं।" },
           { q: "क्या बिना पर्ची के एंटीबायोटिक या विशेष दवाइयाँ दी जाती हैं?", a: "नहीं। सुरक्षित इलाज और एंटीबायोटिक प्रतिरोध से बचाव के लिए दवाइयाँ केवल पंजीकृत डॉक्टर की पर्ची पर ही दी जाती हैं।" },
         ],
       },
@@ -410,8 +418,10 @@ const ur: PageText = {
   opd: {
     openNow: "او پی ڈی ابھی کھلی ہے",
     closedNow: "او پی ڈی ابھی بند ہے",
-    until5: "شام 5 بجے تک",
+    until2: "دوپہر 2 بجے تک",
+    until6: "شام 6 بجے تک",
     until12: "دوپہر 12 بجے تک",
+    opens4: "آج شام 4 بجے کھلے گی",
     opensToday: "آج صبح 8 بجے کھلے گی",
     opensTomorrow: "کل صبح 8 بجے کھلے گی",
   },
@@ -450,7 +460,7 @@ const ur: PageText = {
       "دھریتی کلینک آنے سے پہلے جاننے کی ہر بات: اوقات، ساتھ کیا لائیں، وزٹ کیسے ہوتی ہے اور ہم تک کیسے پہنچیں۔",
     hoursTitle: "او پی ڈی کے اوقات",
     hours: [
-      ["پیر – جمعہ", "صبح 8 – شام 5 بجے"],
+      ["پیر – جمعہ", "صبح 8 – دوپہر 2 اور شام 4 – 6 بجے"],
       ["ہفتہ اور اتوار", "صبح 8 – دوپہر 12 بجے"],
     ],
     hoursNote: "ایمرجنسی اور اپوائنٹمنٹ ضرورت کے مطابق دیکھے جاتے ہیں۔",
@@ -481,7 +491,9 @@ const ur: PageText = {
       { t: "الٹراساؤنڈ", d: "ڈاکٹر پرگیہ راجیش کے زیرِ نگرانی الٹراساؤنڈ اسکین۔" },
       { t: "پیتھالوجی", d: "خون، پیشاب اور دیگر لیب ٹیسٹ۔" },
       { t: "ECG", d: "دل کی جانچ کلینک ہی میں۔" },
-      { t: "ڈے کیئر", d: "کلینک میں ڈے کیئر کی سہولت۔" },
+      { t: "ڈے کیئر", d: "دن بھر نگرانی کی سہولت: تسلی بخش حالت میں ڈسچارج، یا ضرورت پر ہائر سینٹر ریفر۔" },
+      { t: "نارمل ڈلیوری", d: "کلینک میں نارمل ڈلیوری کی سہولت، اور ضرورت پڑنے پر ہائر سینٹر ریفرل ہم آہنگی۔" },
+      { t: "ان ہاؤس فارمیسی", d: "صرف کلینک اور او پی ڈی مریضوں کے لیے نسخے پر دوائیں دستیاب۔ کوئی آن لائن فارمیسی لین دین نہیں۔" },
     ],
     visitorsTitle: "ملاقاتیوں اور ساتھ آنے والوں کے لیے",
     visitors: [
@@ -508,7 +520,7 @@ const ur: PageText = {
       {
         title: "کلینک، ڈاکٹر اور اوقات",
         items: [
-          { q: "او پی ڈی کے اوقات کیا ہیں؟", a: "او پی ڈی پیر سے جمعہ صبح 8 سے شام 5 بجے تک، اور ہفتہ و اتوار صبح 8 سے دوپہر 12 بجے تک کھلی رہتی ہے۔ ایمرجنسی اور اپوائنٹمنٹ ضرورت کے مطابق دیکھے جاتے ہیں۔" },
+          { q: "او پی ڈی کے اوقات کیا ہیں؟", a: "او پی ڈی پیر سے جمعہ صبح 8 سے دوپہر 2 بجے اور شام 4 سے 6 بجے تک، اور ہفتہ و اتوار صبح 8 سے دوپہر 12 بجے تک کھلی رہتی ہے۔ ایمرجنسی اور اپوائنٹمنٹ ضرورت کے مطابق دیکھے جاتے ہیں۔" },
           { q: "کلینک کہاں ہے؟", a: "ڈی.ای.او. آفس کے قریب، مولا باغ، آرا، بھوجپور، بہار 802301۔ مریض گائیڈ کے صفحے سے لوکیشن Google Maps میں کھول سکتے ہیں۔" },
           { q: "کلینک میں کون سے ڈاکٹر دستیاب ہیں؟", a: "ڈاکٹر گنیش پانڈے کنسلٹنٹ فزیشن (جنرل میڈیسن) ہیں اور ڈاکٹر پرگیہ راجیش کنسلٹنٹ ماہرِ زچگی و امراضِ نسواں ہیں۔ دونوں MBBS ڈاکٹر ہیں۔ جنرل میڈیسن اور زچہ و بچہ و امراضِ نسواں، دونوں میں او پی ڈی مشورہ اور ضروری ابتدائی جانچ دستیاب ہیں۔" },
         ],
@@ -524,7 +536,7 @@ const ur: PageText = {
       {
         title: "ٹیسٹ، خدمات اور گھر سے نمونہ",
         items: [
-          { q: "کون سی خدمات اور ٹیسٹ دستیاب ہیں؟", a: "جنرل میڈیسن، زچہ و بچہ اور امراضِ نسواں، الٹراساؤنڈ (ڈاکٹر پرگیہ راجیش کے زیرِ نگرانی)، پیتھالوجی، ECG اور ڈے کیئر کی سہولت۔" },
+          { q: "کون سی خدمات اور ٹیسٹ دستیاب ہیں؟", a: "جنرل میڈیسن، زچہ و بچہ اور امراضِ نسواں، نارمل ڈلیوری، الٹراساؤنڈ (ڈاکٹر پرگیہ راجیش کے زیرِ نگرانی)، پیتھالوجی، ECG، ڈے کیئر کی سہولت (نگرانی کے بعد تسلی بخش حالت میں ڈسچارج یا ضرورت پر ہائر سینٹر ریفر)، اور صرف کلینک و او پی ڈی مریضوں کے لیے ان ہاؤس فارمیسی۔" },
           { q: "کیا گھر سے نمونہ لینے کی سہولت ہے؟", a: "جی ہاں، جو مریض کلینک نہیں آ سکتے، جیسے بزرگ، ان کے لیے علاقے کے مطابق گھر سے نمونہ لینے کا انتظام کیا جا سکتا ہے۔ بکنگ کے وقت دستیابی کی تصدیق کر لیں۔" },
           { q: "کیا خون کے ٹیسٹ سے پہلے خالی پیٹ رہنا ضروری ہے؟", a: "فاسٹنگ بلڈ شوگر، لپڈ پروفائل یا ڈاکٹر کے بتائے ہوئے کسی بھی پینل کے لیے عموماً 8 سے 12 گھنٹے خالی پیٹ رہنا پڑتا ہے۔ سادہ پانی کی اجازت ہو سکتی ہے۔ نمونہ دینے سے پہلے لیب یا ڈاکٹر سے درست ہدایات کی تصدیق کر لیں۔" },
           { q: "کیا کلینک میں سرکاری TB پروگرام چلتا ہے؟", a: "جی ہاں۔ کلینک سرکاری TB پروگرام میں شامل ہے، جس میں مریضوں کو ڈائریکٹ بینیفٹ ٹرانسفر کی معاونت بھی شامل ہے۔ تفصیلات کے لیے ریسپشن پر پوچھیں۔" },
@@ -534,7 +546,7 @@ const ur: PageText = {
       {
         title: "دوائیں",
         items: [
-          { q: "کیا کلینک میں تجویز کی گئی دوائیں کلینک ہی سے مل سکتی ہیں؟", a: "مریضوں کی سہولت کے لیے کلینک میں تجویز کی گئی دوائیں یہیں فراہم کی جاتی ہیں، تاکہ انہیں اِدھر اُدھر نہ جانا پڑے۔ جو مریض ضرورت مند ہیں، جیسے بزرگ، بستر پر رہنے والے، یا وہ لوگ جو اکیلے رہتے ہیں اور گھر والے باہر ہیں، ان کے لیے ہماری ٹیم گھر پر دوائیں پہنچاتی ہے۔ اس کے لیے براہِ کرم کلینک کو کال کریں۔" },
+          { q: "کیا کلینک میں تجویز کی گئی دوائیں کلینک ہی سے مل سکتی ہیں؟", a: "جی ہاں۔ ہماری ان ہاؤس فارمیسی صرف کلینک اور او پی ڈی مریضوں کو رجسٹرڈ ڈاکٹر کے نسخے پر دوائیں فراہم کرتی ہے۔ ہم کسی بھی قسم کی آن لائن فارمیسی فروخت یا آن لائن لین دین سے وابستہ نہیں ہیں۔" },
           { q: "کیا بغیر نسخے کے اینٹی بائیوٹک یا خصوصی دوائیں دی جاتی ہیں؟", a: "نہیں۔ محفوظ علاج اور اینٹی بائیوٹک مزاحمت سے بچاؤ کے لیے دوائیں صرف رجسٹرڈ ڈاکٹر کے نسخے پر دی جاتی ہیں۔" },
         ],
       },

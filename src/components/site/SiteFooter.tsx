@@ -27,7 +27,7 @@ export function SiteFooter() {
       <div className="container mx-auto grid gap-8 px-4 md:grid-cols-4">
         <div>
           <div className="mb-3 flex items-center gap-3">
-            <img src={logo} alt="" className="h-12 w-12 rounded-lg bg-white p-1" />
+            <img src={logo} alt="Dhreeti Clinic logo" width={48} height={48} className="h-12 w-12 rounded-lg bg-white p-1" />
             <div>
               <div className="text-lg font-bold">Dhreeti Clinic</div>
               <div className="text-xs opacity-70">{t.tagline}</div>
@@ -59,9 +59,9 @@ export function SiteFooter() {
         <div>
           <div className="mb-3 font-semibold">{t.footer.follow}</div>
           <div className="flex items-center gap-3">
-            <SocialLink href="https://www.facebook.com/share/19TuNETpAt/" label="Facebook"><Facebook className="h-5 w-5" /></SocialLink>
-            <SocialLink href="https://www.instagram.com/dhreeti_clinic?igsh=MXRlYjM2dzhhaHBzYw==" label="Instagram"><Instagram className="h-5 w-5" /></SocialLink>
-            <SocialLink href="https://youtube.com/@dhreeticlinic?si=0kteaFbMV-U1YtQW" label="YouTube"><Youtube className="h-5 w-5" /></SocialLink>
+            <SocialLink href={CLINIC.facebook} label="Facebook"><Facebook className="h-5 w-5" /></SocialLink>
+            <SocialLink href={CLINIC.instagram} label="Instagram"><Instagram className="h-5 w-5" /></SocialLink>
+            <SocialLink href={CLINIC.youtube} label="YouTube"><Youtube className="h-5 w-5" /></SocialLink>
             <SocialLink href={CLINIC.mapsLink} label="Maps"><MapPin className="h-5 w-5" /></SocialLink>
             <SocialLink href={`mailto:${CLINIC.email}`} label="Email"><Mail className="h-5 w-5" /></SocialLink>
           </div>

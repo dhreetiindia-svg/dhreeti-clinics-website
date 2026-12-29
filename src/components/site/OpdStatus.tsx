@@ -4,9 +4,10 @@ import { pageText } from "@/lib/page-i18n";
 
 const DAY: Record<string, number> = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
 
-type Status = { open: boolean; closes12: boolean; beforeOpening: boolean };
+type StatusKey = "until2" | "until6" | "until12" | "opens4" | "opensToday" | "opensTomorrow";
+type Status = { open: boolean; detailKey: StatusKey };
 
-/** OPD: Mon–Fri 8 AM–5 PM, Sat & Sun 8 AM–12 noon (India time). */
+/** OPD: Mon–Fri 8 AM–2 PM & 4 PM–6 PM, Sat & Sun 8 AM–12 noon (India time). */
 function getStatus(): Status {
   const parts = new Intl.DateTimeFormat("en-US", {
     timeZone: "Asia/Kolkata",
@@ -22,12 +23,30 @@ function getStatus(): Status {
   const minutes = hour * 60 + parseInt(get("minute"), 10);
 
   const weekend = day === 0 || day === 6;
-  const closeAt = weekend ? 12 * 60 : 17 * 60;
-  const open = minutes >= 8 * 60 && minutes < closeAt;
-  return { open, closes12: weekend, beforeOpening: minutes < 8 * 60 };
+
+  if (minutes < 8 * 60) {
+    return { open: false, detailKey: "opensToday" };
+  }
+
+  if (weekend) {
+    return minutes < 12 * 60
+      ? { open: true, detailKey: "until12" }
+      : { open: false, detailKey: "opensTomorrow" };
+  }
+
+  if (minutes < 14 * 60) {
+    return { open: true, detailKey: "until2" };
+  }
+  if (minutes < 16 * 60) {
+    return { open: false, detailKey: "opens4" };
+  }
+  if (minutes < 18 * 60) {
+    return { open: true, detailKey: "until6" };
+  }
+  return { open: false, detailKey: "opensTomorrow" };
 }
 
-/** A small live badge: "OPD is open now · until 5 PM". Renders only in the browser. */
+/** A small live badge: "OPD is open now · until 2 PM". Renders only in the browser. */
 export function OpdStatus() {
   const { lang } = useLang();
   const o = pageText[lang].opd;
@@ -42,13 +61,7 @@ export function OpdStatus() {
 
   if (!s) return null;
 
-  const detail = s.open
-    ? s.closes12
-      ? o.until12
-      : o.until5
-    : s.beforeOpening
-      ? o.opensToday
-      : o.opensTomorrow;
+  const detail = o[s.detailKey];
 
   return (
     <div

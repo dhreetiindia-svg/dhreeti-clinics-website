@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://www.dhreeticlinics.com/book" />
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-3BKN5MCJS5"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -10,7 +13,13 @@
     gtag('js', new Date());
     gtag('config', 'G-3BKN5MCJS5');
   </script>
-  <title>Book Appointment — Dhreeti Clinic</title>
+  <title>Book Appointment — Dhreeti Clinic Arrah</title>
+  <meta name="description" content="Request an appointment at Dhreeti Clinic, Maulabag, Arrah via WhatsApp. OPD Mon–Fri 8 AM–2 PM &amp; 4–6 PM, Sat–Sun 8 AM–12 PM." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.dhreeticlinics.com/book" />
+  <meta property="og:title" content="Book Appointment — Dhreeti Clinic, Ara, Bihar" />
+  <meta property="og:description" content="Quick appointment request for general medicine, OB-GYN, normal delivery, ultrasound &amp; day care at Dhreeti Clinic, Arrah." />
+  <meta property="og:image" content="https://www.dhreeticlinics.com/og-image.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -40,7 +49,7 @@
     .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
     .header p { font-size: 13px; opacity: 0.85; }
     .form { padding: 1.5rem; display: flex; flex-direction: column; gap: 14px; }
-    label { font-size: 13px; color: #6b7f99; display: block; margin-bottom: 4px; }
+    label { font-size: 13px; color: #4a607a; display: block; margin-bottom: 4px; }
     input, select, textarea {
       width: 100%;
       padding: 12px 14px;
@@ -57,6 +66,14 @@
       border-color: #2e7bc4;
     }
     textarea { resize: vertical; }
+    .hours {
+      background: #f0f6fc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #3a526c;
+      line-height: 1.5;
+    }
     .btn {
       background: linear-gradient(135deg, #2e7bc4, #5ba8d4);
       color: white;
@@ -76,48 +93,52 @@
     }
     .back a {
       font-size: 13px;
-      color: #6b7f99;
+      color: #4a607a;
       text-decoration: none;
     }
     .back a:hover { color: #2e7bc4; }
   </style>
 </head>
 <body>
-  <div class="card">
+  <main class="card">
     <div class="header">
       <div class="url">dhreeticlinics.com/book</div>
       <h1>Book an Appointment</h1>
-      <p>Dhreeti Clinic — Ara, Bihar</p>
+      <p>Dhreeti Clinic — Maulabag, Ara, Bihar</p>
     </div>
     <div class="form">
-      <div>
-        <label>Full Name *</label>
-        <input type="text" id="name" placeholder="e.g. Ramesh Kumar" />
+      <div class="hours">
+        <strong>OPD Hours:</strong> Mon–Fri 8 AM–2 PM &amp; 4–6 PM · Sat–Sun 8 AM–12 PM
       </div>
       <div>
-        <label>Phone Number *</label>
-        <input type="tel" id="phone" placeholder="+91 98765 43210" />
+        <label for="name">Full Name *</label>
+        <input type="text" id="name" autocomplete="name" placeholder="e.g. Ramesh Kumar" />
       </div>
       <div>
-        <label>Preferred Date *</label>
+        <label for="phone">Phone Number *</label>
+        <input type="tel" id="phone" autocomplete="tel" placeholder="+91 98765 43210" />
+      </div>
+      <div>
+        <label for="date">Preferred Date *</label>
         <input type="date" id="date" />
       </div>
       <div>
-        <label>Service</label>
+        <label for="service">Service</label>
         <select id="service">
           <option>General Medicine</option>
-          <option>OB-GYN</option>
+          <option>OB-GYN / Normal Delivery</option>
           <option>Ultrasound</option>
+          <option>Day Care / Observation</option>
         </select>
       </div>
       <div>
-        <label>Message (optional)</label>
+        <label for="message">Message (optional)</label>
         <textarea id="message" rows="3" placeholder="Any additional details..."></textarea>
       </div>
-      <button class="btn" onclick="sendBooking()">Send via WhatsApp</button>
+      <button type="button" class="btn" onclick="sendBooking()">Send via WhatsApp</button>
       <div class="back"><a href="/">← Back to home</a></div>
     </div>
-  </div>
+  </main>
 
   <script>
     function sendBooking() {

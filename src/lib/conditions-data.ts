@@ -224,7 +224,7 @@ export const CATEGORIES: Category[] = [
         hindi: "सामान्य प्रसव संबंधी मार्गदर्शन और रेफरल/केयर समन्वय",
         keywords: "delivery, normal delivery, labour, labor pain, birth, referral, प्रसव, दर्द",
         summary:
-          "Most healthy pregnancies end in a normal vaginal delivery. Dhreeti Clinic helps expectant mothers and families plan ahead, recognise labour and danger signs, and coordinate referral to a hospital with delivery facilities when needed. The delivery itself takes place at a hospital that has the required facilities.",
+          "Most healthy pregnancies end in a normal vaginal delivery. Dhreeti Clinic conducts normal deliveries at the clinic and helps expectant mothers and families plan ahead, recognise labour and danger signs, and coordinate timely referral to a higher centre when specialised or surgical care is required.",
         symptoms: [
           "Regular, painful contractions that become stronger and closer together",
           "A 'show' (mucus with a little blood), or leaking of water",

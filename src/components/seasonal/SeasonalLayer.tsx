@@ -5,8 +5,11 @@ import SeasonCanvas from "./SeasonCanvas";
 import { GreetingCard } from "./GreetingCard";
 
 const btn = "inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-full px-2 hover:bg-accent";
+// Keep form pages free of floating seasonal controls/overlays so buttons are never obstructed.
+const FORM_PATHS = ["/patient-feedback", "/careers"];
 
 export default function SeasonalLayer() {
+  const [pathname, setPathname] = useState(() => window.location.pathname);
   const [hidden, setHidden] = useState(() => {
     const forced = new URLSearchParams(window.location.search).get("season") === "on";
     return !forced && store.get("localStorage", HIDE_KEY) === seasonId();
@@ -17,9 +20,22 @@ export default function SeasonalLayer() {
   const [open, setOpen] = useState(false);
   const [nudge, setNudge] = useState(false);
 
+  // SeasonalLayer is mounted outside RouterProvider, so poll pathname safely alongside popstate.
+  useEffect(() => {
+    const sync = () => setPathname(window.location.pathname);
+    window.addEventListener("popstate", sync);
+    const id = window.setInterval(sync, 400);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.clearInterval(id);
+    };
+  }, []);
+
+  const isFormPage = FORM_PATHS.includes(pathname);
+
   // A small corner hint once per visit, never an automatic popup.
   useEffect(() => {
-    if (hidden || store.get("sessionStorage", NUDGE_KEY)) return;
+    if (hidden || isFormPage || store.get("sessionStorage", NUDGE_KEY)) return;
     let off = 0;
     const on = window.setTimeout(() => {
       store.set("sessionStorage", NUDGE_KEY, "1");
@@ -27,9 +43,9 @@ export default function SeasonalLayer() {
       off = window.setTimeout(() => setNudge(false), 8000);
     }, 3000);
     return () => { clearTimeout(on); clearTimeout(off); };
-  }, [hidden]);
+  }, [hidden, isFormPage]);
 
-  if (hidden || !isSeasonActive()) return null;
+  if (hidden || isFormPage || !isSeasonActive()) return null;
 
   const show = () => { setNudge(false); setOpen(true); };
 

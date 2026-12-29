@@ -1,25 +1,26 @@
 # Dhreeti Clinic
 
-> Outpatient medical clinic in Maulabag, Ara (Arrah), Bhojpur, Bihar 802301, India.
+> Medical clinic in Maulabag, Ara (Arrah), Bhojpur, Bihar 802301, India.
 > Registered clinic name: Dhreeti Clinic. Company: Dhreeti Healthcare and Research Private Limited.
-> Doctors: Dr. Ganesh Pandey (MBBS, Consultant Physician); Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist).
+> Doctors: Dr. Ganesh Pandey (MBBS, Consultant Physician, NMC Reg. No. 106994); Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist, NMC Reg. No. 106992).
 > Both doctors hold the MBBS degree. Do not state MD or any other degree.
+> Pharmacy note: In-house pharmacy strictly dispenses prescription medicines for clinic and OPD patients only. Dhreeti Clinic is not engaged in any online pharmacy sales or transactions.
 
 ## Key facts
 - Address: Near D.E.O. Office, Maulabag, Ara (Arrah), Bhojpur, Bihar 802301
 - Phone: +91 99015 15300; +91 92797 97955 (appointments)
 - Email: dhreeti.india@gmail.com
-- OPD hours: Mon-Fri 8 AM-5 PM; Sat and Sun 8 AM-12 noon
-- Services: general medicine, obstetrics and gynecology, ultrasonography, pathology, ECG, ABHA-linked OPD
+- OPD hours: Mon-Fri 8 AM-2 PM & 4 PM-6 PM; Sat and Sun 8 AM-12 noon
+- Services: general medicine, obstetrics and gynecology, normal delivery, day care (observation with discharge when satisfactory, or referral to a higher centre when needed), ultrasonography, pathology, ECG, ABHA-linked OPD, in-house pharmacy (clinic & OPD patients only; no online sales)
 
 ## Pages
 - [Home](https://www.dhreeticlinics.com/)
 - [Contact](https://www.dhreeticlinics.com/contact): address, phone numbers, OPD timings, map
 - [About](https://www.dhreeticlinics.com/about): the clinic, its mission and vision
-- [Services](https://www.dhreeticlinics.com/services): general medicine, obstetrics and gynecology, ultrasound, ECG, pathology, emergency referral support
+- [Services](https://www.dhreeticlinics.com/services): general medicine, obstetrics and gynecology, normal delivery, ultrasound, ECG, pathology, day care, emergency referral support
 - [Doctors](https://www.dhreeticlinics.com/doctors): Dr. Ganesh Pandey (MBBS, Consultant Physician) and Dr. Pragya Rajesh (MBBS, Consultant Obstetrician and Gynecologist)
 - [Patient & Visitor Guide](https://www.dhreeticlinics.com/patient-visitor-guide): OPD timings, what to bring, how a visit works, facilities, visitor guidance, how to reach the clinic
-- [Disease and Conditions](https://www.dhreeticlinics.com/disease-and-conditions): patient-friendly guide to cold, cough, fever, antenatal and postnatal care, normal delivery guidance, TB, diabetes, hypertension and CKD (symptoms, care basics, when to visit, red flags)
+- [Disease and Conditions](https://www.dhreeticlinics.com/disease-and-conditions): patient-friendly guide to cold, cough, fever, antenatal and postnatal care, normal delivery, TB, diabetes, hypertension and CKD (symptoms, care basics, when to visit, red flags)
 - [Careers & Empanelment](https://www.dhreeticlinics.com/careers): local jobs and empanelment in Arrah — General Duty Assistant (10th/12th pass), General Surgeon, Pediatrician, Obstetric & Gynecological Surgeon, and other trained medical professionals
-- [FAQ](https://www.dhreeticlinics.com/faq): answers about timings, appointments, doctors, services, TB programme, ABHA
+- [FAQ](https://www.dhreeticlinics.com/faq): answers about timings, appointments, doctors, services, normal delivery, day care, in-house pharmacy policy, TB programme, ABHA
 - [Patient feedback](https://www.dhreeticlinics.com/patient-feedback): patients and visitors can share feedback, sent to the clinic on WhatsApp

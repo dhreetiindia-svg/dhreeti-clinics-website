@@ -56,7 +56,7 @@ function AboutPage() {
               </Link>
             </div>
           </div>
-          <img src={care} alt="" className="w-full rounded-3xl object-cover shadow-soft" />
+          <img src={care} alt="Family medical care at Dhreeti Clinic, Maulabag, Arrah" loading="lazy" className="w-full rounded-3xl object-cover shadow-soft" />
         </div>
       </section>
 
