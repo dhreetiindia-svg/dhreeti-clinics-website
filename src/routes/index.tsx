@@ -7,7 +7,7 @@ import { useLang } from "@/lib/lang-context";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { ServiceCard, DoctorCard } from "@/components/site/cards";
 import { OpdStatus } from "@/components/site/OpdStatus";
-import { pageText } from "@/lib/page-i18n";
+import { CLINIC, pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
 import baby from "@/assets/baby.jpeg";
 import stethoscope from "@/assets/stethoscope.jpeg";
@@ -19,9 +19,10 @@ export const Route = createFileRoute("/")({
     meta: [
       { property: "og:url", content: "https://www.dhreeticlinics.com/" },
       { title: "Dhreeti Clinic Arrah – Physician, Gynecologist, Ultrasound" },
-      { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, ultrasound, pathology and ECG. OPD Mon–Fri 8–5, Sat–Sun 8–12. Call 99015 15300." },
+      { name: "description", content: "Dhreeti Clinic, Maulabag, Arrah: MBBS physician & gynecologist, normal delivery, day care, ultrasound, pathology & ECG. OPD Mon–Fri 9–2 & 4–6 PM, Sat–Sun 9–12 PM. Call 99015 15300." },
       { property: "og:title", content: "Dhreeti Clinic — Ara, Bihar" },
-      { property: "og:description", content: "Healthcare in Maulabag, Arrah: physician, gynecologist, ultrasound, pathology, ECG and day care. Call 99015 15300." },
+      { property: "og:description", content: "Healthcare in Maulabag, Arrah: physician, gynecologist, normal delivery, day care, ultrasound, pathology & ECG. Call 99015 15300." },
+      { property: "og:image", content: "https://www.dhreeticlinics.com/og-image.png" },
     ],
   }),
   component: () => (
@@ -74,9 +75,9 @@ function Page() {
           </div>
           <div className="relative anim-float">
             <div className="absolute -inset-4 bg-gradient-hero rounded-3xl blur-2xl opacity-20" />
-            <img src={stethoscope} alt="" className="relative rounded-3xl shadow-soft w-full object-cover" />
+            <img src={stethoscope} alt="General medicine consultation equipment at Dhreeti Clinic, Maulabag, Arrah" className="relative rounded-3xl shadow-soft w-full object-cover" />
             <div className="absolute -bottom-4 start-4 bg-card rounded-2xl shadow-card p-3 flex items-center gap-2">
-              <img src={logo} alt="" className="h-10 w-10" />
+              <img src={logo} alt="Dhreeti Clinic logo" width={40} height={40} className="h-10 w-10" />
               <div>
                 <div className="text-xs text-muted-foreground">Dhreeti Clinic</div>
                 <div className="text-sm font-bold text-primary">Maulabag, Ara</div>
@@ -173,7 +174,7 @@ function Page() {
                 <div>
                   <div className="font-semibold">Address</div>
                   <p className="text-muted-foreground">{t.contact.address}</p>
-                  <a href="https://www.google.com/maps?cid=4666418021174510571" target="_blank" rel="noopener noreferrer" className="text-primary font-semibold text-sm mt-1 inline-block">Open in Google Maps →</a>
+                  <a href={CLINIC.mapsLink} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold text-sm mt-1 inline-block">Open in Google Maps →</a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -182,8 +183,8 @@ function Page() {
                 </div>
                 <div>
                   <div className="font-semibold">{t.contact.callUs}</div>
-                  <a href="tel:+919901515300" className="block text-primary font-semibold">+91 99015 15300</a>
-                  <a href="tel:+919279797955" className="block text-primary font-semibold">+91 92797 97955</a>
+                  <a href={`tel:${CLINIC.phone1Tel}`} className="block text-primary font-semibold">{CLINIC.phone1}</a>
+                  <a href={`tel:${CLINIC.phone2Tel}`} className="block text-primary font-semibold">{CLINIC.phone2}</a>
                 </div>
               </div>
               <div className="flex items-start gap-4">
@@ -192,8 +193,8 @@ function Page() {
                 </div>
                 <div>
                   <div className="font-semibold">Hours</div>
-                   <p className="text-muted-foreground">OPD: Mon – Fri 8 AM – 5 PM · Sat &amp; Sun 8 AM – 12 PM</p>
-                  <p className="text-muted-foreground">Other times: by appointment or emergency call</p>
+                  <p className="text-muted-foreground">OPD: Mon – Fri 9 AM – 2 PM &amp; 4 PM – 6 PM</p>
+                  <p className="text-muted-foreground">Sat &amp; Sun: 9 AM – 12 PM</p>
                 </div>
               </div>
             </div>
@@ -201,7 +202,7 @@ function Page() {
           <div className="rounded-2xl overflow-hidden shadow-card min-h-[320px] border border-border">
             <iframe
               title="Dhreeti Clinic location"
-              src="https://www.google.com/maps?q=25.5632589,84.6597406&output=embed"
+              src={CLINIC.mapsEmbed}
               className="w-full h-full min-h-[320px] border-0"
               loading="lazy"
             />

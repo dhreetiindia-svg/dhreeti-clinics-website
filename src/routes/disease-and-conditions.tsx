@@ -14,7 +14,7 @@ import { useLang } from "@/lib/lang-context";
 const URL = "https://www.dhreeticlinics.com/disease-and-conditions";
 const TITLE = "Disease and Conditions | Dhreeti Clinic";
 const DESCRIPTION =
-  "Guide from Dhreeti Clinic, Arrah: cold, cough, fever, ANC, PNC, normal delivery, TB, diabetes, hypertension and CKD. Symptoms, care and warning signs.";
+  "Medical education guide from Dhreeti Clinic, Arrah: cold, cough, fever, ANC, PNC, normal delivery, TB, diabetes, hypertension and CKD. Symptoms, care and warning signs.";
 
 const jsonLd = {
   "@context": "https://schema.org",
