@@ -11,7 +11,7 @@ import { CLINIC, pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
 import baby from "@/assets/baby.jpeg";
 import stethoscope from "@/assets/stethoscope.jpeg";
-import ot from "@/assets/ot.jpeg";
+import ultrasound from "@/assets/ultrasound.jpeg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -111,7 +111,7 @@ function Page() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <ServiceCard icon={<Stethoscope />} image={stethoscope} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
             <ServiceCard icon={<Baby />} image={baby} title={t.services.ob.title} doctor={t.services.ob.doctor} desc={t.services.ob.desc} />
-            <ServiceCard icon={<Activity />} image={ot} title={t.services.us.title} desc={t.services.us.desc} />
+            <ServiceCard icon={<Activity />} image={ultrasound} title={t.services.us.title} desc={t.services.us.desc} />
           </div>
           <div className="mt-8 text-center">
             <Link to="/services" className="inline-flex min-h-12 items-center rounded-xl border-2 border-primary bg-card px-6 py-3 font-semibold text-primary transition-colors hover:bg-secondary">

@@ -11,7 +11,7 @@ import baby from "@/assets/baby.jpeg";
 import elderly from "@/assets/elderly.jpeg";
 import care from "@/assets/care.jpeg";
 import stethoscope from "@/assets/stethoscope.jpeg";
-import ot from "@/assets/ot.jpeg";
+import ultrasound from "@/assets/ultrasound.jpeg";
 
 const URL = "https://www.dhreeticlinics.com/services";
 
@@ -57,7 +57,7 @@ function ServicesPage() {
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <ServiceCard icon={<Stethoscope />} image={stethoscope} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
             <ServiceCard icon={<Baby />} image={baby} title={t.services.ob.title} doctor={t.services.ob.doctor} desc={t.services.ob.desc} />
-            <ServiceCard icon={<Activity />} image={ot} title={t.services.us.title} desc={t.services.us.desc} />
+            <ServiceCard icon={<Activity />} image={ultrasound} title={t.services.us.title} desc={t.services.us.desc} />
             <ServiceCard icon={<Ambulance />} image={elderly} title={t.services.ref.title} desc={t.services.ref.desc} highlight />
             <ServiceCard icon={<Heart />} image={care} title={s.careTitle} desc={s.careDesc} />
           </div>
