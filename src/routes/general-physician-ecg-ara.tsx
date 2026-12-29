@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/site/ServiceDetailPage";
 import { SERVICE_SEO, servicePagesByLang } from "@/lib/service-pages-i18n";
-import stethoscope from "@/assets/stethoscope.jpeg";
+import doctorsPhoto from "@/assets/doctors.jpeg";
 
 const SLUG = "general-physician-ecg-ara" as const;
 const URL = `https://www.dhreeticlinics.com/${SLUG}`;
@@ -49,8 +49,8 @@ export const Route = createFileRoute("/general-physician-ecg-ara")({
   component: () => (
     <ServiceDetailPage
       slug={SLUG}
-      image={stethoscope}
-      imageAlt="General physician consultation, ECG and day-care facility at Dhreeti Clinic, Maulabag, Arrah"
+      image={doctorsPhoto}
+      imageAlt="Dr. Ganesh Pandey (MBBS, NMC 106994) and Dr. Pragya Rajesh (MBBS, NMC 106992) at Dhreeti Clinic, Maulabag, Arrah"
     />
   ),
 });

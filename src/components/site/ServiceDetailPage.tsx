@@ -71,7 +71,7 @@ function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; im
               <img
                 src={image}
                 alt={imageAlt}
-                className="aspect-[4/3] w-full rounded-3xl border border-white/60 object-cover shadow-3d"
+                className="aspect-[4/3] w-full rounded-3xl border border-white/60 object-cover object-top shadow-3d"
               />
             </div>
             <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-card">
