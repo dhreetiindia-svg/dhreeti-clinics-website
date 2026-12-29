@@ -10,7 +10,7 @@ import { ALL_SERVICE_SLUGS, servicePagesByLang } from "@/lib/service-pages-i18n"
 import baby from "@/assets/baby.jpeg";
 import ot from "@/assets/ot.jpeg";
 import doctorsPhoto from "@/assets/doctors.jpeg";
-import stethoscope from "@/assets/stethoscope.jpeg";
+import vaccine from "@/assets/vaccine.jpeg";
 import ultrasound from "@/assets/ultrasound.jpeg";
 
 const URL = "https://www.dhreeticlinics.com/services";
@@ -55,7 +55,7 @@ function ServicesPage() {
       <section className="py-12 sm:py-16">
         <div className="container mx-auto px-4">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <ServiceCard icon={<Stethoscope />} image={stethoscope} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
+            <ServiceCard icon={<Stethoscope />} image={vaccine} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
             <ServiceCard icon={<Baby />} image={baby} title={t.services.ob.title} doctor={t.services.ob.doctor} desc={t.services.ob.desc} />
             <ServiceCard icon={<Activity />} image={ultrasound} title={t.services.us.title} desc={t.services.us.desc} />
             <ServiceCard icon={<Ambulance />} image={ot} title={t.services.ref.title} desc={t.services.ref.desc} highlight />

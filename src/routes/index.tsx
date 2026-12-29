@@ -10,7 +10,8 @@ import { OpdStatus } from "@/components/site/OpdStatus";
 import { CLINIC, pageText } from "@/lib/page-i18n";
 import logo from "@/assets/logo.png";
 import baby from "@/assets/baby.jpeg";
-import stethoscope from "@/assets/stethoscope.jpeg";
+import doctorsPhoto from "@/assets/doctors.jpeg";
+import vaccine from "@/assets/vaccine.jpeg";
 import ultrasound from "@/assets/ultrasound.jpeg";
 
 export const Route = createFileRoute("/")({
@@ -78,7 +79,7 @@ function Page() {
           <div className="stage-3d relative">
             <div className="hero-3d-frame">
               <div className="absolute -inset-4 bg-gradient-hero rounded-3xl blur-2xl opacity-25" />
-              <img src={stethoscope} alt="General medicine consultation equipment at Dhreeti Clinic, Maulabag, Arrah" className="relative rounded-3xl shadow-3d w-full aspect-[4/3] object-cover border border-white/60" />
+              <img src={doctorsPhoto} alt="Dr. Ganesh Pandey and Dr. Pragya Rajesh, MBBS — Dhreeti Clinic, Maulabag, Arrah" className="relative rounded-3xl shadow-3d w-full aspect-[4/3] object-cover object-top border border-white/60" />
               <div className="hero-3d-badge absolute -bottom-5 start-5 rounded-2xl p-3 flex items-center gap-2.5">
                 <img src={logo} alt="Dhreeti Clinic logo" width={40} height={40} className="h-10 w-10" />
                 <div>
@@ -113,7 +114,7 @@ function Page() {
             <p className="text-muted-foreground mt-3">{t.services.subtitle}</p>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            <ServiceCard icon={<Stethoscope />} image={stethoscope} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
+            <ServiceCard icon={<Stethoscope />} image={vaccine} title={t.services.gm.title} doctor={t.services.gm.doctor} desc={t.services.gm.desc} />
             <ServiceCard icon={<Baby />} image={baby} title={t.services.ob.title} doctor={t.services.ob.doctor} desc={t.services.ob.desc} />
             <ServiceCard icon={<Activity />} image={ultrasound} title={t.services.us.title} desc={t.services.us.desc} />
           </div>
