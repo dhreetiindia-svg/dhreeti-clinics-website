@@ -316,6 +316,55 @@ const ROUTES = [
     },
     body: `<h1>Pathology &amp; Lab Tests in Maulabag, Arrah</h1><p>Routine blood, urine, diabetes, lipid, liver, kidney, and antenatal lab investigations with doctor report review during OPD hours and area-based home sample collection for eligible patients.</p>`,
   },
+  {
+    slug: "health-guides",
+    title: "Seasonal & Preventive Health Guides | Dhreeti Clinic Arrah",
+    description:
+      "Medically reviewed guides from Dhreeti Clinic, Arrah: dengue & malaria prevention, pregnancy ANC test timeline, diabetes/BP fasting precautions, and government TB programme DBT support.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Seasonal & Preventive Health Guides | Dhreeti Clinic Arrah",
+          url: `${SITE}/health-guides`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-29",
+          reviewedBy: [
+            { "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" },
+            { "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" },
+          ],
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Can I get tested for seasonal fever at Dhreeti Clinic, Arrah?", acceptedAnswer: { "@type": "Answer", text: "Yes. Dr. Ganesh Pandey (MBBS, NMC 106994) evaluates fever patients during OPD hours (Mon–Fri 8 AM–2 PM & 4–6 PM; Sat–Sun 8 AM–12 noon) and advises appropriate pathology tests when clinically needed." } },
+            { "@type": "Question", name: "Are medicines available online from Dhreeti Clinic?", acceptedAnswer: { "@type": "Answer", text: "No. Our in-house pharmacy strictly dispenses prescription medicines for clinic and OPD patients only. We do not offer online pharmacy sales or transactions." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Seasonal &amp; Preventive Health Guides</h1><p>Medically reviewed by Dr. Ganesh Pandey, MBBS (NMC 106994) and Dr. Pragya Rajesh, MBBS (NMC 106992). Last updated: December 2026.</p><ul><li>Seasonal Fever, Dengue &amp; Malaria Prevention (Arrah / Bhojpur)</li><li>Pregnancy Check-Up &amp; Test Timeline (ANC Trimesters)</li><li>Diabetes &amp; Blood Pressure: Routine Monitoring &amp; Fasting Precautions</li><li>Government TB Programme &amp; DBT Support at Dhreeti Clinic</li></ul>`,
+  },
+  {
+    slug: "hi",
+    htmlLang: "hi",
+    htmlDir: "ltr",
+    title: "धृति क्लीनिक, आरा (मौलाबाग) – जनरल मेडिसिन, स्त्री रोग, नॉर्मल डिलीवरी, अल्ट्रासाउंड",
+    description:
+      "धृति क्लीनिक, मौलाबाग, आरा (भोजपुर, बिहार): डॉ. गणेश पांडेय (MBBS) और डॉ. प्रज्ञा राजेश (MBBS)। नॉर्मल डिलीवरी, अल्ट्रासाउंड, पैथोलॉजी, ECG, डे-केयर और इन-हाउस फ़ार्मेसी। OPD सोम–शुक्र 8–2 व 4–6, शनि–रवि 8–12।",
+    body: `<h1>धृति क्लीनिक — मौलाबाग, आरा (भोजपुर, बिहार)</h1><p>परिवार के लिए विश्वसनीय एवं किफ़ायती स्वास्थ्य सेवा: जनरल मेडिसिन, स्त्री एवं प्रसूति रोग, नॉर्मल डिलीवरी, अल्ट्रासाउंड, पैथोलॉजी, ECG, डे-केयर निगरानी और केवल क्लीनिक व OPD मरीज़ों के लिए इन-हाउस फ़ार्मेसी।</p><p>डॉक्टर: डॉ. गणेश पांडेय, MBBS (NMC 106994) और डॉ. प्रज्ञा राजेश, MBBS (NMC 106992)।</p>`,
+  },
+  {
+    slug: "ur",
+    htmlLang: "ur",
+    htmlDir: "rtl",
+    title: "دھریتی کلینک، آرا (مولا باغ) – جنرل میڈیسن، امراضِ نسواں، نارمل ڈلیوری، الٹراساؤنڈ",
+    description:
+      "دھریتی کلینک، مولا باغ، آرا (بھوجپور، بہار): ڈاکٹر گنیش پانڈے (MBBS) اور ڈاکٹر پرگیہ راجیش (MBBS)۔ نارمل ڈلیوری، الٹراساؤنڈ، پیتھالوجی، ECG، ڈے کیئر اور ان ہاؤس فارمیسی۔ او پی ڈی پیر–جمعہ 8–2 اور 4–6، ہفتہ–اتوار 8–12۔",
+    body: `<h1>دھریتی کلینک — مولا باغ، آرا (بھوجپور، بہار)</h1><p>خاندان کے لیے قابلِ اعتماد اور سستی طبی خدمات: جنرل میڈیسن، زچہ و بچہ، نارمل ڈلیوری، الٹراساؤنڈ، پیتھالوجی، ECG، ڈے کیئر نگرانی اور صرف کلینک و او پی ڈی مریضوں کے لیے ان ہاؤس فارمیسی۔</p><p>ڈاکٹرز: ڈاکٹر گنیش پانڈے، MBBS (NMC 106994) اور ڈاکٹر پرگیہ راجیش، MBBS (NMC 106992)۔</p>`,
+  },
 ];
 
 function escAttr(s) {
@@ -335,6 +384,13 @@ function replaceOnce(html, regex, replacement, label, slug) {
 for (const route of ROUTES) {
   const url = `${SITE}/${route.slug}`;
   let html = template;
+
+  if (route.htmlLang) {
+    html = html.replace(
+      /<html\s+lang="en"\s*>/,
+      `<html lang="${route.htmlLang}"${route.htmlDir ? ` dir="${route.htmlDir}"` : ""}>`,
+    );
+  }
 
   html = replaceOnce(
     html,

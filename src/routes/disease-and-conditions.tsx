@@ -335,6 +335,9 @@ function ConditionsPage() {
               <p className="mt-1 text-sm font-semibold text-primary" dir="ltr">
                 {CLINIC.phone1} · {CLINIC.phone2}
               </p>
+              <Link to="/health-guides" className="mt-2 inline-block text-sm font-semibold text-primary hover:underline">
+                {lang === "hi" ? "मौसमी व निवारक स्वास्थ्य लेख पढ़ें →" : lang === "ur" ? "موسمی اور حفاظتی صحت کے مضامین پڑھیں ←" : "Read Seasonal & Preventive Health Guides →"}
+              </Link>
             </div>
             <a
               href={waLink}

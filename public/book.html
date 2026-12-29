@@ -14,150 +14,371 @@
     gtag('config', 'G-3BKN5MCJS5');
   </script>
   <title>Book Appointment — Dhreeti Clinic Arrah</title>
-  <meta name="description" content="Request an appointment at Dhreeti Clinic, Maulabag, Arrah via WhatsApp. OPD Mon–Fri 8 AM–2 PM &amp; 4–6 PM, Sat–Sun 8 AM–12 PM." />
+  <meta name="description" content="Request an appointment at Dhreeti Clinic, Maulabag, Arrah via WhatsApp in English, Hindi or Urdu. OPD Mon–Fri 8 AM–2 PM &amp; 4–6 PM, Sat–Sun 8 AM–12 PM." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.dhreeticlinics.com/book" />
   <meta property="og:title" content="Book Appointment — Dhreeti Clinic, Ara, Bihar" />
-  <meta property="og:description" content="Quick appointment request for general medicine, OB-GYN, normal delivery, ultrasound &amp; day care at Dhreeti Clinic, Arrah." />
+  <meta property="og:description" content="Quick appointment request for general medicine, OB-GYN, normal delivery, ultrasound, pathology &amp; day care at Dhreeti Clinic, Arrah." />
   <meta property="og:image" content="https://www.dhreeticlinics.com/og-image.png" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background: #f5f9fc;
+      background: linear-gradient(180deg, #f3f9fe 0%, #e4f2fb 100%);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       padding: 2rem 1rem;
+      color: #1e2a3a;
+    }
+    .lang-bar {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      justify-content: center;
+    }
+    .lang-btn {
+      border: 1px solid #c6daea;
+      background: white;
+      color: #2e5a82;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .lang-btn.active {
+      background: #2e7bc4;
+      color: white;
+      border-color: #2e7bc4;
+      box-shadow: 0 4px 12px rgba(46,123,196,0.25);
     }
     .card {
       background: white;
-      border-radius: 16px;
+      border-radius: 18px;
       width: 100%;
-      max-width: 480px;
+      max-width: 500px;
       overflow: hidden;
-      box-shadow: 0 4px 20px rgba(46,123,196,0.1);
+      box-shadow: 0 18px 40px -16px rgba(46,123,196,0.28);
+      border: 1px solid #dce9f4;
     }
     .header {
       background: linear-gradient(135deg, #2e7bc4, #5ba8d4);
-      padding: 1.5rem;
+      padding: 1.6rem 1.5rem;
       text-align: center;
       color: white;
     }
-    .header .url { font-size: 11px; opacity: 0.8; margin-bottom: 4px; }
-    .header h1 { font-size: 22px; font-weight: 600; margin-bottom: 4px; }
-    .header p { font-size: 13px; opacity: 0.85; }
+    .header .url { font-size: 11px; opacity: 0.85; margin-bottom: 4px; direction: ltr; }
+    .header h1 { font-size: 23px; font-weight: 700; margin-bottom: 4px; }
+    .header p { font-size: 13px; opacity: 0.9; }
     .form { padding: 1.5rem; display: flex; flex-direction: column; gap: 14px; }
-    label { font-size: 13px; color: #4a607a; display: block; margin-bottom: 4px; }
+    label { font-size: 13px; color: #3a526c; font-weight: 600; display: block; margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
       padding: 12px 14px;
-      border: 1px solid #d1dce8;
-      border-radius: 8px;
+      border: 1px solid #cfe0ee;
+      border-radius: 10px;
       font-size: 15px;
       font-family: inherit;
       background: white;
       color: #1e2a3a;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
     input:focus, select:focus, textarea:focus {
       border-color: #2e7bc4;
+      box-shadow: 0 0 0 3px rgba(46,123,196,0.14);
     }
     textarea { resize: vertical; }
     .hours {
       background: #f0f6fc;
-      border-radius: 8px;
+      border: 1px solid #d7e7f5;
+      border-radius: 10px;
       padding: 10px 12px;
+      font-size: 12.5px;
+      color: #2e4a66;
+      line-height: 1.55;
+    }
+    .note {
       font-size: 12px;
-      color: #3a526c;
-      line-height: 1.5;
+      color: #5b728a;
+      text-align: center;
+      line-height: 1.45;
     }
     .btn {
       background: linear-gradient(135deg, #2e7bc4, #5ba8d4);
       color: white;
       border: none;
       padding: 14px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       width: 100%;
       cursor: pointer;
       font-family: inherit;
+      box-shadow: 0 8px 20px -8px rgba(46,123,196,0.5);
+      transition: transform 0.2s, opacity 0.2s;
     }
-    .btn:hover { opacity: 0.95; }
-    .back {
-      text-align: center;
-      margin-top: 4px;
-    }
-    .back a {
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn:active { transform: translateY(0); }
+    .back { text-align: center; margin-top: 4px; }
+    .back a { font-size: 13px; color: #3a5a7a; text-decoration: none; font-weight: 500; }
+    .back a:hover { color: #2e7bc4; text-decoration: underline; }
+    .err {
+      display: none;
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+      border-radius: 10px;
+      padding: 10px 12px;
       font-size: 13px;
-      color: #4a607a;
-      text-decoration: none;
     }
-    .back a:hover { color: #2e7bc4; }
+    .err.show { display: block; }
   </style>
 </head>
 <body>
+  <div class="lang-bar" role="group" aria-label="Language">
+    <button type="button" class="lang-btn active" data-lang="en">English</button>
+    <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+    <button type="button" class="lang-btn" data-lang="ur">اردو</button>
+  </div>
+
   <main class="card">
     <div class="header">
       <div class="url">dhreeticlinics.com/book</div>
-      <h1>Book an Appointment</h1>
-      <p>Dhreeti Clinic — Maulabag, Ara, Bihar</p>
+      <h1 id="t-title">Book an Appointment</h1>
+      <p id="t-sub">Dhreeti Clinic — Maulabag, Ara, Bihar</p>
     </div>
     <div class="form">
-      <div class="hours">
+      <div class="hours" id="t-hours">
         <strong>OPD Hours:</strong> Mon–Fri 8 AM–2 PM &amp; 4–6 PM · Sat–Sun 8 AM–12 PM
       </div>
       <div>
-        <label for="name">Full Name *</label>
+        <label for="name" id="l-name">Full Name *</label>
         <input type="text" id="name" autocomplete="name" placeholder="e.g. Ramesh Kumar" />
       </div>
       <div>
-        <label for="phone">Phone Number *</label>
-        <input type="tel" id="phone" autocomplete="tel" placeholder="+91 98765 43210" />
+        <label for="phone" id="l-phone">Phone Number *</label>
+        <input type="tel" id="phone" autocomplete="tel" dir="ltr" placeholder="+91 98765 43210" />
       </div>
       <div>
-        <label for="date">Preferred Date *</label>
+        <label for="date" id="l-date">Preferred Date *</label>
         <input type="date" id="date" />
       </div>
       <div>
-        <label for="service">Service</label>
-        <select id="service">
-          <option>General Medicine</option>
-          <option>OB-GYN / Normal Delivery</option>
-          <option>Ultrasound</option>
-          <option>Day Care / Observation</option>
-        </select>
+        <label for="slot" id="l-slot">Preferred Time Slot</label>
+        <select id="slot"></select>
       </div>
       <div>
-        <label for="message">Message (optional)</label>
+        <label for="service" id="l-service">Service</label>
+        <select id="service"></select>
+      </div>
+      <div>
+        <label for="message" id="l-msg">Message (optional)</label>
         <textarea id="message" rows="3" placeholder="Any additional details..."></textarea>
       </div>
-      <button type="button" class="btn" onclick="sendBooking()">Send via WhatsApp</button>
-      <div class="back"><a href="/">← Back to home</a></div>
+      <div class="err" id="err-box" role="alert"></div>
+      <button type="button" class="btn" id="t-submit" onclick="sendBooking()">Send via WhatsApp</button>
+      <p class="note" id="t-note">Your request opens directly in WhatsApp. We do not store personal details on this website. For emergencies, call 112.</p>
+      <div class="back"><a href="/" id="t-back">← Back to home</a></div>
     </div>
   </main>
 
   <script>
+    var COPY = {
+      en: {
+        dir: 'ltr',
+        title: 'Book an Appointment',
+        sub: 'Dhreeti Clinic — Maulabag, Ara, Bihar',
+        hours: '<strong>OPD Hours:</strong> Mon–Fri 8 AM–2 PM &amp; 4–6 PM · Sat–Sun 8 AM–12 PM',
+        name: 'Full Name *', namePh: 'e.g. Ramesh Kumar',
+        phone: 'Phone Number *',
+        date: 'Preferred Date *',
+        slot: 'Preferred Time Slot',
+        service: 'Service',
+        msg: 'Message (optional)', msgPh: 'Any additional details...',
+        submit: 'Send via WhatsApp',
+        note: 'Your request opens directly in WhatsApp. We do not store personal details on this website. For emergencies, call 112.',
+        back: '← Back to home',
+        errName: 'Please enter your name.',
+        errPhone: 'Please enter a valid phone number.',
+        errDate: 'Please select a preferred date.',
+        weekdaySlots: [['Morning (8 AM – 2 PM)', 'Morning (8 AM – 2 PM)'], ['Evening (4 PM – 6 PM)', 'Evening (4 PM – 6 PM)']],
+        weekendSlots: [['Morning (8 AM – 12 PM)', 'Morning (8 AM – 12 PM)']],
+        services: [
+          ['General Medicine', 'General Medicine'],
+          ['OB-GYN / Normal Delivery', 'OB-GYN / Normal Delivery'],
+          ['Ultrasound (USG)', 'Ultrasound (USG)'],
+          ['Pathology / Lab Tests', 'Pathology / Lab Tests'],
+          ['Day Care / Observation', 'Day Care / Observation']
+        ]
+      },
+      hi: {
+        dir: 'ltr',
+        title: 'अपॉइंटमेंट बुक करें',
+        sub: 'धृति क्लीनिक — मौलाबाग, आरा, बिहार',
+        hours: '<strong>OPD समय:</strong> सोम–शुक्र सुबह 8–दोपहर 2 और शाम 4–6 · शनि–रवि सुबह 8–दोपहर 12',
+        name: 'पूरा नाम *', namePh: 'जैसे रमेश कुमार',
+        phone: 'फ़ोन नंबर *',
+        date: 'पसंदीदा तारीख *',
+        slot: 'पसंदीदा समय स्लॉट',
+        service: 'सेवा',
+        msg: 'संदेश (वैकल्पिक)', msgPh: 'कोई अन्य जानकारी...',
+        submit: 'WhatsApp पर भेजें',
+        note: 'आपका अनुरोध सीधे WhatsApp में खुलेगा। इस वेबसाइट पर व्यक्तिगत जानकारी सहेजी नहीं जाती। आपातकाल में 112 पर कॉल करें।',
+        back: '← होम पेज पर जाएँ',
+        errName: 'कृपया अपना नाम लिखें।',
+        errPhone: 'कृपया सही फ़ोन नंबर लिखें।',
+        errDate: 'कृपया तारीख चुनें।',
+        weekdaySlots: [['Morning (8 AM – 2 PM)', 'सुबह (8 AM – 2 PM)'], ['Evening (4 PM – 6 PM)', 'शाम (4 PM – 6 PM)']],
+        weekendSlots: [['Morning (8 AM – 12 PM)', 'सुबह (8 AM – 12 PM)']],
+        services: [
+          ['General Medicine', 'जनरल मेडिसिन'],
+          ['OB-GYN / Normal Delivery', 'स्त्री रोग / नॉर्मल डिलीवरी'],
+          ['Ultrasound (USG)', 'अल्ट्रासाउंड (USG)'],
+          ['Pathology / Lab Tests', 'पैथोलॉजी / लैब जाँच'],
+          ['Day Care / Observation', 'डे-केयर / निगरानी']
+        ]
+      },
+      ur: {
+        dir: 'rtl',
+        title: 'اپوائنٹمنٹ بک کریں',
+        sub: 'دھریتی کلینک — مولا باغ، آرا، بہار',
+        hours: '<strong>او پی ڈی اوقات:</strong> پیر–جمعہ صبح 8–دوپہر 2 اور شام 4–6 · ہفتہ–اتوار صبح 8–دوپہر 12',
+        name: 'پورا نام *', namePh: 'مثلاً رمیش کمار',
+        phone: 'فون نمبر *',
+        date: 'ترجیحی تاریخ *',
+        slot: 'ترجیحی وقت کا سلاٹ',
+        service: 'خدمت',
+        msg: 'پیغام (اختیاری)', msgPh: 'کوئی اضافی تفصیل...',
+        submit: 'WhatsApp پر بھیجیں',
+        note: 'آپ کی درخواست براہِ راست WhatsApp میں کھلے گی۔ اس ویب سائٹ پر ذاتی تفصیلات محفوظ نہیں ہوتیں۔ ایمرجنسی میں 112 پر کال کریں۔',
+        back: 'ہوم پیج پر واپس جائیں →',
+        errName: 'براہِ کرم اپنا نام لکھیں۔',
+        errPhone: 'براہِ کرم درست فون نمبر لکھیں۔',
+        errDate: 'براہِ کرم تاریخ منتخب کریں۔',
+        weekdaySlots: [['Morning (8 AM – 2 PM)', 'صبح (8 AM – 2 PM)'], ['Evening (4 PM – 6 PM)', 'شام (4 PM – 6 PM)']],
+        weekendSlots: [['Morning (8 AM – 12 PM)', 'صبح (8 AM – 12 PM)']],
+        services: [
+          ['General Medicine', 'جنرل میڈیسن'],
+          ['OB-GYN / Normal Delivery', 'امراضِ نسواں / نارمل ڈلیوری'],
+          ['Ultrasound (USG)', 'الٹراساؤنڈ (USG)'],
+          ['Pathology / Lab Tests', 'پیتھالوجی / لیب ٹیسٹ'],
+          ['Day Care / Observation', 'ڈے کیئر / نگرانی']
+        ]
+      }
+    };
+
+    var curLang = 'en';
+
+    function isWeekendDate(val) {
+      if (!val) return false;
+      var parts = val.split('-');
+      if (parts.length !== 3) return false;
+      var d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return d.getDay() === 0 || d.getDay() === 6;
+    }
+
+    function updateSlots() {
+      var c = COPY[curLang];
+      var sel = document.getElementById('slot');
+      var dateVal = document.getElementById('date').value;
+      var prev = sel.value;
+      var list = isWeekendDate(dateVal) ? c.weekendSlots : c.weekdaySlots;
+      sel.innerHTML = '';
+      list.forEach(function (pair) {
+        var o = document.createElement('option');
+        o.value = pair[0];
+        o.textContent = pair[1];
+        sel.appendChild(o);
+      });
+      if (prev && list.some(function (p) { return p[0] === prev; })) sel.value = prev;
+    }
+
+    function applyLang(lang) {
+      if (!COPY[lang]) lang = 'en';
+      curLang = lang;
+      try { localStorage.setItem('lang', lang); } catch (e) {}
+      var c = COPY[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = c.dir;
+      document.getElementById('t-title').textContent = c.title;
+      document.getElementById('t-sub').textContent = c.sub;
+      document.getElementById('t-hours').innerHTML = c.hours;
+      document.getElementById('l-name').textContent = c.name;
+      document.getElementById('name').placeholder = c.namePh;
+      document.getElementById('l-phone').textContent = c.phone;
+      document.getElementById('l-date').textContent = c.date;
+      document.getElementById('l-slot').textContent = c.slot;
+      document.getElementById('l-service').textContent = c.service;
+      document.getElementById('l-msg').textContent = c.msg;
+      document.getElementById('message').placeholder = c.msgPh;
+      document.getElementById('t-submit').textContent = c.submit;
+      document.getElementById('t-note').textContent = c.note;
+      document.getElementById('t-back').textContent = c.back;
+      document.getElementById('t-back').href = lang === 'en' ? '/' : '/' + lang;
+      var svc = document.getElementById('service');
+      var prevSvc = svc.value;
+      svc.innerHTML = '';
+      c.services.forEach(function (pair) {
+        var o = document.createElement('option');
+        o.value = pair[0];
+        o.textContent = pair[1];
+        svc.appendChild(o);
+      });
+      if (prevSvc) svc.value = prevSvc;
+      updateSlots();
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      document.getElementById('err-box').classList.remove('show');
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(function (b) {
+      b.addEventListener('click', function () { applyLang(b.getAttribute('data-lang')); });
+    });
+    document.getElementById('date').addEventListener('change', updateSlots);
+
+    (function init() {
+      var today = new Date().toISOString().split('T')[0];
+      document.getElementById('date').min = today;
+      var params = new URLSearchParams(window.location.search);
+      var l = params.get('lang');
+      if (!l) {
+        try { l = localStorage.getItem('lang'); } catch (e) {}
+      }
+      applyLang(l || 'en');
+    })();
+
     function sendBooking() {
+      var c = COPY[curLang];
       var name = document.getElementById('name').value.trim();
       var phone = document.getElementById('phone').value.trim();
       var date = document.getElementById('date').value;
+      var slot = document.getElementById('slot').value;
       var service = document.getElementById('service').value;
       var message = document.getElementById('message').value.trim();
+      var err = document.getElementById('err-box');
 
-      if (!name) { alert('Please enter your name'); return; }
-      if (!phone) { alert('Please enter your phone number'); return; }
-      if (!date) { alert('Please select a date'); return; }
-      try { gtag('event', 'ads_conversion_Book_appointment_1', {}); } catch (e) {}
+      if (!name) { err.textContent = c.errName; err.classList.add('show'); return; }
+      if (!phone || phone.replace(/\D/g, '').length < 10) { err.textContent = c.errPhone; err.classList.add('show'); return; }
+      if (!date) { err.textContent = c.errDate; err.classList.add('show'); return; }
+      err.classList.remove('show');
+
+      try {
+        gtag('event', 'ads_conversion_Book_appointment_1', {});
+        gtag('event', 'clinic_book_submit', { service: service, slot: slot, language: curLang });
+      } catch (e) {}
+
       var text = '*New Appointment Request*%0A%0A'
         + 'Name: ' + encodeURIComponent(name) + '%0A'
         + 'Phone: ' + encodeURIComponent(phone) + '%0A'
         + 'Date: ' + encodeURIComponent(date) + '%0A'
+        + 'Time Slot: ' + encodeURIComponent(slot) + '%0A'
         + 'Service: ' + encodeURIComponent(service) + '%0A'
-        + 'Message: ' + encodeURIComponent(message);
+        + 'Message: ' + encodeURIComponent(message || 'None');
 
       window.open('https://wa.me/919901515300?text=' + text, '_blank');
     }

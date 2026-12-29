@@ -10,4 +10,15 @@ export default defineConfig({
       "@": path.resolve(__dirname, "./src"),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          "react-vendor": ["react", "react-dom"],
+          "router-vendor": ["@tanstack/react-router", "@tanstack/react-query"],
+          icons: ["lucide-react"],
+        },
+      },
+    },
+  },
 });

@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useClinicAnalytics } from "@/lib/analytics";
 
 /**
  * Lightweight, zero-dependency 3D tilt + scroll-reveal controller.
@@ -7,6 +8,7 @@ import { useEffect } from "react";
  * - Automatically disabled when prefers-reduced-motion is enabled.
  */
 export function MotionEffects() {
+  useClinicAnalytics();
   useEffect(() => {
     if (typeof window === "undefined") return;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
