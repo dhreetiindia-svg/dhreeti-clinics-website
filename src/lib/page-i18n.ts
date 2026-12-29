@@ -17,6 +17,7 @@ export const CLINIC = {
   email: "dhreeti.india@gmail.com",
   company: "Dhreeti Healthcare and Research Private Limited",
   mapsLink: "https://www.google.com/maps?cid=4666418021174510571",
+  googleReviewLink: "https://g.page/r/CeuDlm13csJAEBM/review",
   mapsEmbed: "https://www.google.com/maps?q=25.5632589,84.6597406&output=embed",
   facebook: "https://www.facebook.com/share/19TuNETpAt/",
   instagram: "https://www.instagram.com/dhreeti_clinic",
