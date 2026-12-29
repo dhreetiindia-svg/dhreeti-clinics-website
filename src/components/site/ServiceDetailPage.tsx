@@ -13,6 +13,14 @@ import {
 } from "@/lib/service-pages-i18n";
 
 export function ServiceDetailPage({ slug, image, imageAlt }: { slug: ServiceSlug; image: string; imageAlt: string }) {
+  return (
+    <SiteLayout>
+      <ServiceDetailContent slug={slug} image={image} imageAlt={imageAlt} />
+    </SiteLayout>
+  );
+}
+
+function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; image: string; imageAlt: string }) {
   const { lang } = useLang();
   const data = servicePagesByLang[lang][slug];
   const ui = servicePageUi[lang];
@@ -21,7 +29,7 @@ export function ServiceDetailPage({ slug, image, imageAlt }: { slug: ServiceSlug
   const others = ALL_SERVICE_SLUGS.filter((s) => s !== slug);
 
   return (
-    <SiteLayout>
+    <>
       <PageHero title={data.heroTitle} subtitle={data.heroSubtitle} badge={<OpdStatus />} />
 
       <section className="py-10 sm:py-14">
@@ -182,6 +190,6 @@ export function ServiceDetailPage({ slug, image, imageAlt }: { slug: ServiceSlug
           </div>
         </div>
       </section>
-    </SiteLayout>
+    </>
   );
 }
