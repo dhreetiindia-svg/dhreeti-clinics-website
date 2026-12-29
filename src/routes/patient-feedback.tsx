@@ -226,10 +226,10 @@ function PatientFeedbackPage() {
             <p className="text-sm text-muted-foreground">{gr.text}</p>
           </div>
           <a
-            href={CLINIC.mapsLink}
+            href={CLINIC.googleReviewLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border-2 border-primary bg-card px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
+            className="btn-3d inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border-2 border-primary bg-card px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
           >
             <MapPin className="h-4 w-4" /> {gr.btn}
           </a>

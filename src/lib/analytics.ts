@@ -36,6 +36,8 @@ export function useClinicAnalytics() {
         sendEvent("clinic_call_click", { page_path: pagePath, link_url: href });
       } else if (href.includes("wa.me/")) {
         sendEvent("clinic_whatsapp_click", { page_path: pagePath, link_url: href.slice(0, 120) });
+      } else if (href.includes("g.page/r/")) {
+        sendEvent("clinic_google_review_click", { page_path: pagePath, link_url: href });
       } else if (href.includes("google.com/maps")) {
         sendEvent("clinic_maps_click", { page_path: pagePath, link_url: href.slice(0, 120) });
       } else if (href === "/book" || href.startsWith("/book?")) {
