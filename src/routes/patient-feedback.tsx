@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import { createFileRoute } from "@tanstack/react-router";
-import { Star } from "lucide-react";
+import { MapPin, Star } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { useLang } from "@/lib/lang-context";
@@ -39,9 +39,28 @@ const OVERALL_EN = ["Poor", "Fair", "Good", "Very good", "Excellent"];
 
 type Rating = number | "NA";
 
+const GOOGLE_REVIEW_TEXT = {
+  en: {
+    title: "Also share a public review on Google",
+    text: "If you wish, you can leave an honest review on Google Maps to help other families in Arrah find accurate information about Dhreeti Clinic.",
+    btn: "Review on Google Maps",
+  },
+  hi: {
+    title: "Google पर भी अपना अनुभव साझा करें",
+    text: "यदि आप चाहें, तो Google Maps पर एक निष्पक्ष रिव्यू लिख सकते हैं ताकि आरा के अन्य परिवारों को सही जानकारी मिल सके।",
+    btn: "Google Maps पर रिव्यू दें",
+  },
+  ur: {
+    title: "Google پر بھی اپنی رائے شیئر کریں",
+    text: "اگر آپ چاہیں تو Google Maps پر ایمانداری سے اپنا تجربہ لکھ سکتے ہیں تاکہ آرا کے دیگر خاندانوں کو درست معلومات مل سکیں۔",
+    btn: "Google Maps پر ریویو دیں",
+  },
+} as const;
+
 function PatientFeedbackPage() {
   const { lang } = useLang();
   const p = pageText[lang].pf;
+  const gr = GOOGLE_REVIEW_TEXT[lang];
 
   const [name, setName] = useState("");
   const [mobile, setMobile] = useState("");
@@ -200,6 +219,21 @@ function PatientFeedbackPage() {
             {p.submit}
           </button>
         </form>
+
+        <div className="mx-auto mt-6 flex w-full max-w-2xl flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-card p-6 shadow-card sm:flex-row sm:items-center">
+          <div className="space-y-1">
+            <h2 className="text-lg font-bold text-foreground">{gr.title}</h2>
+            <p className="text-sm text-muted-foreground">{gr.text}</p>
+          </div>
+          <a
+            href={CLINIC.mapsLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border-2 border-primary bg-card px-5 py-2.5 text-sm font-semibold text-primary transition-colors hover:bg-secondary"
+          >
+            <MapPin className="h-4 w-4" /> {gr.btn}
+          </a>
+        </div>
       </section>
     </>
   );

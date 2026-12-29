@@ -8,7 +8,13 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>("en");
 
   useEffect(() => {
-    const saved = typeof window !== "undefined" ? (localStorage.getItem("lang") as Lang | null) : null;
+    if (typeof window === "undefined") return;
+    const fromUrl = new URLSearchParams(window.location.search).get("lang") as Lang | null;
+    if (fromUrl && fromUrl in translations) {
+      setLang(fromUrl);
+      return;
+    }
+    const saved = localStorage.getItem("lang") as Lang | null;
     if (saved && saved in translations) setLang(saved);
   }, []);
 

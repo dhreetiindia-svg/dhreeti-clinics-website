@@ -200,6 +200,122 @@ const ROUTES = [
       "Medical disclaimer and NMC-compliant information notice for Dhreeti Clinic, Maulabag, Arrah: educational purpose only, emergencies (112), service scope and in-house pharmacy policy.",
     body: `<h1>Medical Disclaimer</h1><p>Last updated: 29 December 2026. Content on this website is for general education only and does not replace an in-person consultation, diagnosis, or emergency care. In emergencies, call 112 or go to the nearest hospital immediately. Both consulting doctors — Dr. Ganesh Pandey (NMC 106994) and Dr. Pragya Rajesh (NMC 106992) — hold the MBBS degree.</p>`,
   },
+  {
+    slug: "ultrasound-ara",
+    title: "Ultrasound (USG) in Arrah – Conducted by Dr. Pragya Rajesh | Dhreeti Clinic",
+    description:
+      "Ultrasound (USG) scans at Dhreeti Clinic, Maulabag, Arrah conducted by Dr. Pragya Rajesh (MBBS, NMC 106992) with privacy and care. OPD Mon–Fri 8–2 & 4–6 PM, Sat–Sun 8–12 PM.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Ultrasound (USG) in Arrah – Conducted by Dr. Pragya Rajesh | Dhreeti Clinic",
+          url: `${SITE}/ultrasound-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-29",
+          reviewedBy: [{ "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" }],
+          about: { "@type": "DiagnosticProcedure", name: "Ultrasonography (USG)" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Who conducts ultrasound scans at Dhreeti Clinic, Arrah?", acceptedAnswer: { "@type": "Answer", text: "All ultrasound examinations at Dhreeti Clinic are conducted strictly by Dr. Pragya Rajesh, MBBS (NMC Reg. No. 106992), ensuring patient privacy, confidentiality, and comfort." } },
+            { "@type": "Question", name: "What are the clinic timings for ultrasound enquiries and appointments?", acceptedAnswer: { "@type": "Answer", text: "OPD hours: Mon–Fri 8 AM–2 PM & 4–6 PM; Sat–Sun 8 AM–12 noon. Call +91 99015 15300 to confirm slot availability." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Ultrasound (USG) in Maulabag, Arrah</h1><p>Ultrasound examinations at Dhreeti Clinic are conducted strictly by Dr. Pragya Rajesh, MBBS (NMC Reg. No. 106992), ensuring privacy, confidentiality, and comfort.</p>`,
+  },
+  {
+    slug: "gynecologist-normal-delivery-ara",
+    title: "Obstetrics, Gynecology & Normal Delivery in Arrah | Dhreeti Clinic",
+    description:
+      "Women's health, antenatal & postnatal care, and normal delivery at Dhreeti Clinic, Maulabag, Arrah with Dr. Pragya Rajesh (MBBS, NMC 106992). Referral coordination when needed.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Obstetrics, Gynecology & Normal Delivery in Arrah | Dhreeti Clinic",
+          url: `${SITE}/gynecologist-normal-delivery-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-29",
+          reviewedBy: [{ "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" }],
+          about: { "@type": "MedicalProcedure", name: "Obstetrics, Gynecology & Normal Delivery" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Does Dhreeti Clinic conduct normal deliveries?", acceptedAnswer: { "@type": "Answer", text: "Yes. Dhreeti Clinic conducts normal deliveries on-site under appropriate clinical evaluation. When a pregnancy is high-risk or requires surgical or tertiary-level care, we coordinate timely referral to a higher centre." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Obstetrics, Gynecology &amp; Normal Delivery in Arrah</h1><p>Women's health consultations, antenatal (ANC) and postnatal (PNC) care, ultrasound, and normal delivery conducted at Dhreeti Clinic by Dr. Pragya Rajesh, MBBS (NMC Reg. No. 106992), with higher-centre referral coordination when required.</p>`,
+  },
+  {
+    slug: "general-physician-ecg-ara",
+    title: "General Physician, ECG & Day Care in Arrah | Dhreeti Clinic",
+    description:
+      "Family medicine, BP, diabetes, ECG, TB programme, ABHA OPD & day-care observation at Dhreeti Clinic, Maulabag, Arrah with Dr. Ganesh Pandey (MBBS, NMC 106994).",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "General Physician, ECG & Day Care in Arrah | Dhreeti Clinic",
+          url: `${SITE}/general-physician-ecg-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-29",
+          reviewedBy: [{ "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" }],
+          about: { "@type": "MedicalProcedure", name: "General Medicine Consultation, ECG & Day Care" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "How does the day-care facility at Dhreeti Clinic work?", acceptedAnswer: { "@type": "Answer", text: "Patients requiring short-term daytime monitoring are observed during the day. If their condition is satisfactory, they are discharged; if higher-level care is required, they are referred to a higher centre." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>General Physician, ECG &amp; Day Care in Arrah</h1><p>Primary family medicine, BP and diabetes monitoring, ECG, government TB programme, ABHA-linked OPD, and day-care observation with Dr. Ganesh Pandey, MBBS (NMC Reg. No. 106994).</p>`,
+  },
+  {
+    slug: "pathology-lab-tests-ara",
+    title: "Pathology & Blood / Urine Lab Tests in Arrah | Dhreeti Clinic",
+    description:
+      "Blood, urine and routine pathology tests at Dhreeti Clinic, Maulabag, Arrah with doctor report review and area-based home sample collection for eligible patients.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Pathology & Blood / Urine Lab Tests in Arrah | Dhreeti Clinic",
+          url: `${SITE}/pathology-lab-tests-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-29",
+          reviewedBy: [
+            { "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" },
+            { "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" },
+          ],
+          about: { "@type": "DiagnosticProcedure", name: "Pathology & Diagnostic Lab Tests" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Is home sample collection available in Arrah?", acceptedAnswer: { "@type": "Answer", text: "Yes, for elderly or immobile patients who cannot travel to the clinic, home sample collection can be arranged depending on your area. Call +91 99015 15300 to confirm availability." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Pathology &amp; Lab Tests in Maulabag, Arrah</h1><p>Routine blood, urine, diabetes, lipid, liver, kidney, and antenatal lab investigations with doctor report review during OPD hours and area-based home sample collection for eligible patients.</p>`,
+  },
 ];
 
 function escAttr(s) {
