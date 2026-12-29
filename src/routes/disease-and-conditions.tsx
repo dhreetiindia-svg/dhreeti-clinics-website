@@ -7,6 +7,7 @@ import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { CATEGORIES, CONDITIONS_FAQ } from "@/lib/conditions-data";
+import { conditionsUiText, getCategories, getConditionsFaq } from "@/lib/conditions-i18n";
 import { CLINIC, pageText } from "@/lib/page-i18n";
 import { useLang } from "@/lib/lang-context";
 
@@ -82,6 +83,9 @@ function List({ items }: { items: string[] }) {
 function ConditionsPage() {
   const { lang } = useLang();
   const p = pageText[lang];
+  const ui = conditionsUiText[lang];
+  const allCategories = useMemo(() => getCategories(lang), [lang]);
+  const faqs = useMemo(() => getConditionsFaq(lang), [lang]);
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
 
@@ -89,15 +93,15 @@ function ConditionsPage() {
 
   const categories = useMemo(
     () =>
-      CATEGORIES.map((c) => ({
+      allCategories.map((c) => ({
         ...c,
         conditions: q
           ? c.conditions.filter((x) =>
-              [x.name, x.hindi, x.keywords, x.summary, ...x.symptoms].join(" ").toLowerCase().includes(q),
+              [x.name, x.subLabel ?? "", x.keywords, x.summary, ...x.symptoms].join(" ").toLowerCase().includes(q),
             )
           : c.conditions,
       })).filter((c) => c.conditions.length > 0),
-    [q],
+    [allCategories, q],
   );
 
   // Open the condition named in the link (for example #diabetes) and scroll to it.
@@ -118,10 +122,7 @@ function ConditionsPage() {
 
   return (
     <>
-      <PageHero
-        title="Disease and Conditions"
-        subtitle="Clear, caring information on everyday illnesses, pregnancy and newborn care, and long-term conditions such as diabetes, high blood pressure, TB and kidney disease: what to look for, how to care at home, and when to see a doctor at Dhreeti Clinic."
-      />
+      <PageHero title={ui.hero.title} subtitle={ui.hero.subtitle} />
 
       {/* Search, category links and main call to action */}
       <section className="pt-10 pb-4">
@@ -133,14 +134,14 @@ function ConditionsPage() {
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search a condition or symptom, for example fever, BP, सर्दी"
-                aria-label="Search conditions"
+                placeholder={ui.searchPh}
+                aria-label={ui.searchAria}
                 className="h-12 w-full rounded-xl border border-input bg-background ps-12 pe-4 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
               />
             </div>
 
-            <nav aria-label="Condition categories" className="mt-4 flex flex-wrap gap-2">
-              {CATEGORIES.map((c) => {
+            <nav aria-label={ui.categoriesAria} className="mt-4 flex flex-wrap gap-2">
+              {allCategories.map((c) => {
                 const Icon = CATEGORY_ICONS[c.id] ?? Info;
                 return (
                   <a
@@ -162,13 +163,13 @@ function ConditionsPage() {
                 rel="noopener noreferrer"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gradient-hero px-6 py-3 font-semibold text-white shadow-soft"
               >
-                <CalendarCheck className="h-5 w-5" /> Book an Appointment
+                <CalendarCheck className="h-5 w-5" /> {ui.bookCta}
               </a>
               <a
                 href={`tel:${CLINIC.phone1Tel}`}
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border-2 border-primary px-6 py-3 font-semibold text-primary hover:bg-secondary"
               >
-                <Phone className="h-5 w-5" /> Consult a Doctor
+                <Phone className="h-5 w-5" /> {ui.consultCta}
               </a>
             </div>
           </div>
@@ -184,20 +185,13 @@ function ConditionsPage() {
                 <Siren className="h-6 w-6" />
               </div>
               <div className="space-y-3">
-                <h2 className="text-xl font-bold text-foreground">When to Seek Immediate Emergency Care</h2>
+                <h2 className="text-xl font-bold text-foreground">{ui.emergency.title}</h2>
                 <p className="text-muted-foreground">
-                  Do not wait for an appointment. Call <strong className="text-foreground">112</strong> or go to the nearest
-                  hospital emergency department straight away if you or someone with you has:
+                  {ui.emergency.introBefore} <strong className="text-foreground">112</strong>{" "}
+                  {ui.emergency.introAfter}
                 </p>
                 <ul className="grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                  {[
-                    "Chest pain or pressure",
-                    "Severe difficulty in breathing",
-                    "Heavy bleeding in pregnancy or after delivery",
-                    "High-grade fever that does not come down, or fever with a stiff neck or rash",
-                    "Confusion, fainting or unresponsiveness",
-                    "Fits, or sudden weakness of one side of the body or difficulty speaking",
-                  ].map((t) => (
+                  {ui.emergency.items.map((t) => (
                     <li key={t} className="flex gap-3">
                       <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-destructive" aria-hidden="true" />
                       <span>{t}</span>
@@ -209,7 +203,7 @@ function ConditionsPage() {
                   className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-destructive"
                   dir="ltr"
                 >
-                  <Phone className="h-4 w-4" /> Clinic: {CLINIC.phone1}
+                  <Phone className="h-4 w-4" /> {ui.emergency.clinicLabel}: {CLINIC.phone1}
                 </a>
               </div>
             </div>
@@ -218,9 +212,7 @@ function ConditionsPage() {
           <p className="mt-4 flex gap-3 rounded-xl bg-muted p-4 text-sm leading-relaxed text-muted-foreground">
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
             <span>
-              <strong className="text-foreground">Medical disclaimer.</strong> This page is for general education only.
-              It does not replace an in-person consultation, diagnosis or emergency care. Please do not start, stop or
-              change any medicine based on this page. If you are unwell or worried, please see a doctor.
+              <strong className="text-foreground">{ui.disclaimerTitle}</strong> {ui.disclaimerText}
             </span>
           </p>
         </div>
@@ -230,9 +222,7 @@ function ConditionsPage() {
       <section className="py-8 sm:py-12">
         <div className="container mx-auto max-w-4xl space-y-12 px-4">
           {categories.length === 0 && (
-            <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">
-              No condition matches your search. Please call us or message us on WhatsApp and we will help.
-            </p>
+            <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">{ui.empty}</p>
           )}
 
           {categories.map((c) => {
@@ -245,7 +235,10 @@ function ConditionsPage() {
                   </div>
                   <div>
                     <h2 className="text-3xl font-bold text-foreground sm:text-4xl">
-                      {c.title} <span className="text-lg font-semibold text-muted-foreground">({c.hindi})</span>
+                      {c.title}{" "}
+                      {c.subLabel && (
+                        <span className="text-lg font-semibold text-muted-foreground">({c.subLabel})</span>
+                      )}
                     </h2>
                     <p className="mt-1 text-muted-foreground">{c.intro}</p>
                   </div>
@@ -262,7 +255,9 @@ function ConditionsPage() {
                       <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
                         <span>
                           <span className="block text-lg font-bold text-foreground">{x.name}</span>
-                          <span className="block text-sm font-semibold text-primary">({x.hindi})</span>
+                          {x.subLabel && (
+                            <span className="block text-sm font-semibold text-primary">({x.subLabel})</span>
+                          )}
                           <span className="mt-2 block text-sm leading-relaxed text-muted-foreground">{x.summary}</span>
                         </span>
                         <ChevronDown className="mt-1 h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
@@ -270,20 +265,20 @@ function ConditionsPage() {
 
                       <div className="space-y-6 border-t border-border p-5 text-[0.95rem]">
                         <div>
-                          <h3 className="mb-2 font-bold text-foreground">Key symptoms to watch for</h3>
+                          <h3 className="mb-2 font-bold text-foreground">{ui.sections.symptoms}</h3>
                           <List items={x.symptoms} />
                         </div>
                         <div>
-                          <h3 className="mb-2 font-bold text-foreground">Care basics</h3>
+                          <h3 className="mb-2 font-bold text-foreground">{ui.sections.care}</h3>
                           <List items={x.care} />
                         </div>
                         <div>
-                          <h3 className="mb-2 font-bold text-foreground">When to visit the clinic</h3>
+                          <h3 className="mb-2 font-bold text-foreground">{ui.sections.visit}</h3>
                           <List items={x.visit} />
                         </div>
                         <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-4">
                           <h3 className="mb-2 flex items-center gap-2 font-bold text-destructive">
-                            <Siren className="h-5 w-5" /> Red flags: seek emergency care
+                            <Siren className="h-5 w-5" /> {ui.sections.redFlags}
                           </h3>
                           <ul className="space-y-2">
                             {x.redFlags.map((t) => (
@@ -307,9 +302,9 @@ function ConditionsPage() {
       {/* FAQ */}
       <section className="bg-gradient-soft py-12 sm:py-16">
         <div className="container mx-auto max-w-3xl px-4">
-          <h2 className="mb-8 text-3xl font-bold sm:text-4xl">Frequently asked questions</h2>
+          <h2 className="mb-8 text-3xl font-bold sm:text-4xl">{ui.faqTitle}</h2>
           <div className="space-y-3">
-            {CONDITIONS_FAQ.map((f) => (
+            {faqs.map((f) => (
               <details key={f.q} className="group rounded-2xl border border-border bg-card shadow-card open:border-primary">
                 <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold [&::-webkit-details-marker]:hidden">
                   {f.q}
@@ -322,10 +317,8 @@ function ConditionsPage() {
 
           <div className="mt-8 flex flex-col gap-3 rounded-2xl border border-border bg-card p-6 shadow-card sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-lg font-bold">Dhreeti Clinic, Maulabag, Ara</h3>
-              <p className="mt-1 text-sm text-muted-foreground">
-                Near D.E.O. Office, Maulabag, Ara, Bhojpur, Bihar 802301
-              </p>
+              <h3 className="text-lg font-bold">{ui.clinicBoxTitle}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{ui.clinicBoxAddress}</p>
               <p className="mt-1 text-sm font-semibold text-primary" dir="ltr">
                 {CLINIC.phone1} · {CLINIC.phone2}
               </p>
