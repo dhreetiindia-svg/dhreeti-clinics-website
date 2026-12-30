@@ -42,15 +42,36 @@ export function ServiceCard({
   );
 }
 
-/** Doctor card with initials badge, name, qualifications and a short description in 3D depth. */
-export function DoctorCard({ name, specialty, desc }: { name: string; specialty: string; desc: string }) {
+/** Doctor card with real portrait (or initials fallback), name, qualifications and a short description in 3D depth. */
+export function DoctorCard({
+  name,
+  specialty,
+  desc,
+  image,
+}: {
+  name: string;
+  specialty: string;
+  desc: string;
+  image?: string;
+}) {
   const words = name.split(" ");
   return (
-    <div className="card-3d rounded-2xl bg-card border border-border p-6 shadow-card flex gap-4">
-      <div className="icon-3d h-20 w-20 rounded-2xl bg-gradient-hero text-white inline-flex items-center justify-center text-2xl font-bold shrink-0 shadow-soft">
-        {words[1]?.[0]}
-        {words[2]?.[0]}
-      </div>
+    <div className="card-3d rounded-2xl bg-card border border-border p-6 shadow-card flex gap-4 items-start">
+      {image ? (
+        <div className="icon-3d h-24 w-24 sm:h-28 sm:w-28 rounded-2xl overflow-hidden shrink-0 border border-primary/15 shadow-soft bg-secondary/40">
+          <img
+            src={image}
+            alt={`${name} — ${specialty}, Dhreeti Clinic, Arrah`}
+            loading="lazy"
+            className="h-full w-full object-cover object-top"
+          />
+        </div>
+      ) : (
+        <div className="icon-3d h-20 w-20 rounded-2xl bg-gradient-hero text-white inline-flex items-center justify-center text-2xl font-bold shrink-0 shadow-soft">
+          {words[1]?.[0]}
+          {words[2]?.[0]}
+        </div>
+      )}
       <div>
         <h3 className="text-xl font-bold">{name}</h3>
         <div className="text-sm text-primary font-semibold">{specialty}</div>

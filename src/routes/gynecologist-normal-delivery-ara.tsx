@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/site/ServiceDetailPage";
 import { SERVICE_SEO, servicePagesByLang } from "@/lib/service-pages-i18n";
 import baby from "@/assets/baby.jpeg";
+import drPragyaHd from "@/assets/dr-pragya-hd.jpeg";
 
 const SLUG = "gynecologist-normal-delivery-ara" as const;
 const URL = `https://www.dhreeticlinics.com/${SLUG}`;
@@ -51,6 +52,7 @@ export const Route = createFileRoute("/gynecologist-normal-delivery-ara")({
       slug={SLUG}
       image={baby}
       imageAlt="Obstetrics, gynecology and normal delivery care at Dhreeti Clinic, Maulabag, Arrah"
+      doctorImage={drPragyaHd}
     />
   ),
 });

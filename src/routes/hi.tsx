@@ -6,6 +6,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { OpdStatus } from "@/components/site/OpdStatus";
 import { useLang } from "@/lib/lang-context";
 import { CLINIC } from "@/lib/page-i18n";
+import drGanesh from "@/assets/dr-ganesh.jpeg";
+import drPragyaSmile from "@/assets/dr-pragya-smile.jpeg";
 
 const URL = "https://www.dhreeticlinics.com/hi";
 const TITLE = "धृति क्लीनिक, आरा (मौलाबाग) – जनरल मेडिसिन, स्त्री रोग, नॉर्मल डिलीवरी, अल्ट्रासाउंड";
@@ -82,11 +84,19 @@ function HindiLanding() {
               <p className="mt-1 text-sm text-foreground">शनिवार – रविवार: <strong>सुबह 8:00 – दोपहर 12:00 बजे</strong></p>
             </div>
             <div className="card-3d rounded-2xl border border-border bg-card p-6 shadow-card">
-              <div className="mb-2 flex items-center gap-2 font-bold text-primary">
+              <div className="mb-3 flex items-center gap-2 font-bold text-primary">
                 <ShieldCheck className="h-5 w-5" /> हमारे डॉक्टर (NMC पंजीकृत)
               </div>
-              <p className="text-sm text-foreground"><strong>डॉ. गणेश पांडेय, MBBS</strong> — कंसल्टेंट फ़िज़िशियन (NMC 106994)</p>
-              <p className="mt-1 text-sm text-foreground"><strong>डॉ. प्रज्ञा राजेश, MBBS</strong> — प्रसूति एवं स्त्री रोग विशेषज्ञ (NMC 106992)</p>
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <img src={drGanesh} alt="डॉ. गणेश पांडेय, MBBS (NMC 106994)" loading="lazy" className="h-12 w-12 shrink-0 rounded-xl border border-primary/15 object-cover object-top" />
+                  <p className="text-sm text-foreground"><strong>डॉ. गणेश पांडेय, MBBS</strong> — कंसल्टेंट फ़िज़िशियन (NMC 106994)</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <img src={drPragyaSmile} alt="डॉ. प्रज्ञा राजेश, MBBS (NMC 106992)" loading="lazy" className="h-12 w-12 shrink-0 rounded-xl border border-primary/15 object-cover object-top" />
+                  <p className="text-sm text-foreground"><strong>डॉ. प्रज्ञा राजेश, MBBS</strong> — प्रसूति एवं स्त्री रोग विशेषज्ञ (NMC 106992)</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

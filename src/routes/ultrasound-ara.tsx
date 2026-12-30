@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ServiceDetailPage } from "@/components/site/ServiceDetailPage";
 import { SERVICE_SEO, servicePagesByLang } from "@/lib/service-pages-i18n";
 import ultrasound from "@/assets/ultrasound.jpeg";
+import drPragyaHd from "@/assets/dr-pragya-hd.jpeg";
 
 const SLUG = "ultrasound-ara" as const;
 const URL = `https://www.dhreeticlinics.com/${SLUG}`;
@@ -51,6 +52,7 @@ export const Route = createFileRoute("/ultrasound-ara")({
       slug={SLUG}
       image={ultrasound}
       imageAlt="Ultrasound (USG) machine and examination room — Dhreeti Clinic, Maulabag, Arrah"
+      doctorImage={drPragyaHd}
     />
   ),
 });
