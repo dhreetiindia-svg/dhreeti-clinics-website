@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
@@ -58,6 +58,34 @@ function DoctorsPage() {
           <div className="grid gap-6 md:grid-cols-2">
             <DoctorCard image={drGanesh} name={t.services.gm.doctor} specialty={s.gmSpec} desc={t.services.gm.desc} />
             <DoctorCard image={drPragyaSmile} name={t.services.ob.doctor} specialty={s.obSpec} desc={t.services.ob.desc} />
+          </div>
+
+          <div className="card-3d rounded-3xl border border-primary/20 bg-gradient-soft p-6 text-center shadow-card sm:p-8">
+            <h2 className="text-xl font-bold text-foreground sm:text-2xl">
+              {lang === "hi"
+                ? "महिला स्वास्थ्य, प्रसूति, स्त्री रोग एवं निःसंतानता हब"
+                : lang === "ur"
+                  ? "خواتین کی صحت، زچگی، امراضِ نسواں اور بانجھ پن مرکز"
+                  : "Women's Health, OB-GYN, Pregnancy & Infertility Hub"}
+            </h2>
+            <p className="mx-auto mt-2 max-w-2xl text-sm text-muted-foreground">
+              {lang === "hi"
+                ? "गर्भावस्था के चरण (ANC/PNC), PCOS, मासिक धर्म, रसौली/सिस्ट, कैंसर स्क्रीनिंग और निःसंतानता की पूरी जानकारी — पूर्ण गोपनीयता व Dual-Care सहयोग के साथ।"
+                : lang === "ur"
+                  ? "حمل کے مراحل (ANC/PNC)، PCOS، ماہواری، رسولی/سسٹ، اسکریننگ اور بانجھ پن کی مکمل معلومات — مکمل رازداری اور مشترکہ نگہداشت کے ساتھ۔"
+                  : "Explore Pregnancy Care (ANC/PNC), Gynecology (PCOS, periods, fibroids, screening) and Infertility evaluation with confidential care & dual-care physician support."}
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3">
+              <Link to="/womens-health-ara" hash="obstetrics" className="btn-3d inline-flex min-h-11 items-center rounded-xl bg-gradient-hero px-5 py-2.5 text-sm font-semibold text-white shadow-soft">
+                {lang === "hi" ? "गर्भावस्था देखभाल" : lang === "ur" ? "حمل کی دیکھ بھال" : "Pregnancy Care"}
+              </Link>
+              <Link to="/womens-health-ara" hash="gynecology" className="btn-3d inline-flex min-h-11 items-center rounded-xl border border-primary bg-card px-5 py-2.5 text-sm font-semibold text-primary hover:bg-secondary">
+                {lang === "hi" ? "स्त्री रोग" : lang === "ur" ? "امراضِ نسواں" : "Gynecology"}
+              </Link>
+              <Link to="/womens-health-ara" hash="infertility" className="btn-3d inline-flex min-h-11 items-center rounded-xl border border-primary bg-card px-5 py-2.5 text-sm font-semibold text-primary hover:bg-secondary">
+                {lang === "hi" ? "निःसंतानता" : lang === "ur" ? "بانجھ پن" : "Infertility"}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
