@@ -1,20 +1,23 @@
 import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  Baby, Bug, CalendarCheck, ChevronDown, Droplets, HeartPulse, Info, MessageCircle, Phone, Search, Siren, Thermometer,
+  Activity, ArrowRight, Baby, Bone, Brain, Bug, CalendarCheck, ChevronDown, Droplets,
+  FlaskConical, HeartPulse, Info, MessageCircle, Phone, Search, ShieldPlus, Siren,
+  Sparkles, Stethoscope, Thermometer, Wind,
 } from "lucide-react";
 import { SiteLayout } from "@/components/site/SiteLayout";
 import { PageHero } from "@/components/site/PageHero";
 import { CtaBand } from "@/components/site/CtaBand";
 import { CATEGORIES, CONDITIONS_FAQ } from "@/lib/conditions-data";
 import { conditionsUiText, getCategories, getConditionsFaq } from "@/lib/conditions-i18n";
+import { CONDITION_HUB_UI, FEATURED_SPOKES, SPECIALTY_CLUSTERS } from "@/lib/condition-clusters-i18n";
 import { CLINIC, pageText } from "@/lib/page-i18n";
 import { useLang } from "@/lib/lang-context";
 
 const URL = "https://www.dhreeticlinics.com/disease-and-conditions";
 const TITLE = "Disease and Conditions | Dhreeti Clinic";
 const DESCRIPTION =
-  "Medical education guide from Dhreeti Clinic, Arrah: cold, cough, fever, ANC, PNC, normal delivery, TB, diabetes, hypertension and CKD. Symptoms, care and warning signs.";
+  "Medical education hub from Dhreeti Clinic, Arrah covering 12 specialties: diabetes, hypertension, thyroid, fatty liver, gallstones, dengue, typhoid, TB, CKD, heart, lung, women's & senior care.";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -25,7 +28,7 @@ const jsonLd = {
       url: URL,
       description: DESCRIPTION,
       inLanguage: "en-IN",
-      dateModified: "2026-12-29",
+      dateModified: "2026-12-30",
       reviewedBy: [
         { "@type": "Physician", "@id": "https://www.dhreeticlinics.com/#dr-ganesh-pandey", name: "Dr. Ganesh Pandey" },
         { "@type": "Physician", "@id": "https://www.dhreeticlinics.com/#dr-pragya-rajesh", name: "Dr. Pragya Rajesh" },
@@ -72,6 +75,21 @@ const CATEGORY_ICONS: Record<string, React.ComponentType<{ className?: string }>
   kidney: Droplets,
 };
 
+const CLUSTER_ICONS: Record<string, React.ComponentType<{ className?: string }>> = {
+  "cluster-cardiometabolic": Activity,
+  "cluster-cardiovascular": HeartPulse,
+  "cluster-respiratory": Wind,
+  "cluster-gastro": Stethoscope,
+  "cluster-infectious": Bug,
+  "cluster-nephrology": Droplets,
+  "cluster-hematology": FlaskConical,
+  "cluster-rheum": Bone,
+  "cluster-neuro": Brain,
+  "cluster-derm": Sparkles,
+  "cluster-womens": Baby,
+  "cluster-geriatrics": ShieldPlus,
+};
+
 function List({ items }: { items: string[] }) {
   return (
     <ul className="space-y-2">
@@ -89,6 +107,9 @@ function ConditionsPage() {
   const { lang } = useLang();
   const p = pageText[lang];
   const ui = conditionsUiText[lang];
+  const hubUi = CONDITION_HUB_UI[lang];
+  const featuredSpokes = FEATURED_SPOKES[lang];
+  const allClusters = SPECIALTY_CLUSTERS[lang];
   const allCategories = useMemo(() => getCategories(lang), [lang]);
   const faqs = useMemo(() => getConditionsFaq(lang), [lang]);
   const [query, setQuery] = useState("");
@@ -107,6 +128,21 @@ function ConditionsPage() {
           : c.conditions,
       })).filter((c) => c.conditions.length > 0),
     [allCategories, q],
+  );
+
+  const clusters = useMemo(
+    () =>
+      allClusters
+        .map((cl) => ({
+          ...cl,
+          items: q
+            ? cl.items.filter((it) =>
+                [cl.title, cl.subtitle, cl.keywords, it.name, it.details].join(" ").toLowerCase().includes(q),
+              )
+            : cl.items,
+        }))
+        .filter((cl) => cl.items.length > 0),
+    [allClusters, q],
   );
 
   // Open the condition named in the link (for example #diabetes) and scroll to it.
@@ -231,10 +267,41 @@ function ConditionsPage() {
         </div>
       </section>
 
+      {/* Featured Dedicated Condition Guides (6 High-Demand Spokes) */}
+      <section className="py-6">
+        <div className="container mx-auto max-w-5xl px-4">
+          <div className="mb-5">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{hubUi.featuredHeading}</h2>
+            <p className="mt-1 text-sm text-muted-foreground">{hubUi.featuredSubtitle}</p>
+          </div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredSpokes.map((card) => (
+              <Link
+                key={card.slug}
+                to={`/${card.slug}`}
+                className="card-3d group flex flex-col justify-between rounded-2xl border border-border bg-card p-5 shadow-card hover:border-primary"
+              >
+                <div>
+                  <span className="inline-flex rounded-full bg-secondary px-2.5 py-0.5 text-[11px] font-semibold text-primary">
+                    {card.badge}
+                  </span>
+                  <h3 className="mt-2.5 text-lg font-bold text-foreground group-hover:text-primary">{card.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{card.desc}</p>
+                </div>
+                <div className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
+                  {hubUi.readGuide}
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:rotate-180" />
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Conditions directory */}
       <section className="py-8 sm:py-12">
         <div className="container mx-auto max-w-4xl space-y-12 px-4">
-          {categories.length === 0 && (
+          {categories.length === 0 && clusters.length === 0 && (
             <p className="rounded-2xl border border-border bg-card p-5 text-muted-foreground">{ui.empty}</p>
           )}
 
@@ -309,6 +376,70 @@ function ConditionsPage() {
               </div>
             );
           })}
+        </div>
+      </section>
+
+      {/* Complete 12-Specialty OPD Directory */}
+      <section id="all-specialties" className="py-10 sm:py-14">
+        <div className="container mx-auto max-w-5xl px-4">
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold text-foreground sm:text-3xl">{hubUi.clustersHeading}</h2>
+            <p className="mt-1.5 text-sm text-muted-foreground sm:text-base">{hubUi.clustersSubtitle}</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {allClusters.map((cl) => (
+                <a
+                  key={cl.id}
+                  href={`#${cl.id}`}
+                  className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                >
+                  <span className="text-primary">{cl.number}</span>
+                  <span>{cl.title}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid gap-6 md:grid-cols-2">
+            {clusters.map((cl) => {
+              const Icon = CLUSTER_ICONS[cl.id] ?? Stethoscope;
+              return (
+                <article
+                  key={cl.id}
+                  id={cl.id}
+                  className="scroll-mt-24 rounded-2xl border border-border bg-card p-5 shadow-card sm:p-6"
+                >
+                  <div className="flex items-start gap-3">
+                    <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-primary">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold tracking-wide text-primary">{cl.number} · {cl.subtitle}</div>
+                      <h3 className="text-lg font-bold text-foreground">{cl.title}</h3>
+                      <p className="mt-0.5 text-xs text-muted-foreground">{cl.alignmentNote}</p>
+                    </div>
+                  </div>
+                  <ul className="mt-4 space-y-2.5 border-t border-border pt-4">
+                    {cl.items.map((it) => (
+                      <li key={it.name} className="text-sm leading-relaxed">
+                        <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                          <span className="font-semibold text-foreground">{it.name}</span>
+                          {it.href && (
+                            <Link
+                              to={it.href}
+                              className="text-xs font-semibold text-primary hover:underline"
+                            >
+                              {it.linkLabel ?? hubUi.viewGuide} →
+                            </Link>
+                          )}
+                        </div>
+                        <p className="text-xs text-muted-foreground">{it.details}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
