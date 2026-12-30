@@ -13,6 +13,8 @@ import baby from "@/assets/baby.jpeg";
 import doctorsPhoto from "@/assets/doctors.jpeg";
 import vaccine from "@/assets/vaccine.jpeg";
 import ultrasound from "@/assets/ultrasound.jpeg";
+import drGanesh from "@/assets/dr-ganesh.jpeg";
+import drPragyaSmile from "@/assets/dr-pragya-smile.jpeg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -131,8 +133,8 @@ function Page() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl sm:text-4xl font-bold text-center text-foreground mb-12">{st.doctorsTitle}</h2>
           <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-            <DoctorCard name={t.services.gm.doctor} specialty={st.gmSpec} desc={t.services.gm.desc} />
-            <DoctorCard name={t.services.ob.doctor} specialty={st.obSpec} desc={t.services.ob.desc} />
+            <DoctorCard image={drGanesh} name={t.services.gm.doctor} specialty={st.gmSpec} desc={t.services.gm.desc} />
+            <DoctorCard image={drPragyaSmile} name={t.services.ob.doctor} specialty={st.obSpec} desc={t.services.ob.desc} />
           </div>
           <div className="mt-8 text-center">
             <Link to="/doctors" className="inline-flex min-h-12 items-center rounded-xl border-2 border-primary bg-card px-6 py-3 font-semibold text-primary transition-colors hover:bg-secondary">

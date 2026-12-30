@@ -12,15 +12,35 @@ import {
   type ServiceSlug,
 } from "@/lib/service-pages-i18n";
 
-export function ServiceDetailPage({ slug, image, imageAlt }: { slug: ServiceSlug; image: string; imageAlt: string }) {
+export function ServiceDetailPage({
+  slug,
+  image,
+  imageAlt,
+  doctorImage,
+}: {
+  slug: ServiceSlug;
+  image: string;
+  imageAlt: string;
+  doctorImage?: string;
+}) {
   return (
     <SiteLayout>
-      <ServiceDetailContent slug={slug} image={image} imageAlt={imageAlt} />
+      <ServiceDetailContent slug={slug} image={image} imageAlt={imageAlt} doctorImage={doctorImage} />
     </SiteLayout>
   );
 }
 
-function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; image: string; imageAlt: string }) {
+function ServiceDetailContent({
+  slug,
+  image,
+  imageAlt,
+  doctorImage,
+}: {
+  slug: ServiceSlug;
+  image: string;
+  imageAlt: string;
+  doctorImage?: string;
+}) {
   const { lang } = useLang();
   const data = servicePagesByLang[lang][slug];
   const ui = servicePageUi[lang];
@@ -89,9 +109,20 @@ function ServiceDetailContent({ slug, image, imageAlt }: { slug: ServiceSlug; im
         <section className="bg-gradient-soft py-8">
           <div className="container mx-auto max-w-5xl px-4">
             <div className="flex flex-col items-start gap-4 rounded-2xl border border-border bg-card p-6 shadow-card sm:flex-row sm:items-center">
-              <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-hero text-white">
-                <Stethoscope className="h-7 w-7" />
-              </div>
+              {doctorImage ? (
+                <div className="h-20 w-20 sm:h-24 sm:w-24 shrink-0 overflow-hidden rounded-2xl border border-primary/15 shadow-soft bg-secondary/40">
+                  <img
+                    src={doctorImage}
+                    alt={`${data.doctorName} — ${data.doctorRole}, Dhreeti Clinic, Arrah`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              ) : (
+                <div className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-hero text-white">
+                  <Stethoscope className="h-7 w-7" />
+                </div>
+              )}
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                   {ui.doctorHeading}

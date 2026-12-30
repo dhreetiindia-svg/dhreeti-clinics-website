@@ -6,6 +6,8 @@ import { PageHero } from "@/components/site/PageHero";
 import { OpdStatus } from "@/components/site/OpdStatus";
 import { useLang } from "@/lib/lang-context";
 import { CLINIC } from "@/lib/page-i18n";
+import drGanesh from "@/assets/dr-ganesh.jpeg";
+import drPragyaSmile from "@/assets/dr-pragya-smile.jpeg";
 
 const URL = "https://www.dhreeticlinics.com/ur";
 const TITLE = "دھریتی کلینک، آرا (مولا باغ) – جنرل میڈیسن، امراضِ نسواں، نارمل ڈلیوری، الٹراساؤنڈ";
@@ -82,11 +84,19 @@ function UrduLanding() {
               <p className="mt-1 text-sm text-foreground">ہفتہ – اتوار: <strong>صبح 8:00 – دوپہر 12:00 بجے</strong></p>
             </div>
             <div className="card-3d rounded-2xl border border-border bg-card p-6 shadow-card">
-              <div className="mb-2 flex items-center gap-2 font-bold text-primary">
+              <div className="mb-3 flex items-center gap-2 font-bold text-primary">
                 <ShieldCheck className="h-5 w-5" /> ہمارے ڈاکٹرز (NMC رجسٹرڈ)
               </div>
-              <p className="text-sm text-foreground"><strong>ڈاکٹر گنیش پانڈے، MBBS</strong> — کنسلٹنٹ فزیشن (NMC 106994)</p>
-              <p className="mt-1 text-sm text-foreground"><strong>ڈاکٹر پرگیہ راجیش، MBBS</strong> — ماہرِ زچگی و امراضِ نسواں (NMC 106992)</p>
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-3">
+                  <img src={drGanesh} alt="ڈاکٹر گنیش پانڈے، MBBS (NMC 106994)" loading="lazy" className="h-12 w-12 shrink-0 rounded-xl border border-primary/15 object-cover object-top" />
+                  <p className="text-sm text-foreground"><strong>ڈاکٹر گنیش پانڈے، MBBS</strong> — کنسلٹنٹ فزیشن (NMC 106994)</p>
+                </div>
+                <div className="flex items-center gap-3">
+                  <img src={drPragyaSmile} alt="ڈاکٹر پرگیہ راجیش، MBBS (NMC 106992)" loading="lazy" className="h-12 w-12 shrink-0 rounded-xl border border-primary/15 object-cover object-top" />
+                  <p className="text-sm text-foreground"><strong>ڈاکٹر پرگیہ راجیش، MBBS</strong> — ماہرِ زچگی و امراضِ نسواں (NMC 106992)</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

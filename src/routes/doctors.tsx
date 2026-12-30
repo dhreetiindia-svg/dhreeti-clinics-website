@@ -6,6 +6,8 @@ import { DoctorCard } from "@/components/site/cards";
 import { useLang } from "@/lib/lang-context";
 import { pageText } from "@/lib/page-i18n";
 import doctorsPhoto from "@/assets/doctors.jpeg";
+import drGanesh from "@/assets/dr-ganesh.jpeg";
+import drPragyaSmile from "@/assets/dr-pragya-smile.jpeg";
 
 const URL = "https://www.dhreeticlinics.com/doctors";
 
@@ -54,8 +56,8 @@ function DoctorsPage() {
           </figure>
 
           <div className="grid gap-6 md:grid-cols-2">
-            <DoctorCard name={t.services.gm.doctor} specialty={s.gmSpec} desc={t.services.gm.desc} />
-            <DoctorCard name={t.services.ob.doctor} specialty={s.obSpec} desc={t.services.ob.desc} />
+            <DoctorCard image={drGanesh} name={t.services.gm.doctor} specialty={s.gmSpec} desc={t.services.gm.desc} />
+            <DoctorCard image={drPragyaSmile} name={t.services.ob.doctor} specialty={s.obSpec} desc={t.services.ob.desc} />
           </div>
         </div>
       </section>
