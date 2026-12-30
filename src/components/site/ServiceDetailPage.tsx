@@ -16,16 +16,24 @@ export function ServiceDetailPage({
   slug,
   image,
   imageAlt,
+  imagePosition = "object-center",
   doctorImage,
 }: {
   slug: ServiceSlug;
   image: string;
   imageAlt: string;
+  imagePosition?: string;
   doctorImage?: string;
 }) {
   return (
     <SiteLayout>
-      <ServiceDetailContent slug={slug} image={image} imageAlt={imageAlt} doctorImage={doctorImage} />
+      <ServiceDetailContent
+        slug={slug}
+        image={image}
+        imageAlt={imageAlt}
+        imagePosition={imagePosition}
+        doctorImage={doctorImage}
+      />
     </SiteLayout>
   );
 }
@@ -34,11 +42,13 @@ function ServiceDetailContent({
   slug,
   image,
   imageAlt,
+  imagePosition,
   doctorImage,
 }: {
   slug: ServiceSlug;
   image: string;
   imageAlt: string;
+  imagePosition: string;
   doctorImage?: string;
 }) {
   const { lang } = useLang();
@@ -91,7 +101,7 @@ function ServiceDetailContent({
               <img
                 src={image}
                 alt={imageAlt}
-                className="aspect-[4/3] w-full rounded-3xl border border-white/60 object-cover object-top shadow-3d"
+                className={`aspect-[4/3] w-full rounded-3xl border border-white/60 object-cover ${imagePosition} shadow-3d`}
               />
             </div>
             <div className="flex items-start gap-3 rounded-2xl border border-border bg-card p-4 shadow-card">

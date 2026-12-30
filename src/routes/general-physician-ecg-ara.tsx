@@ -52,6 +52,7 @@ export const Route = createFileRoute("/general-physician-ecg-ara")({
       slug={SLUG}
       image={doctorsPhoto}
       imageAlt="Dr. Ganesh Pandey (MBBS, NMC 106994) and Dr. Pragya Rajesh (MBBS, NMC 106992) at Dhreeti Clinic, Maulabag, Arrah"
+      imagePosition="object-top"
       doctorImage={drGaneshSide}
     />
   ),
