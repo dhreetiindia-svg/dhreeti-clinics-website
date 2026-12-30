@@ -52,6 +52,7 @@ export const Route = createFileRoute("/gynecologist-normal-delivery-ara")({
       slug={SLUG}
       image={baby}
       imageAlt="Obstetrics, gynecology and normal delivery care at Dhreeti Clinic, Maulabag, Arrah"
+      imagePosition="object-[50%_58%]"
       doctorImage={drPragyaHd}
     />
   ),
