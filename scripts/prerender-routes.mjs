@@ -348,6 +348,181 @@ const ROUTES = [
     body: `<h1>Seasonal &amp; Preventive Health Guides</h1><p>Medically reviewed by Dr. Ganesh Pandey, MBBS (NMC 106994) and Dr. Pragya Rajesh, MBBS (NMC 106992). Last updated: December 2026.</p><ul><li>Seasonal Fever, Dengue &amp; Malaria Prevention (Arrah / Bhojpur)</li><li>Pregnancy Check-Up &amp; Test Timeline (ANC Trimesters)</li><li>Diabetes &amp; Blood Pressure: Routine Monitoring &amp; Fasting Precautions</li><li>Government TB Programme &amp; DBT Support at Dhreeti Clinic</li></ul>`,
   },
   {
+    slug: "diabetes-care-ara",
+    title: "Diabetes (Sugar) Care & HbA1c Testing in Arrah | Dhreeti Clinic",
+    description:
+      "Type 1, Type 2 diabetes, prediabetes, HbA1c testing, neuropathy and kidney screening at Dhreeti Clinic, Maulabag, Arrah with Dr. Ganesh Pandey (MBBS, NMC 106994).",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Diabetes (Sugar) Care & HbA1c Testing in Arrah | Dhreeti Clinic",
+          url: `${SITE}/diabetes-care-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-30",
+          reviewedBy: [{ "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" }],
+          about: { "@type": "MedicalCondition", name: "Diabetes Mellitus" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Can I stop my diabetes tablets once my sugar is normal?", acceptedAnswer: { "@type": "Answer", text: "No. Normal readings usually mean your medicines and diet are working. Always consult your doctor before changing or stopping treatment." } },
+            { "@type": "Question", name: "How often should HbA1c and kidney tests be done?", acceptedAnswer: { "@type": "Answer", text: "HbA1c is usually checked every 3 to 6 months, while urine protein and creatinine/eGFR are commonly reviewed at least once a year." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Diabetes (Sugar) Care in Maulabag, Arrah</h1><p>Structured OPD evaluation, fasting/post-meal glucose, HbA1c testing, neuropathy and kidney screening with Dr. Ganesh Pandey, MBBS (NMC Reg. No. 106994). For emergencies call 112.</p>`,
+  },
+  {
+    slug: "hypertension-bp-ara",
+    title: "Hypertension (High Blood Pressure) & ECG Care in Arrah | Dhreeti Clinic",
+    description:
+      "Blood pressure monitoring, ECG screening, resistant hypertension evaluation and stroke/heart risk care at Dhreeti Clinic, Maulabag, Arrah (MBBS physician, NMC 106994).",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Hypertension (High Blood Pressure) & ECG Care in Arrah | Dhreeti Clinic",
+          url: `${SITE}/hypertension-bp-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-30",
+          reviewedBy: [{ "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" }],
+          about: { "@type": "MedicalCondition", name: "Hypertension" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "My blood pressure reading is normal today. Can I stop my tablet?", acceptedAnswer: { "@type": "Answer", text: "No. Stopping BP medicine suddenly can cause a rebound spike and increase stroke or heart risk. Any change must be guided by your doctor." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Hypertension (High Blood Pressure) Care in Arrah</h1><p>Standardised BP checks, in-clinic 12-lead ECG, lipid/kidney lab screening, and heart/stroke prevention guidance with Dr. Ganesh Pandey, MBBS (NMC Reg. No. 106994). For emergencies call 112.</p>`,
+  },
+  {
+    slug: "fatty-liver-gallstones-ara",
+    title: "Fatty Liver (MASLD/NAFLD) & Gallstones USG in Arrah | Dhreeti Clinic",
+    description:
+      "Liver function tests (LFT), abdominal ultrasound (USG) by Dr. Pragya Rajesh (MBBS, NMC 106992), and physician care for fatty liver and gallstones at Dhreeti Clinic, Arrah.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Fatty Liver (MASLD/NAFLD) & Gallstones USG in Arrah | Dhreeti Clinic",
+          url: `${SITE}/fatty-liver-gallstones-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-30",
+          reviewedBy: [
+            { "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" },
+            { "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" },
+          ],
+          about: { "@type": "MedicalCondition", name: "Fatty Liver Disease and Gallstones" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Is FibroScan available on-site at Dhreeti Clinic?", acceptedAnswer: { "@type": "Answer", text: "No. Dhreeti Clinic offers abdominal USG and LFT blood tests on-site; when FibroScan or advanced liver imaging is needed, our doctors coordinate referral to an appropriate higher centre." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Fatty Liver (MASLD/NAFLD) &amp; Gallstones Care in Arrah</h1><p>Abdominal ultrasound (conducted by Dr. Pragya Rajesh, MBBS, NMC 106992), LFT blood tests, and lifestyle/referral guidance with Dr. Ganesh Pandey (MBBS, NMC 106994).</p>`,
+  },
+  {
+    slug: "thyroid-disorders-ara",
+    title: "Thyroid Disorders (Hypo/Hyperthyroidism, Goiter) in Arrah | Dhreeti Clinic",
+    description:
+      "TSH/T3/T4 blood tests, neck ultrasound (USG), hypothyroidism, hyperthyroidism and Hashimoto's follow-up at Dhreeti Clinic, Maulabag, Arrah.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Thyroid Disorders (Hypo/Hyperthyroidism, Goiter) in Arrah | Dhreeti Clinic",
+          url: `${SITE}/thyroid-disorders-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-30",
+          reviewedBy: [
+            { "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" },
+            { "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" },
+          ],
+          about: { "@type": "MedicalCondition", name: "Thyroid Disorders" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Can I take calcium or iron tablets along with my thyroid pill?", acceptedAnswer: { "@type": "Answer", text: "No — they can reduce thyroid medicine absorption. Usually they are separated by at least 4 hours; follow your doctor's exact timing advice." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Thyroid Disorders Care in Maulabag, Arrah</h1><p>TSH/T3/T4 testing, neck ultrasound (USG) by Dr. Pragya Rajesh (MBBS, NMC 106992), and hypothyroidism/hyperthyroidism/pregnancy follow-up at Dhreeti Clinic.</p>`,
+  },
+  {
+    slug: "dengue-typhoid-fever-ara",
+    title: "Dengue, Malaria & Typhoid Fever Testing in Arrah | Dhreeti Clinic",
+    description:
+      "Fever evaluation, CBC/platelet monitoring, dengue, malaria and typhoid blood tests, plus day-care hydration observation at Dhreeti Clinic, Maulabag, Arrah.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Dengue, Malaria & Typhoid Fever Testing in Arrah | Dhreeti Clinic",
+          url: `${SITE}/dengue-typhoid-fever-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-30",
+          reviewedBy: [{ "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" }],
+          about: { "@type": "MedicalCondition", name: "Dengue, Malaria and Typhoid Fever" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Which painkiller should be avoided in dengue?", acceptedAnswer: { "@type": "Answer", text: "Avoid ibuprofen, diclofenac, mefenamic acid and aspirin, as they can irritate the stomach and increase bleeding risk. Use only medicines advised by your doctor." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Dengue, Malaria &amp; Typhoid Fever Care in Arrah</h1><p>CBC/platelet monitoring, NS1/malaria/typhoid lab testing, hydration guidance, and daytime day-care observation at Dhreeti Clinic, with urgent referral when inpatient/ICU care is needed.</p>`,
+  },
+  {
+    slug: "ckd-kidney-care-ara",
+    title: "Chronic Kidney Disease (CKD) & Creatinine Testing in Arrah | Dhreeti Clinic",
+    description:
+      "Kidney screening (creatinine/eGFR, urine protein), CKD stage follow-up and nephrologist referral coordination at Dhreeti Clinic, Maulabag, Arrah.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Chronic Kidney Disease (CKD) & Creatinine Testing in Arrah | Dhreeti Clinic",
+          url: `${SITE}/ckd-kidney-care-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-30",
+          reviewedBy: [{ "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" }],
+          about: { "@type": "MedicalCondition", name: "Chronic Kidney Disease" },
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Who should get checked for kidney disease every year?", acceptedAnswer: { "@type": "Answer", text: "Anyone with diabetes, high blood pressure, a family history of kidney disease, heart disease, or long-term painkiller use should undergo yearly creatinine/eGFR and urine protein checks." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Chronic Kidney Disease (CKD) &amp; Kidney Care in Arrah</h1><p>Creatinine/eGFR, urine protein/albumin screening, safe-medicine review, KUB ultrasound, and nephrologist referral coordination at Dhreeti Clinic.</p>`,
+  },
+  {
     slug: "hi",
     htmlLang: "hi",
     htmlDir: "ltr",
