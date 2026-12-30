@@ -523,6 +523,42 @@ const ROUTES = [
     body: `<h1>Chronic Kidney Disease (CKD) &amp; Kidney Care in Arrah</h1><p>Creatinine/eGFR, urine protein/albumin screening, safe-medicine review, KUB ultrasound, and nephrologist referral coordination at Dhreeti Clinic.</p>`,
   },
   {
+    slug: "womens-health-ara",
+    title: "Women's Health, OB-GYN, Pregnancy & Infertility Hub in Arrah | Dhreeti Clinic",
+    description:
+      "Obstetrics, Gynecology, Normal Delivery, Ultrasound (ANC/Pelvic/Follicular Study) and Infertility evaluation in Maulabag, Arrah with Dr. Pragya Rajesh (MBBS, NMC 106992) & collaborative physician care.",
+    jsonLd: {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          name: "Women's Health, OB-GYN, Pregnancy & Infertility Hub in Arrah | Dhreeti Clinic",
+          url: `${SITE}/womens-health-ara`,
+          inLanguage: "en-IN",
+          dateModified: "2026-12-30",
+          reviewedBy: [
+            { "@type": "Physician", "@id": `${SITE}/#dr-pragya-rajesh`, name: "Dr. Pragya Rajesh" },
+            { "@type": "Physician", "@id": `${SITE}/#dr-ganesh-pandey`, name: "Dr. Ganesh Pandey" },
+          ],
+          about: [
+            { "@type": "MedicalSpecialty", name: "Obstetrics" },
+            { "@type": "MedicalSpecialty", name: "Gynecology" },
+            { "@type": "MedicalCondition", name: "Infertility Evaluation" },
+          ],
+          publisher: { "@type": "MedicalClinic", "@id": `${SITE}/#clinic`, name: "Dhreeti Clinic" },
+        },
+        {
+          "@type": "FAQPage",
+          mainEntity: [
+            { "@type": "Question", name: "Who conducts gynecology consultations and ultrasounds at Dhreeti Clinic?", acceptedAnswer: { "@type": "Answer", text: "All women's health consultations, normal deliveries, and ultrasound examinations (ANC, pelvic and follicular study) are conducted strictly by Dr. Pragya Rajesh, MBBS (NMC Reg. No. 106992) in a private, confidential room." } },
+            { "@type": "Question", name: "Should I fast before an antenatal (ANC) or pelvic ultrasound?", acceptedAnswer: { "@type": "Answer", text: "No. Routine ANC and pelvic scans do not require fasting. Eat normally unless a fasting blood test is also advised, and keep a moderately full bladder when asked for an early pregnancy or pelvic scan." } },
+          ],
+        },
+      ],
+    },
+    body: `<h1>Women's Health, Obstetrics, Gynecology &amp; Infertility Hub — Arrah</h1><p>Private, confidential consultations and ultrasound scans conducted by Dr. Pragya Rajesh, MBBS (NMC Reg. No. 106992), with collaborative Dual-Care physician support from Dr. Ganesh Pandey, MBBS (NMC Reg. No. 106994). Statutory Notice (PCPNDT Act): Prenatal sex determination is strictly illegal and NOT performed at Dhreeti Clinic.</p>`,
+  },
+  {
     slug: "hi",
     htmlLang: "hi",
     htmlDir: "ltr",

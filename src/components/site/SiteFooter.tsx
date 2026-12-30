@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Facebook, Instagram, Youtube, Mail, MapPin, BookOpen, CircleHelp, Briefcase, HeartPulse } from "lucide-react";
+import { Facebook, Instagram, Youtube, Mail, MapPin, BookOpen, CircleHelp, Briefcase, HeartPulse, Heart } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { CLINIC, pageText } from "@/lib/page-i18n";
 import { legalLabels } from "@/lib/legal-i18n";
@@ -42,6 +42,7 @@ export function SiteFooter() {
           <ul className="space-y-2.5 text-sm">
             {[
               { to: "/patient-visitor-guide", label: p.nav.guide, Icon: BookOpen },
+              { to: "/womens-health-ara", label: lang === "hi" ? "महिला स्वास्थ्य (OB-GYN)" : lang === "ur" ? "خواتین کی صحت (OB-GYN)" : "Women's Health (OB-GYN)", Icon: Heart },
               { to: "/disease-and-conditions", label: p.nav.conditions, Icon: HeartPulse },
               { to: "/faq", label: p.nav.faq, Icon: CircleHelp },
               { to: "/careers", label: p.nav.careers, Icon: Briefcase },
