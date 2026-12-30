@@ -212,6 +212,7 @@ function Page() {
               src={CLINIC.mapsEmbed}
               className="w-full h-full min-h-[320px] border-0"
               loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>

@@ -14,15 +14,23 @@ export function LangProvider({ children }: { children: ReactNode }) {
       setLang(fromUrl);
       return;
     }
-    const saved = localStorage.getItem("lang") as Lang | null;
-    if (saved && saved in translations) setLang(saved);
+    try {
+      const saved = localStorage.getItem("lang") as Lang | null;
+      if (saved && saved in translations) setLang(saved);
+    } catch {
+      // Ignore storage access errors in strict privacy browsers.
+    }
   }, []);
 
   useEffect(() => {
     if (typeof document === "undefined") return;
     document.documentElement.dir = translations[lang].dir;
     document.documentElement.lang = lang;
-    localStorage.setItem("lang", lang);
+    try {
+      localStorage.setItem("lang", lang);
+    } catch {
+      // Ignore storage access errors in strict privacy browsers.
+    }
   }, [lang]);
 
   return (

@@ -197,6 +197,7 @@ function GuidePage() {
               src={CLINIC.mapsEmbed}
               className="h-full min-h-[320px] w-full border-0"
               loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
         </div>

@@ -288,7 +288,7 @@
       var dateVal = document.getElementById('date').value;
       var prev = sel.value;
       var list = isWeekendDate(dateVal) ? c.weekendSlots : c.weekdaySlots;
-      sel.innerHTML = '';
+      sel.replaceChildren();
       list.forEach(function (pair) {
         var o = document.createElement('option');
         o.value = pair[0];
@@ -322,7 +322,7 @@
       document.getElementById('t-back').href = lang === 'en' ? '/' : '/' + lang;
       var svc = document.getElementById('service');
       var prevSvc = svc.value;
-      svc.innerHTML = '';
+      svc.replaceChildren();
       c.services.forEach(function (pair) {
         var o = document.createElement('option');
         o.value = pair[0];
@@ -355,12 +355,12 @@
 
     function sendBooking() {
       var c = COPY[curLang];
-      var name = document.getElementById('name').value.trim();
-      var phone = document.getElementById('phone').value.trim();
+      var name = document.getElementById('name').value.trim().slice(0, 120);
+      var phone = document.getElementById('phone').value.trim().slice(0, 20);
       var date = document.getElementById('date').value;
       var slot = document.getElementById('slot').value;
       var service = document.getElementById('service').value;
-      var message = document.getElementById('message').value.trim();
+      var message = document.getElementById('message').value.trim().slice(0, 500);
       var err = document.getElementById('err-box');
 
       if (!name) { err.textContent = c.errName; err.classList.add('show'); return; }
@@ -381,7 +381,7 @@
         + 'Service: ' + encodeURIComponent(service) + '%0A'
         + 'Message: ' + encodeURIComponent(message || 'None');
 
-      window.open('https://wa.me/919901515300?text=' + text, '_blank');
+      window.open('https://wa.me/919901515300?text=' + text, '_blank', 'noopener,noreferrer');
     }
   </script>
 </body>

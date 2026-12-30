@@ -647,10 +647,11 @@ for (const route of ROUTES) {
   );
 
   if (route.jsonLd) {
+    const safeJsonLd = JSON.stringify(route.jsonLd).replaceAll("<", "\\u003c");
     html = replaceOnce(
       html,
       /<script\s+type="application\/ld\+json">[\s\S]*?<\/script>/,
-      `<script type="application/ld+json">${JSON.stringify(route.jsonLd)}</script>`,
+      `<script type="application/ld+json">${safeJsonLd}</script>`,
       "jsonLd",
       route.slug,
     );

@@ -101,6 +101,7 @@ function ContactPage() {
               src={CLINIC.mapsEmbed}
               className="h-full min-h-[340px] w-full border-0"
               loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
           </div>
 
